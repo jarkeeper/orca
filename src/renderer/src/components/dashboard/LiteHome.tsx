@@ -86,27 +86,32 @@ function AgentOverview(): JSX.Element {
                   card.ptyId && card.hostKind === 'local' ? byId.get(card.ptyId) : undefined
                 const agent = formatAgentTypeLabel(card.agentType)
                 return (
-                  <Button
-                    key={card.paneKey}
-                    variant="ghost"
-                    onClick={() => revealDashboardAgent(card)}
-                    className="flex h-auto w-full items-center gap-3 rounded-none border-t px-4 py-3 text-left text-xs tabular-nums"
-                  >
-                    <AgentTypeIcon agentType={card.agentType} size={16} />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium">
-                        {card.conversationName || card.task || agent}
+                  <div key={card.paneKey} className="border-t py-1">
+                    <Button
+                      variant="ghost-inset"
+                      onClick={() => revealDashboardAgent(card)}
+                      className="h-auto w-full"
+                    >
+                      <span className="flex w-full min-w-0 items-center gap-3 text-left text-xs tabular-nums">
+                        <AgentTypeIcon agentType={card.agentType} size={16} />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm font-medium">
+                            {card.conversationName || card.task || agent}
+                          </span>
+                          <span className="block truncate text-muted-foreground">
+                            {[agent, card.worktreeName, card.hostLabel].filter(Boolean).join(' · ')}
+                          </span>
+                        </span>
+                        <span className="w-24">{buckets[card.bucket]}</span>
+                        <span className="w-16 text-right">
+                          {usage ? formatCpu(usage.cpu) : '—'}
+                        </span>
+                        <span className="w-20 text-right">
+                          {usage ? formatMemoryCompact(usage.memory) : '—'}
+                        </span>
                       </span>
-                      <span className="block truncate text-muted-foreground">
-                        {[agent, card.worktreeName, card.hostLabel].filter(Boolean).join(' · ')}
-                      </span>
-                    </span>
-                    <span className="w-24">{buckets[card.bucket]}</span>
-                    <span className="w-16 text-right">{usage ? formatCpu(usage.cpu) : '—'}</span>
-                    <span className="w-20 text-right">
-                      {usage ? formatMemoryCompact(usage.memory) : '—'}
-                    </span>
-                  </Button>
+                    </Button>
+                  </div>
                 )
               })}
             </>
@@ -132,31 +137,33 @@ export default function LiteHome(): JSX.Element {
   const t = useTranslate()
   return (
     <div className="h-full min-h-0 flex-1 overflow-y-auto scrollbar-sleek bg-background text-foreground">
-      <Tabs defaultValue="overview" className="mx-auto max-w-5xl gap-6 p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label={t('liteHome.back', 'Back')}
-              onClick={appStoreActions.closeActivityPage}
-            >
-              <ArrowLeft className="size-4" />
-            </Button>
-            <h1 className="text-lg font-semibold">{t('liteHome.title', 'Home')}</h1>
+      <div className="mx-auto max-w-5xl p-6">
+        <Tabs defaultValue="overview">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label={t('liteHome.back', 'Back')}
+                onClick={appStoreActions.closeActivityPage}
+              >
+                <ArrowLeft className="size-4" />
+              </Button>
+              <h1 className="text-lg font-semibold">{t('liteHome.title', 'Home')}</h1>
+            </div>
+            <TabsList>
+              <TabsTrigger value="overview">{t('liteHome.overview', 'Overview')}</TabsTrigger>
+              <TabsTrigger value="usage">{t('liteHome.usage', 'Usage')}</TabsTrigger>
+            </TabsList>
           </div>
-          <TabsList>
-            <TabsTrigger value="overview">{t('liteHome.overview', 'Overview')}</TabsTrigger>
-            <TabsTrigger value="usage">{t('liteHome.usage', 'Usage')}</TabsTrigger>
-          </TabsList>
-        </div>
-        <TabsContent value="overview">
-          <AgentOverview />
-        </TabsContent>
-        <TabsContent value="usage">
-          <StatsPane />
-        </TabsContent>
-      </Tabs>
+          <TabsContent value="overview">
+            <AgentOverview />
+          </TabsContent>
+          <TabsContent value="usage">
+            <StatsPane />
+          </TabsContent>
+        </Tabs>
+      </div>
     </div>
   )
 }

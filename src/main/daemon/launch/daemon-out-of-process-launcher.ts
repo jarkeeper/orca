@@ -19,7 +19,8 @@ import * as macFork from '../executable-host/macos/macos-daemon-fork-reason'
 import { launchMacDaemonFromStableBundle } from '../executable-host/macos/macos-daemon-launchd'
 import { DAEMON_RECOVERY_BUDGET_MS } from './daemon-recovery-budget'
 import { getDaemonPidPath, type DaemonLauncher, type DaemonProcessHandle } from './daemon-spawner'
-import { type DaemonLaunchPolicy, runPreflight } from './daemon-retirement-recovery'
+import { type DaemonLaunchPolicy, prepareDaemonReplacement } from './daemon-replacement-preflight'
+import { runPreflight } from './daemon-retirement-recovery'
 export type { DaemonLaunchPolicy }
 import { createSameProtocolHandoverAttempt } from './daemon-live-handover'
 import { resolveDaemonFdClosingExec } from './daemon-fd-closing-exec'
@@ -34,7 +35,6 @@ export function createOutOfProcessLauncher(
   runtimeDir: string,
   policy: DaemonLaunchPolicy = {}
 ): DaemonLauncher {
-  const { macosLoginSessionWatch = false, startupTimeoutMs, spawnAdmission } = policy
   return (
     socketPath,
     tokenPath,
@@ -100,9 +100,9 @@ export function createOutOfProcessLauncher(
           tokenPath,
           pidPath,
           launchNonce,
-          macosLoginSessionWatch,
-          startupTimeoutMs,
-          spawnAdmission
+          macosLoginSessionWatch: policy.macosLoginSessionWatch ?? false,
+          startupTimeoutMs: policy.startupTimeoutMs,
+          spawnAdmission: policy.spawnAdmission
         }
         const guard = createLaunchGuard(leaseBase, getKnownOwner, onIncumbentReplaced, signal)
         const guardLive = (check?: boolean) => (check ? guard.assertNoLive() : undefined)
@@ -223,7 +223,7 @@ export function createOutOfProcessLauncher(
                 }
               })
         signal?.throwIfAborted()
-        const preservedHandle = await runPreflight(pidPath, {
+        const preservedHandle = await runPreflight(pidPath, prepareDaemonReplacement, {
           runtimeDir,
           socketPath,
           tokenPath,

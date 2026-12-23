@@ -23,7 +23,7 @@ it.skipIf(process.platform === 'win32')(
       entryPath: '',
       tokenPath: '',
       launchNonce: 'next',
-      recoveryDeadlineMs: Date.now() + 30000,
+      recoveryDeadlineMs: Number.MAX_SAFE_INTEGER,
       attributedReason: null,
       initialOwner: null,
       adoptionIdentity: null,
@@ -35,13 +35,17 @@ it.skipIf(process.platform === 'win32')(
     }
     const attempt = () => {
       let failed = false
-      return runPreflight(pidPath, options, async () => {
-        if (failed) {
-          return null
-        }
-        failed = true
-        throw failure
-      })
+      return runPreflight(
+        pidPath,
+        async () => {
+          if (failed) {
+            return null
+          }
+          failed = true
+          throw failure
+        },
+        options
+      )
     }
     try {
       server.listen(socketPath)

@@ -1,5 +1,4 @@
 import { UNCONFIRMED_DAEMON_STOP } from './daemon-preflight-guard'
-import { prepareDaemonReplacement } from './daemon-replacement-preflight'
 import { lstat } from 'node:fs/promises'
 import { setTimeout as delay } from 'node:timers/promises'
 import type { DaemonPidOwner } from '../endpoint/identity/daemon-endpoint-incarnation'
@@ -12,13 +11,11 @@ import { isTargetDaemonProcessExited } from './daemon-process-exit-probe'
 import type { ReplacementPreflightOptions } from './daemon-spawner-types'
 import type { DaemonProcessHandle } from './daemon-spawner'
 
-export type { DaemonLaunchPolicy } from './daemon-spawner-types'
-
 // An idle daemon can retire between an authenticated probe and adoption.
 export async function runPreflight(
   pidPath: string,
-  options: ReplacementPreflightOptions,
-  prepare = prepareDaemonReplacement
+  prepare: (input: ReplacementPreflightOptions) => Promise<DaemonProcessHandle | null>,
+  options: ReplacementPreflightOptions
 ): Promise<DaemonProcessHandle | null> {
   if (process.platform === 'win32' || options.restartOwner || options.attributedReason) {
     return prepare(options)
