@@ -1,3 +1,4 @@
+import { isPackagedJar } from '../../jar/packaged'
 import { app } from 'electron'
 import { mainProcessState as state } from '../main-process-state'
 import { shouldQuitWhenAllWindowsClosed } from './window-all-closed-quit-policy'
@@ -8,6 +9,7 @@ export function installWindowAllClosedHandler(): void {
     if (
       shouldQuitWhenAllWindowsClosed({
         platform: process.platform,
+        quitOnLastWindow: isPackagedJar(),
         isQuitting: state.isQuitting,
         isServeMode: state.isServeMode,
         hasOpenedMainWindow: state.hasOpenedMainWindow

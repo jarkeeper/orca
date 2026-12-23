@@ -21,11 +21,17 @@ export type State = { projects: Project[]; hosts: Host[]; workers: Worker[] }
 export type Tab = Project & { running: boolean }
 export type Point = [number, number, number, number]
 export type Packet = State & {
+  user: string
+  listId?: string
+  readId?: string
+  saveId?: string
   restore?: boolean
   op: string
   host: string
   worker: string
   tab: string
+  cols?: number
+  rows?: number
   seq: number
   attachment: string
   tabs: Tab[]
@@ -36,6 +42,7 @@ export type Packet = State & {
   items: { name: string; dir: boolean }[]
   error: string
   label: string
+  progress: number
 }
 export type JarBridge = {
   call: (meta: Record<string, unknown>, bytes?: Uint8Array) => Promise<string | undefined>
@@ -57,4 +64,8 @@ export function remember(key: string, value: string): void {
 }
 export function recalled(key: string): string {
   return localStorage.getItem(`jar.v1.${key}`) || ''
+}
+
+export function isTerminalDisconnect(m: Packet): boolean {
+  return m.op === 'error' && (m.error === 'Terminal disconnected' || m.error === 'Stale attachment')
 }

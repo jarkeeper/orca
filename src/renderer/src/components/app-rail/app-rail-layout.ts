@@ -30,7 +30,11 @@ export function selectAppRailVisible(state: AppRailSettingsState): boolean {
 export function selectAppRailAutoHide(state: AppRailSettingsState): boolean {
   // Dock the rail for the tour without adding a preference to Keep's settings write.
   const preferences = state.appRailPreview?.preferences ?? state.settings
-  return selectAppRailVisible(state) && preferences?.appRailAutoHide === true
+  return (
+    !(typeof window !== 'undefined' && window.jar) &&
+    selectAppRailVisible(state) &&
+    preferences?.appRailAutoHide === true
+  )
 }
 
 /** Width the rail takes from the layout: an auto-hidden rail floats over the content and takes none. */

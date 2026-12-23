@@ -1,3 +1,4 @@
+import { ProjectActionContext } from '@/components/jar/shell'
 import React, { useId } from 'react'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
@@ -63,6 +64,7 @@ const SidebarHeader = React.memo(function SidebarHeader({
   projectScoped = false,
   windowScoped = false
 }: SidebarHeaderProps) {
+  const workerProjectAction = React.useContext(ProjectActionContext)
   const t = useTranslate()
   const scopedWindow = projectScoped || windowScoped
   const sidebarBody = useAppStoreKey('sidebarBody', (sidebarBody) =>
@@ -203,15 +205,22 @@ const SidebarHeader = React.memo(function SidebarHeader({
         ) : undefined
       }
       actions={
-        <SidebarHeaderActions
-          onWorkspaceBoardMenuOpenChange={onWorkspaceBoardMenuOpenChange}
-          agentsViewActive={agentsViewActive}
-          inboxShowing={inboxShowing}
-          activityOptionsTarget={activityOptionsTarget}
-          projectScoped={projectScoped}
-          windowScoped={scopedWindow}
-          activityBell={activityBell}
-        />
+        workerProjectAction && !agentsViewActive && !scopedWindow ? (
+          <div className="flex items-center gap-1">
+            {activityBell}
+            {workerProjectAction}
+          </div>
+        ) : (
+          <SidebarHeaderActions
+            onWorkspaceBoardMenuOpenChange={onWorkspaceBoardMenuOpenChange}
+            agentsViewActive={agentsViewActive}
+            inboxShowing={inboxShowing}
+            activityOptionsTarget={activityOptionsTarget}
+            projectScoped={projectScoped}
+            windowScoped={scopedWindow}
+            activityBell={activityBell}
+          />
+        )
       }
     />
   )

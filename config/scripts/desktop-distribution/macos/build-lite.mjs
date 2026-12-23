@@ -8,7 +8,7 @@ if (process.platform !== 'darwin' || process.arch !== 'arm64') {
   throw new Error('Jar requires an Apple Silicon Mac to package.')
 }
 
-const version = '0.3.1'
+const version = '0.3.5'
 const output = resolve('dist/lite')
 const app = join(output, 'mac-arm64', 'Jar.app')
 const filename = `Jar-${version}-arm64.dmg`

@@ -1,3 +1,4 @@
+import { isPackagedJar } from '../../jar/packaged'
 import { app, BrowserWindow } from 'electron'
 import { clampEditorFontZoomLevel } from '../../../shared/editor/editor-font-zoom'
 import type { KeybindingOverrides } from '../../../shared/keybindings/types'
@@ -179,6 +180,7 @@ export function createSecondaryFullWindowOpener(deps: {
         otherOpenWindowCount !== null &&
         closingWindowQuitsApp({
           platform: process.platform,
+          quitOnLastWindow: isPackagedJar(),
           isServeMode: mainProcessState.isServeMode,
           hasOpenedMainWindow: mainProcessState.hasOpenedMainWindow,
           otherOpenWindowCount

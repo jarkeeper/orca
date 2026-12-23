@@ -1,3 +1,4 @@
+import { WorkerListContext } from '@/components/jar/shell'
 import React, { useEffect, useMemo } from 'react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
@@ -87,6 +88,7 @@ function Sidebar({
   const tabWindow = isTabWindow()
   const workspaceScoped = isSingleWorkspaceWindow()
   const setScoped = projectScoped || botScoped || workspaceScoped
+  const workerList = React.useContext(WorkerListContext)
   const sidebarBody = useAppStoreKey('sidebarBody', (s) =>
     setScoped ? 'workspaces' : (s ?? 'workspaces')
   )
@@ -254,22 +256,24 @@ function Sidebar({
             botsShown={botsShown || threadsShown}
             collapsed={projectsCollapsed}
           >
-            <WorktreeListGate
-              visible={sidebarOpen && !projectsCollapsed}
-              scrollOffsetRef={worktreeScrollOffsetRef}
-              scrollAnchorRef={worktreeScrollAnchorRef}
-              workspaceBoardOpen={workspaceBoardOpen}
-              onWorktreeCardClick={closeWorkspaceBoard}
-              // Omitted callbacks fall back to the no-op that turns the drag-to-board preview off.
-              {...(workspaceBoardAvailable
-                ? {
-                    onWorkspaceBoardDragPreviewStart: previewWorkspaceBoardFromDrag,
-                    onWorkspaceBoardDragPreviewCommit: solidifyWorkspaceBoardFromDrag,
-                    onWorkspaceBoardDragPreviewCancel: cancelWorkspaceBoardDragPreview
-                  }
-                : {})}
-              projectsCollapseTarget={collapseTarget}
-            />
+            {workerList || (
+              <WorktreeListGate
+                visible={sidebarOpen && !projectsCollapsed}
+                scrollOffsetRef={worktreeScrollOffsetRef}
+                scrollAnchorRef={worktreeScrollAnchorRef}
+                workspaceBoardOpen={workspaceBoardOpen}
+                onWorktreeCardClick={closeWorkspaceBoard}
+                // Omitted callbacks fall back to the no-op that turns the drag-to-board preview off.
+                {...(workspaceBoardAvailable
+                  ? {
+                      onWorkspaceBoardDragPreviewStart: previewWorkspaceBoardFromDrag,
+                      onWorkspaceBoardDragPreviewCommit: solidifyWorkspaceBoardFromDrag,
+                      onWorkspaceBoardDragPreviewCancel: cancelWorkspaceBoardDragPreview
+                    }
+                  : {})}
+                projectsCollapseTarget={collapseTarget}
+              />
+            )}
           </SidebarProjectsListSlot>
           {projectsCollapsed || projectScoped ? null : <WslMovedProjectsSection />}
           {projectsCollapsed || projectScoped ? null : <HiddenProjectsSection />}

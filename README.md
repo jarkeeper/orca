@@ -1,8 +1,8 @@
 # <img src="resources/icon.png" width="40" alt="" /> Jar
 
-Jar 0.3.1 is the new name for Orca Lite on Apple Silicon. Group remote workers by project, reconnect to persistent tmux terminals and monitor CPU, memory and disk usage. See the [setup and operations guide](deploy/jar/README.md) for pairing, enrollment and Linux build prerequisites.
+Jar is the new name for Orca Lite on Apple Silicon. Group local and remote workers by project, reconnect to persistent tmux terminals and monitor CPU, memory and disk usage. See the [setup and operations guide](deploy/jar/README.md) for pairing, enrollment and Linux build prerequisites.
 
-[Download Jar 0.3.1](https://github.com/jarkeeper/orca/releases/download/lite-v0.3.1/Jar-0.3.1-arm64.dmg) · [SHA-256 checksum](https://github.com/jarkeeper/orca/releases/download/lite-v0.3.1/SHA256SUMS.txt) · [Previous Orca Lite release](https://github.com/jarkeeper/orca/releases/tag/lite-v0.2.2)
+[Download Jar 0.3.5](https://github.com/jarkeeper/orca/releases/download/lite-v0.3.5/Jar-0.3.5-arm64.dmg) · [SHA-256 checksum](https://github.com/jarkeeper/orca/releases/download/lite-v0.3.5/SHA256SUMS.txt) · [Previous Orca Lite release](https://github.com/jarkeeper/orca/releases/tag/lite-v0.2.2)
 
 ## Install on macOS
 
@@ -10,11 +10,13 @@ Jar 0.3.1 is the new name for Orca Lite on Apple Silicon. Group remote workers b
 2. Quit Orca Lite and Jar. Open the disk image and drag **Jar** into **Applications**. The apps share a profile. Back up important work before upgrading.
 3. Open Jar from Applications. This build is ad hoc signed and has no Apple notarization. If macOS blocks it, review [Apple’s guidance on opening downloaded apps](https://support.apple.com/en-us/102445) before deciding whether to proceed.
 
-Remote workers require a paired Mac and an authorized account. The installer includes no credentials. Choose **Local workspaces** for the existing Orca Lite tools without signing in. Install updates manually.
+Remote workers require a paired Mac and an authorized account. The installer includes no credentials. In Jar 0.3.5, select the stacked **Workers** icon on the left. Open an existing worker or use **+** next to a project to create one. Choose **Local** for this Mac. To add an Ubuntu host, sign in from the circle below Settings, then choose **Computers → Add computer** at the bottom right. The folder beside **Projects** opens local workspaces. Install updates manually.
+
+**Closing the last window or quitting Jar 0.3.5 on Mac stops local terminal jobs.** Remote tmux sessions keep running. Check that the editor says **Saved** before quitting. Unsynced remote edits use plaintext recovery storage in the Jar profile.
 
 ## Monitor local agents
 
-Choose **Home** on the left rail for live agent status and local CPU and memory usage. **Usage** shows activity and provider statistics. Choose **Workspaces** to return to your terminals.
+Choose **Home** on the left rail for live agent status and local CPU and memory usage. **Usage** shows activity and provider statistics. Choose **Workers** to return to your projects, or use the folder next to Projects for local workspaces.
 
 On macOS, Lite checks for CLI updates at startup and hourly. It updates supported, user-owned standalone installations of Claude Code, Codex and OpenCode between sessions. Custom commands, managed packages and installations requiring administrator access stay manual. Use **Settings → Agents** to turn off CLI updates.
 

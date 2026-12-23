@@ -30,6 +30,7 @@ export function parseComputer(value: unknown): Computer {
     !('name' in value) ||
     typeof value.name !== 'string' ||
     !value.name.trim() ||
+    Buffer.byteLength(value.name.trim()) > 120 ||
     !('user' in value) ||
     typeof value.user !== 'string' ||
     !('method' in value) ||
@@ -66,6 +67,7 @@ function execute(
         return
       }
       let out = ''
+      let stderr = ''
       const timer = setTimeout(() => {
         stream.close()
         reject(new Error('Setup timed out. Check the computer and retry.'))
@@ -75,19 +77,26 @@ function execute(
           out += b.toString()
         }
       })
-      stream.stderr.on('data', () => {})
+      stream.stderr.on('data', (b: Buffer) => {
+        stderr = (stderr + b.toString()).slice(-4096)
+      })
       stream.on('error', reject)
       stream.on('close', (code: number) => {
         clearTimeout(timer)
         if (code === 0) {
           resolve(out.trim())
         } else {
-          reject(
-            new Error(
-              out.trim().split('\n').at(-1)?.slice(0, 180) ||
-                'Remote setup failed. Check Ubuntu, sudo and network access.'
-            )
+          const lines = stderr.trim().split('\n')
+          const reason = (
+            lines.findLast((line) => line.startsWith('E:')) ||
+            lines.at(-1) ||
+            out.trim().split('\n').at(-1) ||
+            'SSH command interrupted'
           )
+            .replace(/https?:\/\/\S+/g, '[URL]')
+            .replace(/\p{Cc}/gu, '')
+            .slice(0, 240)
+          reject(new Error(code == null ? reason : `${reason} (exit ${code})`))
         }
       })
       stream.end(input)
@@ -98,17 +107,31 @@ function execute(
 export async function install(
   options: Computer,
   grant: () => Promise<string>,
-  report: (label: string) => void,
+  report: (label: string, progress: number) => void,
   key?: string
 ): Promise<string> {
   const { host, port, user, method, password, passphrase, sudo, fingerprint } = options
   if (!host || !user || !Number.isInteger(port) || port < 1 || port > 65535) {
     throw new Error('Enter the host, SSH port and username.')
   }
-  const privateKey =
-    method === 'key' && fingerprint
-      ? await readFile(key || join(homedir(), '.ssh/id_ed25519'))
-      : undefined
+  let stage = 'Connecting over SSH'
+  function step(label: string, percent: number): void {
+    stage = label
+    report(label, percent)
+  }
+  step(stage, 5)
+  let privateKey: Buffer | undefined
+  if (method === 'key' && fingerprint) {
+    step('Reading the SSH key', 8)
+    privateKey = await readFile(key || join(homedir(), '.ssh/id_ed25519')).catch(() => {
+      throw new Error(
+        key
+          ? 'Cannot read the selected SSH key. Choose a readable private key.'
+          : 'Cannot read ~/.ssh/id_ed25519. Choose a private key or use Password.'
+      )
+    })
+    step('Authenticating over SSH', 10)
+  }
   const client = new (loadSsh2().Client)()
   let seen = ''
   try {
@@ -134,7 +157,11 @@ export async function install(
     if (!seen || seen !== fingerprint) {
       throw new Error('SSH identity changed')
     }
-    const arch = await execute(client, 'set -e; . /etc/os-release; test "$ID" = ubuntu && uname -m')
+    step('Checking Ubuntu and CPU architecture', 15)
+    const arch = await execute(
+      client,
+      'if . /etc/os-release && [ "$ID" = ubuntu ]; then uname -m; fi'
+    )
     if (arch !== 'x86_64' && arch !== 'aarch64') {
       throw new Error('Requires Ubuntu on x86-64 or ARM64.')
     }
@@ -144,12 +171,20 @@ export async function install(
     const binary = await readFile(join(path, arch, 'jar-host'))
     const admin = (await execute(client, 'id -u')) === '0'
     const asUser = admin ? 'runuser -u jar-worker -- ' : ''
-    report('Preparing Ubuntu, tmux and Zsh…')
+    step('Waiting for Ubuntu to finish first boot', 25)
+    await execute(
+      client,
+      'if command -v cloud-init >/dev/null; then timeout 180 cloud-init status --wait || test "$?" = 2; fi',
+      '',
+      190000
+    )
+    step('Preparing the worker account, tmux and Zsh', 40)
     const setup = [
       'set -eu',
       admin ? 'id jar-worker >/dev/null 2>&1 || useradd -m -s /bin/bash jar-worker' : '',
-      'export DEBIAN_FRONTEND=noninteractive',
-      'if ! command -v zsh >/dev/null || ! command -v tmux >/dev/null || ! command -v git >/dev/null; then apt-get -qq update >&2; apt-get install -y -qq git tmux zsh ca-certificates >&2; fi',
+      'export DEBIAN_FRONTEND=noninteractive LC_ALL=C',
+      'update_index() { for attempt in $(seq 1 30); do if msg=$(apt-get -qq update 2>&1); then return 0; fi; case "$msg" in *"Could not get lock"*) sleep 3 ;; *) break ;; esac; done; echo "$msg" >&2; return 1; }',
+      'if ! command -v zsh >/dev/null || ! command -v tmux >/dev/null || ! command -v git >/dev/null; then update_index; apt-get -o DPkg::Lock::Timeout=120 install -y -qq git tmux zsh ca-certificates >&2; fi',
       `loginctl enable-linger ${admin ? 'jar-worker' : '"$SUDO_USER"'}`
     ]
       .filter(Boolean)
@@ -160,12 +195,13 @@ export async function install(
       !admin && sudo ? `${sudo}\n` : '',
       300000
     )
+    step('Creating a private staging folder', 55)
     const tmp = await execute(client, `${asUser}mktemp -d /tmp/jar.XXXXXXXXXX`)
     if (!/^\/tmp\/jar\.[a-zA-Z0-9]{10}$/.test(tmp)) {
       throw new Error('Could not create staging folder.')
     }
     try {
-      report('Verifying and installing Jar Host…')
+      step('Requesting a one-time enrollment code', 60)
       const files: Record<string, Buffer | string> = {
         'jar-host': binary,
         'jar-host.service': await readFile(join(path, 'jar-host.service')),
@@ -173,11 +209,13 @@ export async function install(
         SHA256SUMS: `${createHash('sha256').update(binary).digest('hex')}  jar-host\n`,
         enroll: await grant()
       }
+      step('Uploading Jar Host', 65)
       for (const [file, data] of Object.entries(files)) {
         await execute(client, `${asUser}sh -c 'umask 077; cat >${tmp}/${file}'`, data)
       }
-      report('Connecting the secure tunnel…')
+      step('Installing Oh My Zsh and connecting Jar Host', 85)
       await execute(client, `${asUser}bash ${tmp}/install-host.sh ${tmp}`)
+      step('Connected', 100)
       return 'connected'
     } finally {
       await execute(client, `${asUser}rm -rf -- ${tmp}`).catch(() => {})
@@ -189,7 +227,25 @@ export async function install(
     if (seen !== fingerprint && seen) {
       throw new Error('The SSH fingerprint changed. Verify the host before retrying.')
     }
-    throw e
+    const reason = e instanceof Error ? e.message : 'Setup failed'
+    if (reason.includes('All configured authentication methods failed')) {
+      throw new Error(
+        method === 'key'
+          ? 'SSH rejected the login. Check the username and private key.'
+          : 'SSH rejected the login. Check the username and password.'
+      )
+    }
+    if (reason.includes('ENOTFOUND')) {
+      throw new Error('SSH could not find this host. Check the hostname or IP address.')
+    }
+    if (reason.includes('ECONNREFUSED')) {
+      throw new Error('SSH connection refused. Check the port and whether SSH is running.')
+    }
+    const safe = [password, passphrase, sudo].reduce(
+      (text, secret) => (secret ? text.replaceAll(secret, '[redacted]') : text),
+      reason
+    )
+    throw new Error(`${stage} — ${safe}`)
   } finally {
     client.end()
   }

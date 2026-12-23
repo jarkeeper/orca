@@ -95,8 +95,9 @@ const SidebarNav = React.memo(function SidebarNav({
   const showAutomationsButton = useAppStoreKey('settings', (settings) =>
     shouldShowAutomationsButton(settings)
   )
-  const showMobileButton = useAppStoreKey('settings', (settings) =>
-    shouldShowMobileButton(settings)
+  const showMobileButton = useAppStoreKey(
+    'settings',
+    (settings) => !window.jar && shouldShowMobileButton(settings)
   )
   const showArtifactsButton = useAppStoreKey('settings', (settings) =>
     shouldShowArtifactsButton(settings)
@@ -175,7 +176,7 @@ const SidebarNav = React.memo(function SidebarNav({
       </div>
       {projectScoped ? null : (
         <>
-          {appRailVisible ? null : (
+          {window.jar || appRailVisible ? null : (
             <React.Suspense fallback={null}>
               <LazySidebarTaskNavButton />
             </React.Suspense>

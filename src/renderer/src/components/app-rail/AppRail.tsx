@@ -1,6 +1,16 @@
+import { useJarShell } from '@/components/jar/shell'
 import { appStoreActions } from '@/store/actions'
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react'
-import { BookOpen, House, Settings, Layers, List, PanelLeftDashed, Smartphone } from 'lucide-react'
+import {
+  BookOpen,
+  CircleUserRound,
+  House,
+  Settings,
+  Layers,
+  List,
+  PanelLeftDashed,
+  Smartphone
+} from 'lucide-react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
@@ -39,6 +49,12 @@ import {
 } from './app-rail-destinations'
 import { getTitlebarSidebarToggle } from '@/app-shell/chrome/titlebar-sidebar-toggle-ref'
 
+const railIcon = {
+  size: APP_RAIL_ICON_SIZE,
+  strokeWidth: APP_RAIL_ICON_STROKE_WIDTH,
+  'aria-hidden': true
+}
+
 /** Icon-only app navigation below the left titlebar; one tab stop, arrow keys move within it. */
 export function AppRail({
   listVisible,
@@ -48,6 +64,11 @@ export function AppRail({
   style?: React.CSSProperties
 }): React.JSX.Element {
   const t = useTranslate()
+  const jar = useJarShell()
+  const accountLabel = jar?.username
+    ? t('jar.accountFor', 'Account · {{name}}', { name: jar.username })
+    : t('jar.signInToJar', 'Sign in to Jar')
+  const workersActive = !!jar?.workersActive
   const railListState = useAppStore(selectRailListState)
   const { workspacesActive, listShowsWorkspaces } = decodeRailListState(railListState)
   const homeActive = useAppStoreKey('activeView', (view) => view === 'activity')
@@ -96,9 +117,10 @@ export function AppRail({
     []
   )
   // Hidden destinations are left out before partitioning; hidden is never folded.
-  const shownDestinations = shownRailDestinationsFromKey(shownDestinationsKey)
-  const workspaceBoardShown = workspacesActive && listVisible && workspaceBoardAvailable
-  const fixedExtraSlots = 1 + (workspaceBoardShown ? 1 : 0)
+  const allowed = (id: AppRailDestinationId): boolean => !jar || (id !== 'tasks' && id !== 'mobile')
+  const shownDestinations = shownRailDestinationsFromKey(shownDestinationsKey).filter(allowed)
+  const workspaceBoardShown = !jar && workspacesActive && listVisible && workspaceBoardAvailable
+  const fixedExtraSlots = (jar ? 2 : 1) + (workspaceBoardShown ? 1 : 0)
   const partition = partitionAppRail(
     shownDestinations.length,
     Math.max(0, capacity - fixedExtraSlots)
@@ -109,25 +131,28 @@ export function AppRail({
 
   const renderedItems: AppRailItemId[] = [
     'home',
-    'workspaces',
+    jar ? 'workers' : 'workspaces',
     ...railDestinations,
-    partition.more ? 'more' : 'customize',
+    ...(partition.more ? (['more'] as const) : jar ? [] : (['customize'] as const)),
     ...(workspaceBoardShown ? (['workspaceBoard'] as const) : []),
-    'settings'
+    'settings',
+    ...(jar ? (['account'] as const) : [])
   ]
   const shownCurrentDestination =
     currentDestination && shownDestinations.includes(currentDestination) ? currentDestination : null
-  const activeItem: AppRailItemId | null = homeActive
-    ? 'home'
-    : workspacesActive
-      ? 'workspaces'
-      : shownCurrentDestination
-        ? railDestinations.includes(shownCurrentDestination)
-          ? shownCurrentDestination
-          : 'more'
-        : settingsActive
-          ? 'settings'
-          : null
+  const activeItem: AppRailItemId | null = workersActive
+    ? 'workers'
+    : homeActive
+      ? 'home'
+      : !jar && workspacesActive
+        ? 'workspaces'
+        : shownCurrentDestination
+          ? railDestinations.includes(shownCurrentDestination)
+            ? shownCurrentDestination
+            : 'more'
+          : settingsActive
+            ? 'settings'
+            : null
   const [lastFocusedItem, setLastFocusedItem] = useState<AppRailItemId | null>(null)
   const tabStopItem =
     lastFocusedItem && renderedItems.includes(lastFocusedItem)
@@ -196,7 +221,9 @@ export function AppRail({
   const navigationLabel = t('appRail.navigationLabel', 'App navigation')
   // The toolbar inside the landmark gets its own name so screen readers don't hear "App navigation" twice.
   const toolsLabel = t('appRail.toolsLabel', 'App tools')
-  const workspacesLabel = t('appRail.workspaces', 'Workspaces')
+  const workspacesLabel = jar
+    ? t('jar.workerTotal', 'Workers')
+    : t('appRail.workspaces', 'Workspaces')
   // The list rows' labels and icons, so the rail reads the same.
   const destinationLabel = (id: AppRailDestinationId): string => {
     switch (id) {
@@ -231,6 +258,7 @@ export function AppRail({
   const shownDestinationSet = new Set<AppRailDestinationId>(shownDestinations)
   const customizeRows: AppRailCustomizeRow[] = APP_RAIL_DESTINATION_IDS.filter(
     (id) =>
+      allowed(id) &&
       id !== 'automations' &&
       id !== 'artifacts' &&
       id !== 'plugins' &&
@@ -243,17 +271,19 @@ export function AppRail({
     onToggle: () => setRailDestinationShown(id, !shownDestinationSet.has(id))
   }))
   // The Dock's "Turn Hiding On": a rail setting, so it sits below the page rows in the same menu.
-  customizeRows.push({
-    id: 'autoHide',
-    label: t('appRail.autoHide', 'Auto-hide rail'),
-    icon: <PanelLeftDashed className="size-3.5" aria-hidden />,
-    shown: autoHide,
-    separatorBefore: true,
-    onToggle: () => {
-      trackAppRailAutoHideToggled(!autoHide, 'customize_menu')
-      appStoreActions.updateAppRailPreferences({ appRailAutoHide: !autoHide })
-    }
-  })
+  if (!jar) {
+    customizeRows.push({
+      id: 'autoHide',
+      label: t('appRail.autoHide', 'Auto-hide rail'),
+      icon: <PanelLeftDashed className="size-3.5" aria-hidden />,
+      shown: autoHide,
+      separatorBefore: true,
+      onToggle: () => {
+        trackAppRailAutoHideToggled(!autoHide, 'customize_menu')
+        appStoreActions.updateAppRailPreferences({ appRailAutoHide: !autoHide })
+      }
+    })
+  }
   const openSettings = appStoreActions.openSettingsPage
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>): void => {
@@ -308,36 +338,25 @@ export function AppRail({
               label={homeLabel}
               active={homeActive}
               tabStop={tabStopItem === 'home'}
-              icon={
-                <House
-                  size={APP_RAIL_ICON_SIZE}
-                  strokeWidth={APP_RAIL_ICON_STROKE_WIDTH}
-                  aria-hidden
-                />
-              }
+              icon={<House {...railIcon} />}
               onClick={() => navigateFromRail(() => appStoreActions.openActivityPage())}
             />
           </RailItem>
           <RailItem tooltip={workspacesLabel}>
             <AppRailButton
-              itemId="workspaces"
-              icon={
-                <Layers
-                  size={APP_RAIL_ICON_SIZE}
-                  strokeWidth={APP_RAIL_ICON_STROKE_WIDTH}
-                  aria-hidden
-                />
-              }
+              itemId={jar ? 'workers' : 'workspaces'}
+              icon={<Layers {...railIcon} />}
               label={workspacesLabel}
-              active={workspacesActive}
-              // Expansion describes only the content actually in the list column.
+              active={jar ? workersActive : workspacesActive}
               aria-expanded={listShowsWorkspaces ? listVisible : undefined}
               aria-controls={
                 listShowsWorkspaces && listRegionPresent ? WORKSPACE_LIST_REGION_ID : undefined
               }
-              tabStop={tabStopItem === 'workspaces'}
+              tabStop={tabStopItem === (jar ? 'workers' : 'workspaces')}
               onClick={() =>
-                navigateFromRail(() => activateListRailItem(useAppStore, 'workspaces'))
+                navigateFromRail(() =>
+                  jar ? jar.showWorkers(true) : activateListRailItem(useAppStore, 'workspaces')
+                )
               }
             />
           </RailItem>
@@ -367,7 +386,7 @@ export function AppRail({
                 onSelect: () => activateRailDestination(id)
               }))}
             />
-          ) : (
+          ) : jar ? null : (
             <AppRailCustomizeMenu rows={customizeRows} tabStop={tabStopItem === 'customize'} />
           )}
         </div>
@@ -381,16 +400,29 @@ export function AppRail({
               label={settingsLabel}
               active={settingsActive}
               tabStop={tabStopItem === 'settings'}
-              icon={
-                <Settings
-                  size={APP_RAIL_ICON_SIZE}
-                  strokeWidth={APP_RAIL_ICON_STROKE_WIDTH}
-                  aria-hidden
-                />
-              }
+              icon={<Settings {...railIcon} />}
               onClick={openSettings}
             />
           </RailItem>
+          {jar && (
+            <RailItem tooltip={accountLabel}>
+              <AppRailButton
+                itemId="account"
+                label={accountLabel}
+                tabStop={tabStopItem === 'account'}
+                icon={
+                  jar.username ? (
+                    <span className="flex size-5 items-center justify-center rounded-full bg-foreground text-background text-2xs font-semibold">
+                      {jar.username[0].toUpperCase()}
+                    </span>
+                  ) : (
+                    <CircleUserRound className="size-5" aria-hidden />
+                  )
+                }
+                onClick={jar.openAccount}
+              />
+            </RailItem>
+          )}
         </div>
       </div>
     </AppRailFrame>

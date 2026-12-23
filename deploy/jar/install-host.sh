@@ -8,8 +8,15 @@ source /etc/os-release
 base="$HOME/.local/share/jar-host"
 mkdir -p "$base/workers" "$HOME/.local/bin"
 chmod 700 "$base"
-if [[ -s "$base/key" ]] && systemctl --user is-active --quiet jar-host; then
-  echo 'Jar Host already installed. Reconnect the existing computer.'
+export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+for i in {1..15}; do
+  [[ -S "$XDG_RUNTIME_DIR/bus" ]] && break
+  sleep 1
+done
+[[ -S "$XDG_RUNTIME_DIR/bus" ]] || { echo 'User service manager unavailable. Check loginctl linger and dbus-user-session.' >&2; exit 1; }
+existing=$(find "$base/workers" -mindepth 1 -print -quit)
+if [[ -s "$base/key" && -n "$existing" ]]; then
+  echo 'Jar Host has existing workers. Reconnect from Computers before trying to enroll again.' >&2
   exit 1
 fi
 if [[ ! -e "$HOME/.oh-my-zsh/oh-my-zsh.sh" ]] && ! grep -Eq '^[^#]*oh-my-zsh.sh' "${ZDOTDIR:-$HOME}/.zshrc" 2>/dev/null; then
@@ -38,9 +45,9 @@ install -m 700 jar-host "$HOME/.local/bin/jar-host.next"
 mv "$HOME/.local/bin/jar-host.next" "$HOME/.local/bin/jar-host"
 install -D -m 600 jar-host.service "$HOME/.config/systemd/user/jar-host.service"
 install -m 600 enroll "$base/enroll"
-export XDG_RUNTIME_DIR="/run/user/$(id -u)"
 systemctl --user daemon-reload
-systemctl --user enable --now jar-host
+systemctl --user enable jar-host
+systemctl --user restart jar-host
 for i in {1..30}; do
   if [[ ! -e "$base/enroll" ]]; then echo "Jar Host connected"; exit 0; fi
   sleep 1

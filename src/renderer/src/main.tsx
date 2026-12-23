@@ -3,7 +3,7 @@ import './diagnostics/react-commits/react-devtools-commit-hook-shim'
 import './diagnostics/react-commits/react-commit-cascade-observer'
 import './assets/renderer.css'
 
-import { StrictMode, useState } from 'react'
+import { StrictMode } from 'react'
 import { Jar } from './components/jar/Jar'
 import App from './App'
 import { RecoverableRenderErrorBoundary } from './components/error-boundaries/RecoverableRenderErrorBoundary'
@@ -22,7 +22,7 @@ import { installOwnerNoticeSound } from './attention/owner-notice-sound'
 import { I18nProvider } from './i18n/I18nProvider'
 import { useTranslate } from './i18n/use-translate'
 import { getOrCreateRendererRoot } from './app-shell/startup/react-renderer-root'
-import { isBotWindow } from './lib/workspace/ownership/window-ownership-client'
+import { isBotWindow, isMainWindow } from './lib/workspace/ownership/window-ownership-client'
 import { SkillWarningPreviewLauncher } from './components/skills/installation/preview/SkillWarningPreviewLauncher'
 import { installBrowserClientPageRenderer } from './components/browser-pane/host-guest/client-pages/browser-client-page-renderer-installation'
 import { registerBrowserClientPageGuestMessageHandler } from './components/browser-pane/host-guest/client-pages/browser-client-page-retained-elements'
@@ -69,10 +69,6 @@ if (!rootElement) {
 
 function RendererRoot(): React.JSX.Element {
   const t = useTranslate()
-  const [legacy, openLegacy] = useState(false)
-  if (window.jar && !legacy && !isBotWindow()) {
-    return <Jar legacy={() => openLegacy(true)} />
-  }
   return (
     <RecoverableRenderErrorBoundary
       boundaryId="app.root"
@@ -83,15 +79,13 @@ function RendererRoot(): React.JSX.Element {
         'The app shell could not finish rendering. Retry to remount it, or relaunch Orca if the error persists.'
       )}
     >
-      {legacy && (
-        <button
-          className="titlebar-no-drag fixed bottom-8 right-4 z-50 px-3 py-1 rounded-md border bg-popover text-sm"
-          onClick={() => openLegacy(false)}
-        >
-          {t('jar.return', 'Return to Jar')}
-        </button>
+      {window.jar && isMainWindow() ? (
+        <Jar>
+          <App />
+        </Jar>
+      ) : (
+        <App />
       )}
-      <App />
       <SkillWarningPreviewLauncher />
     </RecoverableRenderErrorBoundary>
   )

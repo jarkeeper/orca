@@ -3,34 +3,20 @@ import logo from '../../../../../resources/icon.png'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { bridge, report } from './bridge'
-export function Header(): React.JSX.Element {
-  const t = useTranslate()
-  return (
-    <header className="titlebar-left">
-      <div className="titlebar-traffic-light-pad" />
-      <img src={logo} alt="" className="size-6" />
-      <strong className="ml-1 text-sm">{t('jar.jar', 'Jar')}</strong>
-    </header>
-  )
-}
-
 export function SignIn({
   busy,
   wait,
   warn,
-  notice,
-  legacyButton
+  notice
 }: {
   busy: boolean
   wait: (v: boolean) => void
   warn: (v: string) => void
   notice: React.ReactNode
-  legacyButton: React.ReactNode
 }): React.JSX.Element {
   const t = useTranslate()
   return (
     <div className="h-full flex flex-col bg-background">
-      <Header />
       <div className="flex flex-1 items-center justify-center">
         <form
           className="w-80 space-y-4"
@@ -66,7 +52,6 @@ export function SignIn({
           <Button type="submit" className="w-full" disabled={busy}>
             {busy ? t('jar.connecting', 'Connecting…') : t('jar.signIn', 'Sign in')}
           </Button>
-          <div className="flex justify-center">{legacyButton}</div>
         </form>
       </div>
     </div>

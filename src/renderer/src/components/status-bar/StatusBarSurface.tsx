@@ -1,3 +1,4 @@
+import { ComputerStatusContext } from '@/components/jar/shell'
 import { useAppStoreFields } from '@/store/use-app-store-keys'
 import { withShortcutHint } from '@/lib/keyboard/with-shortcut-hint'
 import { PanelsTopLeft } from 'lucide-react'
@@ -62,6 +63,7 @@ export function StatusBarSurface({
   floatingTerminalOpen
 }: StatusBarProps): React.JSX.Element | null {
   const t = useTranslate()
+  const computersButton = React.useContext(ComputerStatusContext)
   const controller = useStatusBarController(floatingTerminalOpen)
   // Mounted from the first open on, so the menu keeps its close animation and focus return.
   const [menuMounted, setMenuMounted] = useState(false)
@@ -124,7 +126,7 @@ export function StatusBarSurface({
           {petEnabled ? <PetStatusSegment.WithFallback fallback={null} /> : null}
           {showResourceUsage ? <ResourceUsageStatusSegment.WithFallback fallback={null} /> : null}
           {showPorts ? <PortsStatusSegment.WithFallback fallback={null} /> : null}
-          {showSsh ? <RemoteHostStatus /> : null}
+          {computersButton ?? (showSsh ? <RemoteHostStatus /> : null)}
           {showFloatingTerminalToggle && (
             <FloatingTerminalIconContextMenu currentLocation="status-bar" className="relative">
               <Tooltip>

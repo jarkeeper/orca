@@ -1,3 +1,5 @@
+import { RightSidebarTitleBar } from './layout/right-sidebar-title-bar'
+import { WorkerFilesContext } from '@/components/jar/shell'
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useSharedBotPendingBot } from '@/lib/shared-bot-pending-open'
 import { RightSidebarPendingBotChats } from './RightSidebarPendingBotChats'
@@ -90,7 +92,9 @@ function RightSidebarInner(): React.JSX.Element {
   const checksStatus = useAppStore((s) =>
     s.rightSidebarOpen && !creatingWorktree ? getActiveChecksStatus(s) : null
   )
-  const activityBarPosition = useAppStoreKey('activityBarPosition')
+  const filesRef = React.useContext(WorkerFilesContext)
+  const position = useAppStoreKey('activityBarPosition')
+  const activityBarPosition = filesRef ? 'top' : position
   const setActivityBarPosition = appStoreActions.setActivityBarPosition
   const [topActivityStripWidth, setTopActivityStripWidth] = useState<number | null>(null)
   const {
@@ -209,9 +213,11 @@ function RightSidebarInner(): React.JSX.Element {
   // A shown plugin panel takes the panel space from RetainedPluginPanels, which sits outside the
   // open/closed switch so a kept panel survives closing the sidebar. A pending shared-agent open
   // takes the panel space instead, so the plugin panel is hidden (and kept if it opted in).
-  const showsPanels = rightSidebarOpen && !creatingWorktree && !pendingBot
+  const showsPanels = !filesRef && rightSidebarOpen && !creatingWorktree && !pendingBot
   const shownPluginPanel = shownPluginPanelTab(showsPanels, effectiveTab)
-  const panelContent = rightSidebarOpen ? (
+  const panelContent = !rightSidebarOpen ? null : filesRef ? (
+    <div ref={filesRef} className="flex flex-col flex-1 min-h-0" data-jar-files="" />
+  ) : (
     <div className="flex flex-col flex-1 min-h-0 overflow-hidden scrollbar-sleek-parent">
       {pendingBot ? (
         <RightSidebarPendingBotChats bot={pendingBot} />
@@ -235,7 +241,7 @@ function RightSidebarInner(): React.JSX.Element {
         </RightSidebarGutterResizeProvider>
       )}
     </div>
-  ) : null
+  )
 
   const topActivityLayout = useMemo(
     () =>
@@ -344,22 +350,17 @@ function RightSidebarInner(): React.JSX.Element {
           className="flex flex-col flex-1 min-w-0 bg-app-canvas overflow-hidden"
           {...seamBand}
         >
-          {activityBarPosition === 'top' ? (
+          {!filesRef && activityBarPosition === 'top' ? (
             <RightSidebarTopActivityBar {...topActivityBarProps} />
           ) : (
-            /* The 40px activity bar absorbs part of the 138px window-control overlay; inset the header by the remaining 98px. */
-            <div className="flex h-(--app-header-height) min-h-(--app-header-height) items-center justify-between border-b border-sidebar-border px-3 right-sidebar-header-side-inset right-sidebar-header-drag">
-              <span className="min-w-0 truncate text-[11px] font-semibold uppercase tracking-wider text-foreground">
-                {tabTitle}
-              </span>
-              <TooltipProvider>
-                <div className="flex items-center">{closeButton}</div>
-              </TooltipProvider>
-            </div>
+            <RightSidebarTitleBar
+              title={filesRef ? t('jar.files', 'Files') : tabTitle}
+              closeButton={closeButton}
+            />
           )}
 
           <RightSidebarPanelCard activityBarPosition={activityBarPosition}>
-            {activityBarPosition === 'top' && hasDesktopWindowChrome ? (
+            {!filesRef && activityBarPosition === 'top' && hasDesktopWindowChrome ? (
               <RightSidebarTopActivityBar {...topActivityBarProps} placement="card" />
             ) : null}
             {shownPluginPanel ? null : panelContent}

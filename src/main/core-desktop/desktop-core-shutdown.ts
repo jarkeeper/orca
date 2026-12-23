@@ -39,7 +39,7 @@ export type DesktopCoreShutdownNative = {
   /** After the final-save chain starts: the usage child and paired browser client hosts. */
   stopUsageBackend(): Promise<void> | undefined
   retireBrowserClientHosts(): NamedQuitTeardown[]
-  /** Dev-parent death leaves its temporary profile ownerless, so the daemon is shut down instead. */
+  stopLocalDaemon?: boolean
   isDevParentShutdown(): boolean
 }
 
@@ -261,13 +261,14 @@ export function beginDesktopCoreShutdown(
   const notificationDismissalClose = sessionsStopped.then(() =>
     runtime?.closeNotificationDismissals()
   )
-  // Normal quits preserve the detached daemon for warm reattach.
   // Chat agents handed to the daemon need their detach to arrive before the client goes.
   const daemonTeardown = Promise.all([
     removalQuiescence,
     providerRelayDetachesSettled(structuredAgentSessionShutdown)
   ]).then(() =>
-    native.isDevParentShutdown() ? daemon.shutdownDaemon() : daemon.disconnectDaemon()
+    native.stopLocalDaemon || native.isDevParentShutdown()
+      ? daemon.shutdownDaemon()
+      : daemon.disconnectDaemon()
   )
   return [
     { name: 'worktree-removals', promise: removalShutdown },

@@ -1,5 +1,5 @@
 import { appStoreActions } from '@/store/actions'
-import { memo, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { memo, Suspense, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
@@ -9,6 +9,7 @@ import { showsFloatingRightSidebarToggle } from '@/components/right-sidebar/visi
 import { RightSidebar } from '@/components/right-sidebar/right-sidebar-preload'
 import { withTerminalWebglPrime } from '@/lib/pane-manager/terminal-rendering/terminal-webgl-chunk-prime'
 import Sidebar from '../components/sidebar/index'
+import { WorkerTerminalContext, useJarShell } from '@/components/jar/shell'
 import { AppRail } from '../components/app-rail/AppRail'
 import { RecoverableRenderErrorBoundary } from '../components/error-boundaries/RecoverableRenderErrorBoundary'
 import { FloatingTerminalToggleButton } from '../components/floating-terminal/trigger/FloatingTerminalToggleButton'
@@ -134,6 +135,12 @@ export function AppWorkspaceShell(props: {
   floatingWorkspace: FloatingWorkspacePanelState
 }): React.JSX.Element {
   const t = useTranslate()
+  const workerTerminal = useContext(WorkerTerminalContext)
+  const jar = useJarShell()
+  const [localOpened, setLocalOpened] = useState(!jar)
+  if (!localOpened && props.layout.terminalWorkbenchVisible && !workerTerminal) {
+    setLocalOpened(true)
+  }
   const { layout, floatingWorkspace } = props
   const titlebarLeftControls = <TitlebarLeftControls layout={layout} />
   const pageColumnRef = useRef<HTMLDivElement | null>(null)
@@ -163,14 +170,17 @@ export function AppWorkspaceShell(props: {
   // never cross the card edge; the rounded card starts cleanly below the header row.
   const cardBelowHeader = layout.appRailWidth > 0 && layout.leftTitlebarChromeLayout.isFloating
   // Keep the workspace panel flush against the open right sidebar's 1px seam instead of separating them.
-  const connectedToRightSidebar = layout.showRightSidebarControls && layout.rightSidebarOpen
+  const connectedToRightSidebar =
+    !jar?.empty && layout.showRightSidebarControls && layout.rightSidebarOpen
   // Defer fetching RightSidebar until opened, then retain it when closed so plugin panels survive toggles.
   const [hasOpenedRightSidebar, setHasOpenedRightSidebar] = useState(layout.rightSidebarOpen)
   if (layout.rightSidebarOpen && !hasOpenedRightSidebar) {
     setHasOpenedRightSidebar(true)
   }
   const shouldMountRightSidebar =
-    layout.showRightSidebarControls && (layout.rightSidebarOpen || hasOpenedRightSidebar)
+    !jar?.empty &&
+    layout.showRightSidebarControls &&
+    (layout.rightSidebarOpen || hasOpenedRightSidebar)
 
   return (
     // Avoid active-worktree reset keys that remount whole surfaces during wake.
@@ -243,7 +253,7 @@ export function AppWorkspaceShell(props: {
                 {/* Why: overflow-clip (not hidden) so focus or scrollIntoView can't scroll the frame and expose a strip below the page. */}
                 <div className="relative flex flex-1 min-w-0 min-h-0 overflow-clip">
                   {/* Match the open sidebar header’s alignment to prevent toggle jitter. */}
-                  {showsFloatingRightSidebarToggle(layout) && (
+                  {!workerTerminal && showsFloatingRightSidebarToggle(layout) && (
                     <div
                       data-window-controls-inset=""
                       className="absolute top-0 z-10 flex h-(--app-header-height) items-center"
@@ -268,8 +278,10 @@ export function AppWorkspaceShell(props: {
                         : 'relative isolate flex flex-1 min-w-0 min-h-0 flex-col'
                     }
                   >
-                    {layout.shouldMountTerminalWorkbench ? (
-                      <TerminalWorkbenchContainer isVisible={layout.terminalWorkbenchVisible}>
+                    {layout.shouldMountTerminalWorkbench && localOpened ? (
+                      <TerminalWorkbenchContainer
+                        isVisible={layout.terminalWorkbenchVisible && !workerTerminal}
+                      >
                         <Suspense fallback={null}>
                           <RecoverableRenderErrorBoundary
                             boundaryId="terminal.workbench"
@@ -300,7 +312,7 @@ export function AppWorkspaceShell(props: {
                           'Retry the page or navigate to another Orca surface.'
                         )}
                       >
-                        <ActivePage layout={layout} />
+                        {workerTerminal || <ActivePage layout={layout} />}
                       </RecoverableRenderErrorBoundary>
                     </Suspense>
                   </div>

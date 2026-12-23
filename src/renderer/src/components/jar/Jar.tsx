@@ -1,57 +1,163 @@
+import { useLocalAutosave } from './worker-documents'
 import { useTranslate } from '@/i18n/use-translate'
-import { ComputerPopup } from './ComputerList'
-import { workerActions } from './actions'
-import { useEffect, useState } from 'react'
-import {
-  ChevronDown,
-  ChevronRight,
-  Ellipsis,
-  House,
-  Layers,
-  LogOut,
-  Plus,
-  Server,
-  Terminal,
-  X
-} from 'lucide-react'
+import { useWorkerProjects } from './projects'
+import { JarContext, JarSlots } from './shell'
+import { appStoreActions } from '@/store/actions'
+import { useAppStore } from '@/store'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
+import { returnToTerminalView } from '@/components/app-rail/app-rail-navigation'
+import { savedLocalWorkers, openLocalWorker, type LocalWorker } from './local-workers'
+import { WorkerTree } from './WorkerTree'
+import { workerActions, type Modal } from './actions'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { WorkerWelcome } from './WorkerWelcome'
+import { FolderOpen, Plus, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Header, SignIn } from './SignIn'
+import { AccountDialog } from './AccountDialog'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog'
-import { bridge, remember, recalled, send, type State } from './bridge'
+import {
+  bridge,
+  remember,
+  recalled,
+  send,
+  isTerminalDisconnect,
+  type Worker,
+  type State
+} from './bridge'
 import { Workspace } from './Workspace'
-import { Health, HostDot } from './Health'
+import { Health } from './Health'
 import { Enrollment } from './Enrollment'
-type Modal = { title: string; content: React.ReactNode }
-export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
+export function Jar({ children }: { children: React.ReactNode }): React.JSX.Element {
   const t = useTranslate()
-  const [state, set] = useState<State>()
-  const [current, pick] = useState(recalled('worker'))
-  const [computers, manage] = useState(false)
+  const [remote, set] = useState<State>()
+  const [locals, save] = useState(savedLocalWorkers)
+  const [workersOpen, open] = useState(recalled('pane') !== 'workspaces')
+  const terminalView = useAppStoreKey('activeView', (v) => v === 'terminal')
+  const visible = workersOpen && terminalView
+  const projects = remote?.projects ?? []
+  const { state, changeProject, localId } = useWorkerProjects(remote, locals, t('jar.home', 'Home'))
+  const [current, pick] = useState('')
+  const [waiting, setWaiting] = useState<string[]>([])
+  const setConnection = useCallback((tab: string, pending: boolean) => {
+    setWaiting((previous) =>
+      pending
+        ? previous.includes(tab)
+          ? previous
+          : [...previous, tab]
+        : previous.filter((id) => id !== tab)
+    )
+  }, [])
+  useLocalAutosave()
+  const [account, setAccount] = useState(false)
+  const [username, setUsername] = useState('')
+  const [filesTarget, setFilesTarget] = useState<HTMLDivElement | null>(null)
   const [online, connect] = useState(false)
   const [alarm, warn] = useState('')
   const [modal, show] = useState<Modal>()
   const [installing, install] = useState(false)
-  const [status, progress] = useState('')
+  const [installBusy, setInstallBusy] = useState(false)
   const [collapsed, collapse] = useState(recalled('collapsed').split(','))
-  const [popup, pop] = useState(false)
+
   const [busy, wait] = useState(false)
   const [pending, setPending] = useState('')
 
-  function select(id: string): void {
-    manage(false)
-    pick(id)
-    remember('worker', id)
-    pop(false)
+  const [linking, link] = useState<{ w: Worker; name: string; known: string[] }>()
+  function create(w: Worker): void {
+    if (w.host === 'local') {
+      select(w)
+      return
+    }
+    const p = state.projects.find((v) => v.id === w.project)
+    if (!p || !online || !state.hosts.some((h) => h.id === w.host && h.online)) {
+      warn(t('jar.offline', 'Offline'))
+      return
+    }
+    if (p.id.startsWith('local:')) {
+      link({ w, name: p.name, known: projects.map((v) => v.id) })
+      send({ op: 'project', name: p.name })
+      return
+    }
+    setPending(w.id)
+    send({ op: 'create', worker: w.id, name: w.name, project: w.project, host: w.host })
   }
+  useEffect(() => {
+    if (!linking || !remote) {
+      return
+    }
+    const p = remote.projects.find((v) => v.name === linking.name && !linking.known.includes(v.id))
+    if (p) {
+      const { w } = linking
+      remember(w.project, p.id)
+      link(undefined)
+      setPending(w.id)
+      send({ op: 'create', worker: w.id, name: w.name, project: p.id, host: w.host })
+    }
+  }, [linking, remote])
+  const showWorkers = useCallback((value: boolean): void => {
+    if (value) {
+      returnToTerminalView(useAppStore)
+      appStoreActions.setSidebarBody('workspaces')
+      appStoreActions.setSidebarOpen(true)
+    }
+    remember('pane', value ? 'workers' : 'workspaces')
+    open(value)
+    if (!value) {
+      pick('')
+    }
+  }, [])
+  function updateLocal(next: LocalWorker[]): void {
+    remember('local', JSON.stringify(next))
+    save(next)
+  }
+  function select(w: Worker): void {
+    if (w.host === 'local') {
+      const result = openLocalWorker(
+        { ...w, project: localId(w.project) },
+        locals.find((v) => v.id === w.id)
+      )
+      if (!result) {
+        warn(t('jar.chooseLocal', 'Open a local workspace before starting this worker.'))
+        return
+      }
+      updateLocal(
+        locals.some((v) => v.id === w.id)
+          ? locals.map((v) => (v.id === w.id ? result : v))
+          : [...locals, result]
+      )
+    }
+    pick(w.id)
+  }
+  function changeLocal(w: Worker, project?: string): void {
+    const item = locals.find((v) => v.id === w.id)
+    if (!item) {
+      return
+    }
+    if (
+      !project &&
+      useAppStore.getState().tabsByWorktree[item.folder]?.some((v) => v.id === item.tab)
+    ) {
+      appStoreActions.closeTab(item.tab)
+    }
+    updateLocal(
+      project
+        ? locals.map((v) => (v.id === w.id ? { ...v, project: localId(project) } : v))
+        : locals.filter((v) => v.id !== w.id)
+    )
+  }
+  useEffect(() => {
+    if (!terminalView) {
+      pick('')
+    }
+  }, [terminalView])
   function fold(id: string): void {
     const ids = collapsed.includes(id) ? collapsed.filter((v) => v !== id) : [...collapsed, id]
     collapse(ids)
     remember('collapsed', ids.join(','))
   }
   useEffect(() => {
-    document.title = 'Jar'
     const off = bridge.listen((m) => {
       if (m.op === 'state') {
+        setUsername(m.user)
         set({ projects: m.projects, hosts: m.hosts, workers: m.workers })
         connect(true)
         wait(false)
@@ -59,7 +165,19 @@ export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
       if (m.op === 'lost') {
         connect(false)
         wait(false)
-        warn(t('jar.connectionLostRetrying', 'Connection lost. Retrying…'))
+        link(undefined)
+        if (busy) {
+          warn(t('jar.connectionLostRetrying', 'Connection lost. Retrying…'))
+        }
+      }
+      if (m.op === 'unavailable') {
+        wait(false)
+        warn(
+          t(
+            'jar.coreUnavailable',
+            'Cannot reach Jar Core. Check your connection and try signing in again.'
+          )
+        )
       }
       if (m.op === 'denied') {
         set(undefined)
@@ -67,16 +185,15 @@ export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
         wait(false)
         warn(t('jar.signInFailedCheckThe', 'Sign-in failed. Check the password and paired Mac.'))
       }
-      if (m.op === 'error') {
+      if (m.op === 'error' && !isTerminalDisconnect(m)) {
+        link(undefined)
         warn(m.error)
         setPending('')
-      }
-      if (m.op === 'setup') {
-        progress(m.label)
       }
     })
     const error = (ev: Event): void => {
       if (ev instanceof CustomEvent && typeof ev.detail === 'string') {
+        link(undefined)
         warn(ev.detail)
       }
     }
@@ -85,24 +202,26 @@ export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
       off()
       window.removeEventListener('jar-error', error)
     }
-  }, [t])
+  }, [t, busy])
   useEffect(() => {
     if (online) {
       warn('')
     }
   }, [online])
   useEffect(() => {
-    if (pending && state?.workers.some((w) => w.id === pending)) {
-      select(pending)
+    if (pending && remote?.workers.some((w) => w.id === pending)) {
+      pick(pending)
       setPending('')
     }
-  }, [state, pending])
+  }, [remote, pending])
   function addHost(): void {
-    pop(false)
-    progress('')
-    install(true)
+    if (remote) {
+      install(true)
+    } else {
+      setAccount(true)
+    }
   }
-  const { confirm, form, move, menu, projectMenu } = workerActions(
+  const actions = workerActions(
     t,
     state,
     online,
@@ -110,273 +229,169 @@ export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
     fold,
     show,
     addHost,
-    setPending
+    create,
+    changeLocal,
+    changeProject
   )
-  const worker = state?.workers.find((w) => w.id === current)
+  const activeTabId = useAppStoreKey('activeTabId')
+  const activeLocal = locals.some((w) => w.id === current)
+    ? locals.find((w) => w.tab === activeTabId)
+    : undefined
+  const worker = remote?.workers.find((w) => w.id === current)
   const computer = state?.hosts.find((h) => h.id === worker?.host)
   const notice = alarm && (
-    <div role="alert" className="flex items-center gap-2 p-2 border rounded-md bg-card text-sm">
-      <span className="flex-1">{alarm}</span>
-      <Button variant="ghost" size="icon-xs" onClick={() => warn('')}>
+    <div
+      role="alert"
+      className="mx-2 flex items-center gap-2 p-2 border rounded-md bg-card text-xs"
+    >
+      <span className="flex-1 min-w-0 break-words">{alarm}</span>
+      <Button
+        aria-label={t('jar.dismissError', 'Dismiss error')}
+        variant="ghost"
+        size="icon-xs"
+        onClick={() => warn('')}
+      >
         <X />
       </Button>
     </div>
   )
-  const legacyButton = (
-    <Button
-      variant="ghost"
-      size="sm"
-      onClick={() => {
-        void bridge.call({ op: 'logout' })
-        legacy()
-      }}
-    >
-      <Layers />
-      {t('jar.localWorkspaces', 'Local workspaces')}
-    </Button>
+  const sidebar = visible && (
+    <>
+      {!account && notice}
+      <WorkerTree
+        state={state}
+        current={activeLocal?.id ?? current}
+        reconnecting={waiting.length > 0}
+        online={online}
+        collapsed={collapsed}
+        fold={fold}
+        select={select}
+        actions={actions}
+        linking={!!linking}
+      />
+    </>
   )
-  if (!state) {
-    return (
-      <SignIn busy={busy} wait={wait} warn={warn} notice={notice} legacyButton={legacyButton} />
-    )
-  }
+  const addProject = visible && (
+    <>
+      <Button
+        variant="ghost-muted"
+        size="icon-xs"
+        title={t('jar.localWorkspaces', 'Local workspaces')}
+        aria-label={t('jar.localWorkspaces', 'Local workspaces')}
+        onClick={() => showWorkers(false)}
+      >
+        <FolderOpen />
+      </Button>
+      <Button
+        size="icon-xs"
+        variant="ghost-muted"
+        aria-label={t('jar.addProject', 'Add project')}
+        onClick={() => actions.form(t('jar.newProject', 'New project'), 'project')}
+      >
+        <Plus />
+      </Button>
+    </>
+  )
+  const terminal = visible && worker && (
+    <Workspace
+      key={worker.id}
+      worker={worker}
+      online={online && !!computer?.online}
+      confirm={actions.confirm}
+      filesTarget={filesTarget}
+      onConnection={setConnection}
+    />
+  )
+  const empty = visible && !state.workers.some((w) => w.id === current)
+  const shell = useMemo(
+    () => ({
+      showWorkers,
+      empty,
+      workersActive: visible,
+      username: remote ? username : '',
+      openAccount: () => setAccount(true)
+    }),
+    [showWorkers, visible, username, remote, empty]
+  )
   return (
-    <div
-      className="h-full flex flex-col bg-sidebar text-foreground"
-      onKeyDown={(e) => {
-        if (e.key === 'Escape') {
-          pop(false)
+    <JarContext.Provider value={shell}>
+      <JarSlots
+        sidebar={sidebar}
+        terminal={
+          empty ? <WorkerWelcome state={state} linking={!!linking} actions={actions} /> : terminal
         }
-      }}
-    >
-      <Header />
-      <div className="flex min-h-0 flex-1" onClick={() => pop(false)}>
-        <div className="flex flex-col items-center gap-2 p-1">
-          <Button
-            size="icon"
-            variant={worker || computers ? 'ghost' : 'secondary'}
-            aria-label={t('jar.home', 'Home')}
-            onClick={() => select('')}
-          >
-            <House />
-          </Button>
-          <Button
-            aria-label={t('jar.computers', 'Computers')}
-            variant={computers ? 'secondary' : 'ghost'}
-            size="icon"
-            onClick={() => {
-              select('')
-              manage(true)
-            }}
-          >
-            <Server />
-          </Button>
-          <div className="flex-1" />
-          <Button
-            size="icon"
-            aria-label={t('jar.signOut', 'Sign out')}
-            variant="ghost"
-            onClick={() => {
-              void bridge.call({ op: 'logout' })
-              location.reload()
-            }}
-          >
-            <LogOut />
-          </Button>
-        </div>
-        <aside className="flex w-60 flex-col gap-2 p-2 overflow-y-auto scrollbar-sleek">
-          <div className="flex items-center px-2">
-            <h2 className="text-xs font-semibold text-muted-foreground flex-1">
-              {t('jar.projects', 'Projects')}
-            </h2>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label={t('jar.addProject', 'Add project')}
-              onClick={() => form(t('jar.newProject', 'New project'), 'project')}
-            >
-              <Plus />
-            </Button>
-          </div>
-          {state.projects.map((p) => (
-            <section
-              key={p.id}
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={(e) => {
-                e.preventDefault()
-                const w = state.workers.find((w) => w.id === e.dataTransfer.getData('jar-worker'))
-                if (w) {
-                  move(w, p.id)
-                  return
-                }
-                const src = e.dataTransfer.getData('jar-project')
-                if (src && src !== p.id && state.projects.some((v) => v.id === src)) {
-                  const ids = state.projects.map((v) => v.id).filter((v) => v !== src)
-                  ids.splice(ids.indexOf(p.id), 0, src)
-                  send({ op: 'order', ids })
-                }
-              }}
-            >
-              <div
-                className="flex items-center"
-                draggable
-                onDragStart={(e) => e.dataTransfer.setData('jar-project', p.id)}
-              >
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="min-w-0 flex-1 justify-start"
-                  onClick={() => fold(p.id)}
-                >
-                  {collapsed.includes(p.id) ? <ChevronRight /> : <ChevronDown />}
-                  <span className="truncate">{p.name}</span>
-                </Button>
-                <Button
-                  size="icon-xs"
-                  variant="ghost"
-                  aria-label={t('jar.projectOptions', 'Project options')}
-                  onClick={() => projectMenu(p)}
-                >
-                  <Ellipsis />
-                </Button>
-                <Button
-                  size="icon-xs"
-                  variant="ghost"
-                  aria-label={t('jar.addWorkerToName', 'Add worker to {{name}}', { name: p.name })}
-                  onClick={() =>
-                    form(
-                      t('jar.addWorkerName', 'Add worker · {{name}}', { name: p.name }),
-                      'create',
-                      p
-                    )
-                  }
-                >
-                  <Plus />
-                </Button>
-              </div>
-              {!collapsed.includes(p.id) &&
-                state.workers
-                  .filter((w) => w.project === p.id)
-                  .map((w) => {
-                    const h = state.hosts.find((h) => h.id === w.host)
-                    return (
-                      <div
-                        key={w.id}
-                        className={`flex items-center rounded-md ${
-                          current === w.id ? 'bg-secondary ring-1 ring-border' : ''
-                        }`}
-                        draggable
-                        onDragStart={(e) => e.dataTransfer.setData('jar-worker', w.id)}
-                        onContextMenu={(e) => {
-                          e.preventDefault()
-                          menu(w)
-                        }}
-                      >
-                        <Button
-                          variant="ghost"
-                          size="lg"
-                          className="flex-1 min-w-0 justify-start"
-                          onClick={() => select(w.id)}
-                        >
-                          <HostDot online={online && !!h?.online} />
-                          <span className="text-left min-w-0">
-                            <span className="block truncate">{w.name}</span>
-                            <span className="block truncate text-xs text-muted-foreground font-normal">
-                              {h?.name}
-                            </span>
-                          </span>
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon-xs"
-                          aria-label={t('jar.workerOptions', 'Worker options')}
-                          onClick={() => menu(w)}
-                        >
-                          <Ellipsis />
-                        </Button>
-                      </div>
-                    )
-                  })}
-            </section>
-          ))}
-          <div className="flex-1" />
-          {legacyButton}
-        </aside>
-        <main className="min-w-0 flex flex-col flex-1 bg-background border rounded-lg mr-2 overflow-auto scrollbar-sleek">
-          {notice}
-          {worker ? (
-            <>
-              <div className="h-10 px-4 flex items-center gap-2 border-b text-sm">
-                <Terminal className="size-4" />
-                <strong className="flex-1">{worker.name}</strong>
-                <HostDot online={online && !!computer?.online} />
-                {computer?.name}
-              </div>
-              <Workspace
-                key={worker.id}
-                worker={worker}
-                online={online && !!computer?.online}
-                confirm={confirm}
-              />
-            </>
-          ) : (
-            <Health
-              summary={!computers}
-              workerCount={state.workers.length}
-              hosts={online ? state.hosts : state.hosts.map((h) => ({ ...h, online: false }))}
-              add={addHost}
-              remove={(h) =>
-                confirm(
-                  t('jar.revokeAccessForName', 'Revoke access for {{name}}?', { name: h.name }),
-                  () => send({ op: 'removeHost', host: h.id })
-                )
-              }
-            />
-          )}
-        </main>
-      </div>
-      <footer className="flex items-center px-3 py-1 gap-2 text-xs text-muted-foreground">
-        <HostDot online={online} />
-        {online
-          ? t('jar.connectedToJarCore', 'Connected to Jar Core')
-          : t('jar.reconnecting', 'Reconnecting…')}
-        <div className="flex-1" />
-        <Button variant="ghost" size="xs" onClick={() => pop(!popup)}>
-          <Server />
-          {t('jar.computers', 'Computers')}{' '}
-          {online ? state.hosts.filter((h) => h.online).length : 0}
-        </Button>
-      </footer>
-      {popup && (
-        <ComputerPopup
-          hosts={state.hosts}
-          online={online}
-          open={() => {
-            select('')
-            manage(true)
-          }}
-          addHost={addHost}
-        />
-      )}
+        filesRef={setFilesTarget}
+        addProject={addProject}
+        computers={
+          <Health
+            signedIn={!!remote}
+            online={online}
+            hosts={state.hosts}
+            add={addHost}
+            remove={(h) =>
+              actions.confirm(
+                t('jar.revokeAccessForName', 'Revoke access for {{name}}?', { name: h.name }),
+                () => send({ op: 'removeHost', host: h.id })
+              )
+            }
+          />
+        }
+      >
+        {children}
+      </JarSlots>
+      <AccountDialog
+        account={account}
+        setAccount={setAccount}
+        username={remote ? username : ''}
+        online={online}
+        busy={busy}
+        wait={wait}
+        warn={warn}
+        notice={notice}
+        logout={() => {
+          void bridge.call({ op: 'logout' })
+          link(undefined)
+          setPending('')
+          set(undefined)
+          connect(false)
+          pick('')
+          warn('')
+          setAccount(false)
+        }}
+      />
       <Dialog
-        open={!!modal || installing}
+        open={!account && (!!modal || installing)}
         onOpenChange={(v) => {
-          if (!v) {
-            show(undefined)
+          if (!v && !installBusy) {
+            if (!installing) {
+              show(undefined)
+            }
             install(false)
           }
         }}
       >
-        <DialogContent>
+        <DialogContent
+          surface="security"
+          showCloseButton={!installBusy}
+          className={
+            installing
+              ? 'max-h-[90vh] overflow-y-auto scrollbar-sleek sm:max-w-md'
+              : 'max-h-[90vh] overflow-y-auto scrollbar-sleek sm:max-w-sm'
+          }
+        >
           <DialogTitle>
             {installing ? t('jar.addComputer', 'Add computer') : modal?.title}
           </DialogTitle>
           <DialogDescription className="sr-only">
             {t('jar.jarControls', 'Jar controls')}
           </DialogDescription>
-          {installing ? <Enrollment done={() => install(false)} status={status} /> : modal?.content}
+          {installing ? (
+            <Enrollment done={() => install(false)} onBusy={setInstallBusy} />
+          ) : (
+            modal && actions.renderForm(modal)
+          )}
         </DialogContent>
       </Dialog>
-    </div>
+    </JarContext.Provider>
   )
 }

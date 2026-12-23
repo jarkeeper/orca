@@ -1,6 +1,6 @@
 import { app, dialog, ipcMain } from 'electron'
 import { guardedSafeStorage as safeStorage } from '../host/safe-storage-availability'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { loadPairingKey } from './pairing-key'
 import { homedir } from 'node:os'
 import { sign } from 'node:crypto'
@@ -32,13 +32,14 @@ function logout(): void {
   socket?.terminate()
   socket = undefined
 }
-async function login(password: string): Promise<void> {
+async function login(user: string, password: string): Promise<void> {
   logout()
   const session = generation
   const key = await loadPairingKey(app.getPath('userData'), homedir(), (cipher) =>
     safeStorage.decryptStringAsync(cipher)
   )
   let attempts = 0
+  let signedIn = false
   function dial(): void {
     if (generation !== session) {
       return
@@ -95,7 +96,9 @@ async function login(password: string): Promise<void> {
         return
       }
       if (meta.op === 'state') {
+        meta.user = user
         authenticated = true
+        signedIn = true
         attempts = 0
       }
       if (meta.op === 'enroll') {
@@ -111,6 +114,11 @@ async function login(password: string): Promise<void> {
         return
       }
       authenticated = false
+      if (!signedIn) {
+        logout()
+        notify({ op: 'unavailable' })
+        return
+      }
       notify({ op: 'lost' })
       retry = setTimeout(dial, Math.min(30000, 800 * 2 ** attempts++) + Math.random() * 400)
     })
@@ -138,7 +146,7 @@ export function registerJarClient(): void {
         if (m.user !== 'ali' || typeof m.password !== 'string' || !m.password) {
           throw new Error('Enter the account credentials.')
         }
-        return login(m.password)
+        return login(m.user, m.password)
       case 'logout':
         logout()
         return
@@ -148,11 +156,17 @@ export function registerJarClient(): void {
           defaultPath: join(homedir(), '.ssh'),
           properties: ['openFile']
         })
+        if (result.canceled || !result.filePaths[0]) {
+          return
+        }
         selectedKey = result.filePaths[0]
-        return selectedKey?.split('/').pop()
+        return basename(selectedKey)
       }
       case 'install': {
         const args = parseComputer(m.computer)
+        if (args.key && (!selectedKey || basename(selectedKey) !== args.key)) {
+          throw new Error('Choose the SSH key again.')
+        }
         return install(
           args,
           () =>
@@ -172,7 +186,7 @@ export function registerJarClient(): void {
               }
               send({ op: 'enroll', name: args.name })
             }),
-          (label) => notify({ op: 'setup', label }),
+          (label, progress) => notify({ op: 'setup', label, progress }),
           args.key ? selectedKey : undefined
         )
       }
@@ -182,5 +196,5 @@ export function registerJarClient(): void {
         send(m, b)
     }
   })
-  app.on('before-quit', logout)
+  app.once('will-quit', logout)
 }

@@ -1,3 +1,4 @@
+import { isPackagedJar } from '../../jar/packaged'
 import { app, type Event } from 'electron'
 import {
   closeBrowserHubLoader,
@@ -222,6 +223,7 @@ function installWillQuitHandler(): void {
                   }
                 ]
               },
+              stopLocalDaemon: isPackagedJar() && !state.isServeMode && !updateQuitInProgress,
               isDevParentShutdown: isDevParentShutdownRequested
             }
           )
