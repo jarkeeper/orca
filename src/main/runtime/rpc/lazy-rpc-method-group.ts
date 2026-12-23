@@ -27,8 +27,11 @@ export function prefixRpcMethodGroup(
 }
 
 function removedMethod(name: string): boolean {
-  return /^(?:bots?|artifacts|computer|emulator|plugins?|speech|voice|dictation|slack|telegram|lark)\./.test(
-    name
+  return (
+    name === 'network.browserTunnel' ||
+    /^(?:automations?|webhooks|browser|desktopBrowserBridge|botShare|sharedBots|bots?|artifacts|computer|emulator|plugins?|speech|voice|dictation|slack|telegram|lark)\./.test(
+      name
+    )
   )
 }
 

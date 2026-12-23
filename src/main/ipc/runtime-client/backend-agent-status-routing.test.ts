@@ -204,8 +204,6 @@ describe('backend agentStatus IPC & hook intake routing', () => {
       services: {
         // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: stats collector is unused by agentStatus handlers.
         stats: { getSummary: () => ({}) } as unknown as StatsCollector,
-        // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: automations service is unused by agentStatus handlers.
-        automations: {} as never,
         getAdditionalCodexHomePaths: () => []
       },
       hasLiveDesktopRenderer: () => true,

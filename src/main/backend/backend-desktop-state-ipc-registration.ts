@@ -1,3 +1,4 @@
+import { liteZshAction } from '../pty/shell-startup/lite-zsh'
 import type { ActivityMarkPatch } from '../../shared/agent-status/activity-marks/activity-mark-patch'
 import { isAgentStatusHooksEnabledForAgent } from '../../shared/agent-hook-listener/configuration/agent-status-hooks-setting'
 import { haveSameDisabledTuiAgents } from '../../shared/agent-launch/catalog/tui-agent-selection'
@@ -168,6 +169,7 @@ export function registerBackendDesktopStateIpcHandlers(
     }
     return withEffectiveSharedCodexServersSetting(store.getSettings())
   }
+  registrar.handle('settings:liteZsh', (_event, action: unknown) => liteZshAction(action))
   registrar.handle('settings:get', async () => {
     await readSettingsWithRuntimeEnvironmentPreference(store, userDataPath)
     return readSettledSettings()

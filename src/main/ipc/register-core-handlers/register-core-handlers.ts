@@ -1,5 +1,7 @@
 import { registerDesktopReceipts } from '../settings/desktop-cli-receipts'
 import { registerAgentCliAutoUpdate } from '../settings/agent-cli-auto-update'
+import { join } from 'node:path'
+import { startLiteZsh } from '../../pty/shell-startup/lite-zsh'
 import { app, ipcMain, type IpcMainInvokeEvent } from 'electron'
 import { MAIN_WINDOW_KEY } from '../../../shared/window-ownership/window-claims'
 import { hasFullTrustWindow, windowOfSender } from '../../window/app-window-registry'
@@ -32,7 +34,7 @@ import { folderWorkspacePathsFromList } from '../../ai-vault/discovery/ai-vault-
 import { registerLazyNativeChatHandlers } from '../lazy-native-chat-handlers'
 import { registerLazyNativeChatFrameCaptureHandler } from '../../window/capture/lazy-native-chat-frame-capture'
 import { registerNotificationHandlers } from '../notifications/notifications'
-import { registerLazyBrowserHubHandlers } from '../browser/lazy-browser-hub-ipc'
+
 import { registerSessionHandlers } from '../session'
 import { registerSettingsHandlers } from '../settings/settings'
 import { installFloatingWorkspaceKeybindingSync } from '../../keybindings/floating-workspace-keybinding-sync'
@@ -41,7 +43,7 @@ import {
   registerLazySkillsHandlers
 } from '../skills/lazy-skills-handlers'
 import { registerLazyWorkspacePortHandlers } from '../ports/lazy-workspace-ports-handlers'
-import { registerLazyAutomationHandlers } from '../lazy-automations-handlers'
+
 import { registerLazyKeybindingHandlers } from '../lazy-keybindings-handlers'
 import { registerTelemetryHandlers } from '../telemetry'
 import { registerLazyPluginHandlers } from '../plugins/lazy-plugins-ipc'
@@ -83,7 +85,7 @@ export async function registerCoreHandlers(
   codexAccounts: CodexAccountService,
   claudeAccounts: ClaudeAccountService,
   rateLimits: RateLimitService,
-  automations?: Pick<AutomationService, 'externalProbePriority'>,
+  _automations?: Pick<AutomationService, 'externalProbePriority'>,
   commitMessageAgentEnv?: CommitMessageAgentEnvironmentResolvers,
   agentAwakeService?: AgentAwakeService,
   crashReports?: CrashReportStore,
@@ -138,14 +140,17 @@ export async function registerCoreHandlers(
     }
     registerStatsHandlers(stats)
     registerNotificationHandlers(store, runtime)
+    if (process.platform === 'darwin') {
+      await startLiteZsh(
+        app.getPath('userData'),
+        app.isPackaged ? process.resourcesPath : join(app.getAppPath(), '.build')
+      )
+    }
     registerSettingsHandlers(store, agentAwakeService)
     registerAgentCliAutoUpdate(runtime, store)
     registerDesktopReceipts(runtime)
     registerLazySkillsHandlers(store, runtime)
     registerLazySkillDeleteIpcHandlers(store, runtime)
-    if (automations) {
-      registerLazyAutomationHandlers(store, automations)
-    }
     const resolvePluginService = (): PluginService | undefined =>
       lifecycleOptions.getPluginService?.() ?? pluginService
     if (keybindings) {
@@ -180,10 +185,6 @@ export async function registerCoreHandlers(
     registerOrcaProfileHandlers(store, orcaAccount, {
       onBeforeRelaunch: lifecycleOptions.onBeforeRelaunch,
       onRelaunchCommitted: lifecycleOptions.onRelaunchCommitted
-    })
-    registerLazyBrowserHubHandlers((hub, registrar) => {
-      hub.setAgentBrowserBridgeRef(runtime.getAgentBrowserBridge())
-      hub.registerBrowserHandlers(store, registrar)
     })
     registerSessionHandlers(store, runtime, ipcMain, (event: IpcMainInvokeEvent) => {
       const sender = event?.sender ? windowOfSender(event.sender) : null

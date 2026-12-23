@@ -1130,35 +1130,6 @@
       "description": "至少要顯示一個區塊。",
       "botsUnavailable": "Bots 已關閉。"
     },
-    "pages": {
-      "groups": {
-        "agents": "代理程式",
-        "connections": "連線",
-        "workspace": "工作區",
-        "app": "應用程式"
-      },
-      "general": "一般",
-      "plugins": "外掛",
-      "agents": "代理程式",
-      "bots": "Bots",
-      "orchestration": "編排",
-      "automations": "自動化",
-      "skillsMcp": "技能與 MCP",
-      "remoteHosts": "遠端主機",
-      "mobile": "行動裝置",
-      "integrations": "整合",
-      "sharing": "分享",
-      "workspacesInput": "工作區與輸入",
-      "terminal": "終端機",
-      "gitReview": "Git 與審查",
-      "appearance": "外觀",
-      "notifications": "通知",
-      "keyboardShortcuts": "鍵盤快速鍵",
-      "privacySecurity": "隱私權與安全性",
-      "usageAccounts": "用量與帳戶",
-      "chat": "聊天",
-      "browser": "瀏覽器"
-    },
     "chat": {
       "permissionsAgentsLink": "設定 → 代理程式",
       "permissionsTitle": "新聊天的權限",
@@ -1369,11 +1340,6 @@
         "terminalControlledTooltip": "關閉「與終端機介面一致」即可自訂此項。"
       },
       "editorTheme": {
-        "light": "淺色編輯器主題",
-        "lightDescription": "淺色模式下的編輯器、差異檢視與筆記本配色。",
-        "dark": "深色編輯器主題",
-        "darkDescription": "深色模式下的編輯器、差異檢視與筆記本配色。",
-        "followApp": "與應用程式主題相同",
         "title": "編輯器主題",
         "description": "獨立於應用程式主題設定程式碼編輯器、差異檢視和筆記本的顏色。",
         "keyword": {
@@ -2841,13 +2807,9 @@
         }
       },
       "confirmations": {
-        "artifactHelp": "任何持有其公開連結的人都會失去存取權。",
         "pinned": "關閉固定的分頁",
         "workspace": "刪除工作區",
         "runningHelp": "停止仍在執行的代理程式或指令前先詢問。",
-        "artifact": "刪除成品",
-        "automationHelp": "其執行紀錄也會一併刪除。",
-        "automation": "刪除自動化",
         "title": "確認提示",
         "running": "關閉執行中的聊天或終端機",
         "chat": "刪除聊天",
@@ -2868,7 +2830,6 @@
           "claude": "Claude",
           "auto_save": "自動儲存",
           "source": "來源",
-          "share": "分享",
           "star": "星號",
           "gsd": "GSD",
           "update": "更新",
@@ -2878,10 +2839,8 @@
           "ask_before": "事先詢問",
           "confirmations": "確認提示",
           "command_line": "命令列",
-          "artifact": "成品",
           "version": "版本",
           "spaces": "空格",
-          "link": "連結",
           "tabs": "分頁",
           "tab_characters": "定位字元",
           "trim": "去除空白",
@@ -3481,7 +3440,6 @@
     "toggleRightSidebar": "顯示/隱藏右側邊欄",
     "showStatusBar": "顯示狀態列",
     "showTasksButton": "顯示任務按鈕",
-    "showAutomationsButton": "顯示自動化按鈕",
     "showMobileButton": "顯示 Orca Mobile 按鈕",
     "showTitlebarAppName": "顯示標題列應用程式名稱",
     "view": "檢視",
@@ -3698,7 +3656,6 @@
     "store": {
       "slices": {
         "browser": {
-          "d175274b6d": "新瀏覽器分頁",
           "08fc23631d": "瀏覽器",
           "remoteCookieImportUnavailable": "遠端執行環境啟用期間無法手動匯入 Cookie 檔案。"
         },
@@ -4761,12 +4718,10 @@
         "registrationToastTitle": "Orca 需要將 CLI 註冊至 PATH。"
       },
       "clientCreationActionPolicy": {
-        "floatingBrowserUnavailable": "網頁用戶端的浮動工作區無法使用受管理的瀏覽器分頁。",
         "localBrowserUnavailable": "網頁用戶端中受管理的瀏覽器分頁必須由支援此功能的配對執行環境建立。",
         "managedBrowserUnavailable": "由於此網頁用戶端配對的執行環境不支援瀏覽器串流，無法使用受管理的瀏覽器分頁。",
         "mobileEmulatorUnavailable": "網頁用戶端無法使用手機模擬器。",
-        "runtimeBrowserUnavailable": "由於配對的執行環境不支援瀏覽器串流，無法使用受管理的瀏覽器分頁。",
-        "sharedHostEmulatorUnavailable": "此共用工作區所在的電腦需要更新版 Orca 才能使用手機模擬器。"
+        "runtimeBrowserUnavailable": "由於配對的執行環境不支援瀏覽器串流，無法使用受管理的瀏覽器分頁。"
       },
       "editor": {
         "fileOperations": {
@@ -9349,7 +9304,6 @@
         },
         "SidebarNav": {
           "80611a8b10": "搜尋",
-          "0c3395fd32": "搜尋工作樹和瀏覽器分頁",
           "c86d83b5c3": "新功能",
           "1b5c41caee": "Orca Mobile",
           "f323383e9a": "自動化",
@@ -10765,7 +10719,6 @@
           "907888cd09": "應用程式圖示",
           "8e374ce9a3": "檔案瀏覽器",
           "3a5d06686d": "狀態列",
-          "7be0027489": "顯示自動化按鈕",
           "8063dd3b6b": "標題列中的應用程式名稱",
           "d2b4ddbea0": "顯示 Orca Mobile 按鈕",
           "657a7230a2": "介面字型",
@@ -11037,15 +10990,6 @@
           "515baa0f5c": "螢幕錄製"
         },
         "ExperimentalPane": {
-          "agentHibernation": {
-            "copy": "閒置一段時間後停止背景代理程式終端機。重新開啟可恢復受支援的工作階段。由 Orca 啟動的代理程式會保留啟動選項，其他代理程式可能使用目前預設值。此功能為實驗性功能。",
-            "description": "閒置一段時間後停止背景代理程式終端機。重新開啟可恢復受支援的工作階段。",
-            "idleMinutesDescription": "背景代理程式完成後的閒置時間。",
-            "idleMinutesLabel": "休眠等待時間",
-            "idleMinutesSuffix": "分鐘",
-            "title": "讓閒置代理程式進入休眠",
-            "toggleLabel": "切換代理程式休眠"
-          },
           "nativeChat": {
             "resumeTitle": "重新啟動後恢復執行中的代理程式",
             "resumeCopy": "Orca 重新啟動時會恢復中斷的聊天。這部電腦重新啟動後，也會重新開啟支援的終端機代理程式，並要求當時正在工作的代理程式繼續執行任務。",
@@ -11080,12 +11024,6 @@
             "description": "位於左側邊緣的圖示列，用於在工作區和其他頁面之間切換。",
             "copy": "在工作區清單左側加入圖示列。「工作區」、「設定」和「說明」會移到圖示列上，且清單收合時圖示列仍會顯示。",
             "toggleLabel": "切換應用程式導覽列"
-          },
-          "sharedCodexServers": {
-            "title": "共用 Codex 伺服器",
-            "description": "在同一個行程中執行設定相同的 Codex 聊天。",
-            "copy": "新的本機聊天啟動更快，記憶體用量更低。若行程當機，所有共用的聊天都會重新連線。遠端與 WSL 聊天仍使用獨立行程。",
-            "toggleLabel": "切換共用 Codex 伺服器"
           },
           "activityCenter": {
             "title": "活動中心",
@@ -11197,10 +11135,8 @@
           "externalWorktrees": "外部工作樹",
           "externalWorktreesDescription": "選擇此主機要顯示哪些在 Orca 外建立的工作樹。",
           "ad65d146f6": "在應用程式中開啟",
-          "2ffd7c4fc8": "刪除成品前詢問",
           "c2d4beaf3a": "刪除工作區之前詢問",
-          "9d0ef6a2a6": "工作區目錄",
-          "3ae2a59ce9": "刪除自動化之前詢問"
+          "9d0ef6a2a6": "工作區目錄"
         },
         "GhosttyImportModal": {
           "f96688b6bc": "取消",
@@ -11459,15 +11395,10 @@
         },
         "NotificationsPane": {
           "2772d2f257": "當觸發工作樹已經可見時跳過通知。",
-          "2a42dd8d6f": "音量",
-          "4aa5085cd7": "自訂：",
-          "c258cb96dc": "選擇通知聲音",
-          "2a2033c388": "選擇傳送桌面通知時 Orca 播放的警報。",
           "b6fc369244": "背景終端機發出響鈴字元。",
           "e4b5e909ff": "關閉後，會將側邊欄「隱藏」開關所隱藏之工作區的桌面與手機通知靜音，並隱藏其未讀圓點。",
           "55f901a59b": "程式設計代理程式完成工作並進入閒置狀態。",
           "deff6d30da": "背景事件的原生系統通知。",
-          "0fadad17ce": "無法播放通知聲音",
           "406feb0aa6": "測試通知未送達",
           "6fc3781729": "通知已停用",
           "4676a95bc3": "檢查 Orca 的桌面通知設定。",
@@ -11482,12 +11413,9 @@
           "6bc7bd7b6e": "終端機響鈴",
           "0acae1066d": "代理程式任務完成",
           "3b77513cd0": "接收已隱藏工作區的通知",
-          "0b8141ed49": "變更自訂檔案",
           "badd7ed4cf": "聚焦時靜音",
           "9c41a0d367": "啟用通知",
           "f5b0498e1f": "傳送測試通知",
-          "b3c7207c8f": "通知聲音",
-          "38e3bbeb25": "選擇自訂檔案",
           "05f5c5ab50": "代理程式需要輸入"
         },
         "OpenAiTranscriptionKeyDialog": {
@@ -11958,18 +11886,12 @@
           "unusedLinkExpires": "未使用的連結將於 {{time}} 過期"
         },
         "Settings": {
-          "075341c763": "仍在形成的新功能。嘗試一下。",
-          "8b017f2506": "實驗性",
-          "499c1cd7f9": "用於故障排除的低階相容性設定。",
-          "1c87f8d024": "進階",
-          "c1b43dc4e2": "匿名使用資料和遙測控制。",
           "9b83cc62c2": "從終端機啟動的開發工具所需的 macOS 隱私權限。",
           "65660d4548": "macOS 權限",
           "c6c01ac209": "透過手機控制終端機和代理程式。",
           "c40dadaac8": "行動版",
           "c2ee313198": "透過 SSH 使用已有機器處理檔案、終端機、Git 和工作區。",
           "7686cb5c36": "將此瀏覽器連線到已儲存的 Orca 伺服器。",
-          "8acf3f22e0": "Orca 統計、Claude／Codex／OpenCode／Muse token 分析及 Grok 訂閱用量。",
           "a737a4bb22": "常見操作的鍵盤快速鍵。",
           "23bf7a1ad4": "快速鍵",
           "7210ac09c4": "針對代理程式活動和終端機事件的原生桌面通知。",
@@ -11977,9 +11899,6 @@
           "d0b7021d64": "選擇和編輯行為。",
           "6d1a27e193": "主題、縮放、應用程式和終端機外觀、側邊欄和狀態列。",
           "2b4474780a": "外觀",
-          "3d9adfe6a5": "全域終端機、瀏覽器和 Markdown 分頁。",
-          "01f9d36292": "設定 Orca 和程式開發代理程式的手機模擬器支援。",
-          "ad9788036f": "首頁、連結路由和工作階段 Cookie。",
           "c46215ea03": "瀏覽器",
           "6742c7932c": "已儲存的終端機命令，可供全域或個別專案使用。",
           "b79b5b31e9": "Shell、算繪器、工作階段和終端機行為。",
@@ -11988,10 +11907,6 @@
           "b07041697f": "連線 GitHub、GitLab、Linear 和原始碼代管服務。",
           "c9ca101a3b": "整合",
           "7807c11c4d": "一般",
-          "6855b0f77d": "完成核心工作流程，讓 Orca 有效協助代理程式並行工作。",
-          "6d119427ef": "入門清單",
-          "5063bb47a5": "語音",
-          "7118953f14": "使代理程式能夠控制你電腦上的任何應用程式。",
           "475980f53d": "透過 Orca 協調多個程式開發代理程式。",
           "00c3a7950d": "編排",
           "21f09426ea": "Orca 會使用你現有的登入資訊。在此新增帳戶即可切換。",
@@ -12002,7 +11917,6 @@
           "43b68e10f0": "你有未儲存的 AI 設定。離開後這些設定將被放棄。",
           "17bdee4ff1": "放棄未儲存的 AI 設定？",
           "65358016ea": "放棄",
-          "devDescription": "僅供開發時測試各種 UI 狀態的工具。",
           "linearTitle": "Linear",
           "linearDescription": "Linear 在 Orca 中的工作方式、設定清單、代理程式技能和提示詞範例。",
           "tasksDescription": "連線供應商、安裝 Linear 技能並選擇要在任務中顯示的內容。",
@@ -12010,15 +11924,9 @@
           "noSettingsFoundForQuery": "找不到符合「{{value0}}」的設定",
           "045db77e21": "SSH 遠端主機",
           "c0900fa64a": "任務來源",
-          "129ae9859c": "手機模擬器",
           "022effa46f": "遠端 Orca 伺服器",
           "d09b9d8f00": "Git 和原始碼控制",
-          "3eac6fb97f": "開發工具",
           "4198aae333": "AI 供應商帳戶",
-          "3f3e11cb5d": "電腦控制",
-          "084f34826d": "統計和用量",
-          "742ca66ea6": "隱私與遙測",
-          "c2bb9fc528": "浮動工作區",
           "f1fddf7764": "輸入與編輯",
           "d60b7f0e58": "快速命令"
         },
@@ -12290,11 +12198,9 @@
           "400e950ca5": "自動 - 為「{{value0}}」啟用。",
           "04569feb07": "一律關閉，即使字型本身支援連字也不啟用。",
           "7234abcd08": "一律開啟。不支援連字的字型會照原樣顯示。",
-          "855a76343a": "從 Ghostty 匯入",
           "4415beb958": "已停用",
           "4e7d41a9f0": "已啟用",
           "dimUnfocusedPanes": "調暗未聚焦的窗格。",
-          "kitty_import": "從 Kitty 匯入",
           "4adb9364f4": "游標形狀",
           "4d8b35c479": "非作用中窗格不透明度",
           "55c3f22e7c": "游標不透明度",
@@ -12432,8 +12338,6 @@
           "match_dark_mode": "與深色模式相同",
           "light_preview_description": "顯示實際生效的淺色終端機外觀。",
           "dark_preview_description": "顯示實際生效的深色終端機外觀。",
-          "deleted_imported_theme": "已刪除「{{value0}}」",
-          "undo": "復原",
           "3ebb499929": "深色模式預覽",
           "2a11e028ff": "淺色模式預覽",
           "a39d64fe4a": "終端機主題",
@@ -13435,7 +13339,6 @@
             "7e9b556873": "跳過",
             "ca86dd6e27": "對話方塊",
             "9f8558233a": "確認",
-            "7edf4f69e2": "自動化",
             "84c67d0108": "刪除",
             "df10666259": "工作樹",
             "93f6ec5e70": "目錄",
@@ -15455,8 +15358,6 @@
         },
         "artifacts": {
           "signIn": "登入 Orca",
-          "title": "成品",
-          "description": "與團隊分享 HTML 和 Markdown 檔案，並管理公開連結。",
           "howToTitle": "如何使用成品",
           "howToDescription": "將 HTML 或 Markdown 檔案發布為公開連結，再與團隊分享。",
           "shareStepTitle": "選擇要分享的檔案",
@@ -15525,23 +15426,11 @@
         },
         "automations": {
           "showButtonDescription": "在側邊欄顯示自動化捷徑。",
-          "howItWorksTitle": "自動化如何運作",
-          "howItWorksDescription": "排程代理程式執行，並集中檢視結果。",
-          "defineStepTitle": "描述工作",
-          "defineStepDescription": "選擇專案、代理程式、提示詞和排程。",
-          "runStepTitle": "Orca 啟動每次執行作業",
-          "runStepDescription": "每次執行都會從全新工作區開始。",
-          "reviewStepTitle": "查看結果",
-          "reviewStepDescription": "檢查最近的執行並在需要時繼續工作。",
-          "openAutomationsDescription": "建立排程並檢查最近的執行。",
-          "title": "自動化",
-          "description": "安排代理程式工作並選擇自動化是否顯示在側邊欄中。",
           "keywordAutomations": "自動化",
           "keywordSchedule": "排程",
           "keywordAgent": "代理程式",
           "keywordRuns": "執行",
-          "d92f253d2d": "顯示自動化按鈕",
-          "9cb6e73d53": "開啟自動化"
+          "d92f253d2d": "顯示自動化按鈕"
         },
         "AgentAwakeSetting": {
           "on": "開啟",
@@ -15567,7 +15456,6 @@
           "b3249d1abc": "GitHub 帳戶"
         },
         "shareSkills": {
-          "description": "透過未列出的連結分享你的技能。任何擁有它的人都可以安裝它們。",
           "allowAgentPublishing": "允許代理程式和 Orca CLI 發布技能連結",
           "allowAgentPublishingDescription": "允許命令發布指定名稱的技能。資料夾可能含指令碼、設定或機密，因此預設關閉。",
           "allowAgentPublishingWebDescription": "僅限桌面。在主機裝置上開啟「設定」→「分享技能」以變更此設定。",
@@ -15608,7 +15496,6 @@
           "keywordLink": "連結",
           "keywordUnlisted": "未公開列出",
           "keywordRevoke": "撤銷",
-          "ca754fefa1": "分享技能",
           "57e360b791": "在「技能」中管理",
           "c07ba8ab0b": "開啟技能"
         },
@@ -16687,8 +16574,7 @@
           "pluginIconTheme": {
             "title": "圖示主題",
             "description": "來自已啟用外掛的檔案與資料夾圖示。",
-            "builtIn": "內建",
-            "search": "搜尋圖示主題…"
+            "builtIn": "內建"
           },
           "lightTheme": "淺色主題",
           "darkTheme": "深色主題",
@@ -16769,17 +16655,6 @@
         },
         "PluginContributionActionNewFile": {
           "create": "建立"
-        },
-        "AppearanceThemeControl": {
-          "useTerminalTheme": "使用主題顏色",
-          "dynamic": "動態",
-          "browseThemes": "瀏覽主題",
-          "moreThemes": "更多主題",
-          "moreThemesLoading": "正在載入主題…",
-          "installingTheme": "正在安裝 {{value0}}…",
-          "searchThemes": "搜尋主題…",
-          "noThemes": "沒有符合搜尋條件的主題。",
-          "7ad388ec82": "與終端機一致"
         },
         "SettingsSearchableSelect": {
           "noMatches": "沒有符合的項目。",
@@ -20892,15 +20767,9 @@
               "34980395d4": "新終端機分頁",
               "f2a1b33f8d": "在使用中的工作區中建立一個無標題的 Markdown 檔案。",
               "25349b66fc": "新的 Markdown 檔案",
-              "784812ca24": "在使用中的工作區中開啟瀏覽器分頁。",
-              "892bfa9339": "新瀏覽器分頁",
               "splitChatRight": "向右分割聊天",
               "splitChatDown": "向下分割聊天",
               "verbs": {
-                "newBrowser": "新瀏覽器",
-                "newBrowserTab": "新的瀏覽器分頁",
-                "openBrowser": "開啟瀏覽器",
-                "browserTab": "瀏覽器分頁",
                 "newMarkdown": "新 markdown",
                 "newMarkdownFile": "新的 Markdown 檔案",
                 "newMark": "新標記",
@@ -20922,13 +20791,8 @@
                 "removeWorktree": "刪除工作樹",
                 "trashWorktree": "將工作樹移至垃圾桶",
                 "addQuickCommand": "新增快速命令",
-                "newQuickCommand": "新的快速命令",
-                "browserRight": "右側瀏覽器",
-                "splitBrowser": "分割瀏覽器",
-                "browserSplit": "瀏覽器分割"
-              },
-              "newBrowserTabSplitRight": "在右側分割窗格開啟新瀏覽器分頁",
-              "newBrowserTabSplitRightDescription": "在右側新的分割窗格中開啟瀏覽器分頁。"
+                "newQuickCommand": "新的快速命令"
+              }
             }
           },
           "palette": {
@@ -26140,7 +26004,6 @@
           "label": "靜音後停止",
           "short": "你停止說話時結束聽寫。"
         },
-        "pageDescription": "在任何窗格中用說話取代打字。",
         "dictation": {
           "label": "聽寫",
           "ready": "在任何窗格中按 {{shortcut}}。",
@@ -26201,16 +26064,12 @@
           "correctionWordDescription": "說出此詞即可收回剛才的話，例如：「四點，{{word}}，五點」。",
           "correctionWordOff": "無"
         },
-        "localOnlyNotice": "在這台電腦的任何窗格中聽寫。{{host}} 保有自己的設定。",
         "keepLoaded": {
           "label": "保持模型載入",
           "description": "模型保持載入時，聽寫會立即開始。",
           "always": "一律",
           "never": "永不"
         }
-      },
-      "advanced": {
-        "localOnlyNotice": "相容性設定僅適用於這台電腦。{{host}} 保有自己的設定。"
       },
       "repositoryHooks": {
         "availableEnvVars": "可用的環境變數"
@@ -26549,7 +26408,6 @@
       },
       "orcaAccount": {
         "server": {
-          "sectionDescription": "{{host}} 執行時使用的 Orca 帳戶，供其 bots 的 Slack、GitHub、Linear 和 webhook 使用。",
           "unread": "無法讀取 {{host}} 的 Orca 帳戶。請更新或重新連線 {{host}}。",
           "signInThere": "在 {{host}} 上執行 `orca auth login` 來登入。",
           "wslConnecting": "正在連線至 {{host}}…",
@@ -31448,7 +31306,6 @@
       "footerBots": "Bots",
       "matchesPurpose": "與用途相符。",
       "scopedStatus_other": "僅顯示 bots。找到 {{count}} 個結果。",
-      "sidebarSearchLabel": "搜尋 bots、工作區和瀏覽器分頁",
       "section": "Bots",
       "upNext_other": "{{count}} 則新建議",
       "upNext_one": "{{count}} 則新建議",

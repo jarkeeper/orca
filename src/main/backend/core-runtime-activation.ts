@@ -1,3 +1,5 @@
+import { join } from 'node:path'
+import { startLiteZsh } from '../pty/shell-startup/lite-zsh'
 import { scheduleRebootRecovery } from '../startup/pty-startup/reboot-recovery'
 import type { BackendCoreHost } from './core-runtime'
 import type { OrcadHandle } from '../orcad/serve-startup/orcad-start-contract'
@@ -36,7 +38,7 @@ import {
   commitOrcadCandidateWithHealth,
   orcadCandidateUncommitted
 } from '../orcad/host-lifecycle/orcad-supervisor-channel'
-import { installOrcadConnectorHost } from '../orcad/orcad-orca-account'
+
 import {
   attachOrcadRuntimeServices,
   installOrcadDaemonProviderRelayRoute,
@@ -112,6 +114,12 @@ export async function activateBackendRuntime(
   const { startOrcadDesktopPushService } = await import('../orcad/host-runtime/orcad-desktop-push')
 
   const runtimeUserDataPath = getAppEnvironment().getPath('userData')
+  if (host.desktopTerminal && process.platform === 'darwin') {
+    await startLiteZsh(
+      runtimeUserDataPath,
+      join(getAppEnvironment().getAppPath(), getAppEnvironment().isPackaged() ? '..' : '.build')
+    )
+  }
   const { startEventLoopDelayProbe } = await import('../diagnostics/event-loop-delay-probe')
   startEventLoopDelayProbe('orcad', runtimeUserDataPath)
   await timed('cli-launcher', () => host.prepareCliLauncher()).catch((error: unknown) => {
@@ -130,7 +138,7 @@ export async function activateBackendRuntime(
   await host.prepareFirstRunEducation?.(profileStore)
   installOrcadDaemonProviderRelayRoute(daemonStartup, profileStore)
   const { installOrcadUsageService } = await import('../orcad/host-runtime/orcad-usage-service')
-  const usageClients = installOrcadUsageService(profileStore, runtimeUserDataPath, registerCleanup)
+  installOrcadUsageService(profileStore, runtimeUserDataPath, registerCleanup)
   registerCleanup(() => worktreeRemovalLifetime.close())
   await timed('worktree-removals', () => prepareWorktreeRemovalsForStore(profileStore))
   const observedPaneIdentities = new AgentStatusObservedPaneIdentities()
@@ -186,8 +194,6 @@ export async function activateBackendRuntime(
   const { createOrcadPairedEnvironmentOptions } =
     await import('../orcad/host-runtime/orcad-paired-environment-options')
   const pairedEnvironments = createOrcadPairedEnvironmentOptions()
-  // A headless host runs its connectors and automations from startup.
-  await (await import('../runtime/construction/bot-subsystems-slot')).loadBotSubsystems()
   const getAdditionalCodexHomePaths = (): readonly string[] =>
     codexAccountHomes.listSessionHomes().concat(accountLaunch?.listCodexSessionHomes() ?? [])
   const { runtime } = createSharedOrcaRuntime({
@@ -271,8 +277,6 @@ export async function activateBackendRuntime(
   registerCleanup(hooks)
   await publishOrcadRuntimeGraph(runtime, { permanentHeadless: !host.desktopTerminal })
 
-  const connector = await installOrcadConnectorHost(runtime, profileStore, registerCleanup)
-
   const bindHost = resolveOrcadBindHost(host.options.bind)
   const rpc = createOrcadRuntimeRpcServer(runtime, runtimeUserDataPath, host.options, bindHost)
   pairedEnvironments.bindRpc(rpc)
@@ -300,8 +304,7 @@ export async function activateBackendRuntime(
   void scheduleRebootRecovery(runtime, profileStore, agentHookServer, getDaemonProvider())
   worktreeRemovalLifetime.resume(() => runtime.finishInterruptedWorktreeRemovals())
   sweepOrcadWorktreeTrash(profileStore, worktreeRemovalLifetime.signal)
-  const { automations } = startOrcadSchedulers(runtime, profileStore, usageClients, registerCleanup)
-  connector.connect()
+  startOrcadSchedulers(runtime, profileStore, registerCleanup)
   relay.start(rpc)
   startOrcadDesktopPushService(runtime, rpc)
   console.error(`[orcad] ${describeOrcadBindExposure(bindHost)}`)
@@ -329,6 +332,6 @@ export async function activateBackendRuntime(
       (await runtime.getEmulatorBridge()?.hasLiveManagedSessions()) ?? false,
     registerCleanup
   })
-  host.exposeRuntime?.(runtime, profileStore, { stats, automations, getAdditionalCodexHomePaths })
+  host.exposeRuntime?.(runtime, profileStore, { stats, getAdditionalCodexHomePaths })
   return { readiness }
 }

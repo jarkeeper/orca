@@ -35,7 +35,12 @@ export function groupDefinitions(
   ])
   const groups = new Map<string, KeybindingDefinition[]>()
   for (const definition of [...KEYBINDING_DEFINITIONS, ...additionalDefinitions]) {
-    if (hiddenAgentActionIds.has(definition.id)) {
+    if (
+      hiddenAgentActionIds.has(definition.id) ||
+      /^(?:browser[.]|botItem[.]|voice[.]|floatingTerminal[.]|floatingWorkspace[.]|tab[.]newBrowser|view[.]plugins)/.test(
+        definition.id
+      )
+    ) {
       continue
     }
     const localized = localizeKeybindingDefinition(definition)

@@ -7,13 +7,10 @@ import {
 } from '../../shared/orca-profiles/orca-profiles'
 import { ORCA_CLOUD_TEAM_POLICY_FLAGS } from '../../shared/orca-profiles/orca-cloud-team-policy'
 import { areFloatingWorkspaceShortcutsActive } from '../../shared/settings/floating-workspace-cohort'
-import { whenBrowserHubLoaded } from '../browser/hub/browser-hub-loader'
+
 import type { NativeSettingsProjection } from '../core-desktop/native-settings-projection'
 import { CrashReportStore } from '../crash-reporting/reports/crash-report-store'
-import {
-  BROWSER_HUB_IPC_CHANNELS,
-  registerLazyBrowserHubHandlers
-} from '../ipc/browser/lazy-browser-hub-ipc'
+
 import {
   CRASH_REPORTING_IPC_CHANNELS,
   registerLazyCrashReportingHandlers
@@ -110,17 +107,6 @@ async function readOrcaProfileListResult(
 export function registerBackendNativeIpc(options: RegisterBackendNativeIpcOptions): () => void {
   const { nativeSettings, canonicalUserDataPath } = options
   let disposed = false
-
-  registerLazyBrowserHubHandlers((hub, registrar) =>
-    hub.registerBrowserHandlers(nativeSettings, registrar)
-  )
-  const unsubscribeBrowserKeybindings = whenBrowserHubLoaded(({ browserManager }) => {
-    browserManager.setSettingsResolver(() => ({
-      keybindings: state.core.keybindings?.getOverrides(),
-      floatingWorkspaceShortcutsActive:
-        state.core.keybindings?.committedFloatingWorkspaceShortcutsActive()
-    }))
-  })
 
   removeHandlers([...DIRECT_NATIVE_CHANNELS, ...KEYBINDINGS_IPC_CHANNELS, ...CLI_IPC_CHANNELS])
 
@@ -245,7 +231,6 @@ export function registerBackendNativeIpc(options: RegisterBackendNativeIpcOption
     unsubscribeFloatingKeybindingSync()
     unsubscribeKeepAwakePolicy()
     unsubscribeAgentAwakeChanged()
-    unsubscribeBrowserKeybindings()
     agentAwakeService.dispose()
     if (state.agentAwakeService === agentAwakeService) {
       state.agentAwakeService = null
@@ -257,8 +242,6 @@ export function registerBackendNativeIpc(options: RegisterBackendNativeIpcOption
     disposeNativeUI()
     removeHandlers([
       ...DIRECT_NATIVE_CHANNELS,
-      ...BROWSER_HUB_IPC_CHANNELS,
-      'browser:session:clientRouteImportSources',
       ...KEYBINDINGS_IPC_CHANNELS,
       ...CRASH_REPORTING_IPC_CHANNELS,
       ...UPDATER_IPC_CHANNELS,

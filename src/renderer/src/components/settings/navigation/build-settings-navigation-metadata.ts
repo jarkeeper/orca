@@ -123,17 +123,10 @@ export function buildSettingsNavigationMetadata(
   ]
     .filter(
       (section) =>
-        ![
-          'plugins',
-          'voice',
-          'mobile-emulator',
-          'computer-use',
-          'floating-workspace',
-          'artifacts',
-          'shared-links',
-          'privacy',
-          'setup-guide'
-        ].includes(section.id)
+        getSettingsPageDefinition(section.id) ||
+        section.id === 'project-settings' ||
+        section.id.startsWith('repo-') ||
+        section.id.startsWith('group-')
     )
     .map((section) => {
       const page = getSettingsPageDefinition(section.id)

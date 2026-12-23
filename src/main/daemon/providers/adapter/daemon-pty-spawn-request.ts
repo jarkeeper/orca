@@ -1,3 +1,4 @@
+import { liteSpawnEnvironment } from '../../../pty/shell-startup/lite-zsh'
 import {
   isDaemonRestartInFlight,
   LocalPtyProviderChangedError
@@ -175,7 +176,7 @@ export abstract class DaemonPtySpawnRequest extends DaemonPtyRuntimeState {
         rows: context.effectiveRows,
         ...(!context.attachOnly && !context.restoreInfo && opts.cell ? { cell: opts.cell } : {}),
         cwd: context.effectiveCwd,
-        env: opts.env,
+        env: context.attachOnly ? opts.env : liteSpawnEnvironment(opts),
         envToDelete: opts.envToDelete,
         command: context.attachOnly ? undefined : opts.command,
         ...(!context.attachOnly && opts.startupNotice ? { startupNotice: opts.startupNotice } : {}),

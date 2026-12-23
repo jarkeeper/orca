@@ -1,5 +1,4 @@
 import {
-  isRemoteLoopbackHttpLink,
   openOwnedSystemHttpLink,
   localhostLabelRouteForHttpLink,
   openLabeledLocalhostLink
@@ -9,32 +8,20 @@ import type {
   LocalhostLinkProject,
   LocalhostLinkWorktree
 } from './http-link-localhost-route'
-import {
-  captureLinkOpenIntent,
-  canOpenLinkInSourceGroup
-} from '../../links/placement/link-open-intent'
+import { captureLinkOpenIntent } from '../../links/placement/link-open-intent'
 import type { LinkOpenIntent, LinkSourceState } from '../../links/placement/link-open-intent'
 import { showBrowserOpenFailure } from '../workspace/workspace-browser-open-failure-toast'
-import { isFloatingWorkspaceId } from '../../../../../shared/workspace/identity/floating-workspace-worktree'
-import { reselectWorkspaceKeepingHost } from '../../workspace/ownership/active-workspace-host'
-import { captureBrowserLinkReveal } from './browser-link-reveal'
+
 import type { BrowserLinkSelectionSubscriber } from './browser-link-reveal'
-import {
-  isHttpLinkBackgroundOpen,
-  openLocalHttpLinkTab,
-  prepareRemoteHttpLinkTab,
-  resolveHttpLinkBrowserPlacement,
-  showWorkspaceTabs
-} from './http-link-browser-placement'
+
 import type { HttpLinkBrowserTabState } from './http-link-browser-placement'
-import { resolveModifierRouting } from './http-link-modifier-routing'
+
 import type { WorkspacePortScanResult } from '../../../../../shared/workspace/ports/workspace-ports'
 import type { AppState } from '@/store/types'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-import { opensLinksAsTab } from '../../../../../shared/browser/navigation/browser-link-opening-settings'
+
 import type { ExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import type { OpenHttpLinkOptions, WorkspaceHttpLinkBrowserOpener } from './http-link-destinations'
-import { settleHttpLinkBrowserOpen } from './http-link-browser-completion'
 
 export type HttpLinkSourceOwner =
   | { kind: 'local' }
@@ -74,31 +61,23 @@ export type HttpLinkGroupActionRequest = {
   url?: string
   sourceOwner?: HttpLinkSourceOwner
 }
-let groupActionAvailability: ((request: HttpLinkGroupActionRequest) => boolean) | null = null
 export function registerHttpLinkGroupActionAvailability(
-  check: (request: HttpLinkGroupActionRequest) => boolean
-): void {
-  groupActionAvailability = check
-}
+  _check: (request: HttpLinkGroupActionRequest) => boolean
+): void {}
 
 // Inject store access to break editor-slice → HTTP routing → store initialization cycles.
 let storeAccessor: (() => HttpLinkStoreState) | null = null
-let storeSubscriber: BrowserLinkSelectionSubscriber | undefined
-let workspaceHttpLinkBrowserOpener: WorkspaceHttpLinkBrowserOpener | null = null
 
 export function registerHttpLinkStoreAccessor(
   fn: () => HttpLinkStoreState,
-  subscribe?: BrowserLinkSelectionSubscriber
+  _subscribe?: BrowserLinkSelectionSubscriber
 ): void {
   storeAccessor = fn
-  storeSubscriber = subscribe
 }
 
 export function registerWorkspaceHttpLinkBrowserOpener(
-  fn: WorkspaceHttpLinkBrowserOpener | null
-): void {
-  workspaceHttpLinkBrowserOpener = fn
-}
+  _fn: WorkspaceHttpLinkBrowserOpener | null
+): void {}
 
 export function captureHttpLinkIntent(
   workspaceId: string,
@@ -112,21 +91,12 @@ export function captureHttpLinkIntent(
 }
 
 export function canHttpLinkOpenInSourceGroup(
-  workspaceId: string,
-  sourceTabId?: string | null,
-  url?: string,
-  sourceOwner?: HttpLinkSourceOwner
+  _workspaceId: string,
+  _sourceTabId?: string | null,
+  _url?: string,
+  _sourceOwner?: HttpLinkSourceOwner
 ): boolean {
-  const state = storeAccessor?.()
-  // A plain click already opens in the source group, so the explicit action would repeat it.
-  if (
-    opensLinksAsTab(state?.settings) ||
-    (groupActionAvailability &&
-      !groupActionAvailability({ workspaceId, sourceTabId, url, sourceOwner }))
-  ) {
-    return false
-  }
-  return state ? canOpenLinkInSourceGroup(state, workspaceId, sourceTabId) : false
+  return false
 }
 
 /** The one renderer route to the system browser for an address already resolved for it. */
@@ -171,121 +141,15 @@ function executeHttpLink(
   if (opts.linkContext?.isCurrentRequest?.() === false) {
     return 'none'
   }
-  const { worktreeId, allowRemoteInApp, forceSystemBrowser, forceInApp, sourceOwner } = opts
-  if (sourceOwner?.kind === 'unknown') {
+  const { worktreeId, sourceOwner } = opts
+  if (
+    sourceOwner?.kind === 'unknown' ||
+    (!sourceOwner && remoteRuntimeActive) ||
+    !/^https?:\/\//i.test(url)
+  ) {
     return 'none'
   }
   const state = storeAccessor?.()
-  const effectiveSourceOwner = sourceOwner
-  const sourceIsLocal = effectiveSourceOwner
-    ? effectiveSourceOwner.kind === 'local'
-    : !remoteRuntimeActive
-  const openLinksInApp = state?.settings?.openLinksInApp === true
-  // A client fallback tab browses from this desktop, so it cannot reach the owner's loopback either.
-  const prefersOrca =
-    openLinksInApp ||
-    (!opts.allowClientBrowserFallback &&
-      isRemoteLoopbackHttpLink(url, effectiveSourceOwner, worktreeId))
-  const modifier = resolveModifierRouting(
-    Boolean(opts.modifierHeld),
-    prefersOrca,
-    state?.settings?.openLinksInAppModifierInverts === true
-  )
-  const wantsOrca =
-    !forceSystemBrowser &&
-    !modifier.wantsSystemBrowser &&
-    Boolean(worktreeId) &&
-    (forceInApp || prefersOrca || modifier.wantsOrca)
-
-  if (
-    wantsOrca &&
-    allowRemoteInApp &&
-    worktreeId &&
-    (effectiveSourceOwner?.kind === 'runtime' ||
-      effectiveSourceOwner?.kind === 'ssh' ||
-      (!effectiveSourceOwner && remoteRuntimeActive))
-  ) {
-    if (workspaceHttpLinkBrowserOpener && state) {
-      const foreground = opts.linkContext?.foreground === true
-      const fields = foreground
-        ? resolveHttpLinkBrowserPlacement(state, worktreeId)
-        : prepareRemoteHttpLinkTab(state, worktreeId)
-      if (foreground) {
-        showWorkspaceTabs(state, worktreeId)
-      }
-      const reveal = captureBrowserLinkReveal(
-        () => storeAccessor?.() ?? state,
-        storeSubscriber,
-        opts.linkContext?.canReveal
-      )
-      const opening = workspaceHttpLinkBrowserOpener({
-        workspaceId: worktreeId,
-        url,
-        intent: { kind: 'url' },
-        ...fields,
-        linkContext: { linkIntent: null, ...opts.linkContext, canReveal: reveal.canReveal },
-        ...(opts.allowClientBrowserFallback ? { allowClientBrowserFallback: true } : {}),
-        // Why: only links that already open in Orca may use a "This device" SSH host's desktop tab.
-        ...(openLinksInApp ? { allowSshDeviceBrowser: true } : {}),
-        ...(effectiveSourceOwner?.kind === 'runtime'
-          ? { expectedRuntimeEnvironmentId: effectiveSourceOwner.runtimeEnvironmentId }
-          : effectiveSourceOwner?.kind === 'ssh'
-            ? { expectedSshConnectionId: effectiveSourceOwner.connectionId }
-            : {})
-      })
-      settleHttpLinkBrowserOpen(
-        opening,
-        reveal,
-        !foreground && isHttpLinkBackgroundOpen(state),
-        opts.onBrowserOpenComplete
-      )
-      return 'orca-browser'
-    }
-    return 'none'
-  }
-
-  if (wantsOrca && sourceIsLocal && worktreeId && state) {
-    const getState = () => storeAccessor?.() ?? state
-    const reveal = captureBrowserLinkReveal(getState, storeSubscriber, opts.linkContext?.canReveal)
-    const openLocal = (chosenUrl: string): void => {
-      if (opts.linkContext?.isCurrentRequest?.() === false) {
-        reveal.dispose()
-        return
-      }
-      if (workspaceHttpLinkBrowserOpener) {
-        const opening = workspaceHttpLinkBrowserOpener({
-          workspaceId: worktreeId,
-          url: chosenUrl,
-          intent: { kind: 'url' },
-          linkContext: { linkIntent: null, ...opts.linkContext, canReveal: reveal.canReveal },
-          ...(isHttpLinkBackgroundOpen(state)
-            ? { focusOnCreate: false, selectWorktree: false }
-            : {})
-        })
-        settleHttpLinkBrowserOpen(
-          opening,
-          reveal,
-          opts.onBrowserOpenComplete ? isHttpLinkBackgroundOpen(state) : false,
-          opts.onBrowserOpenComplete
-        )
-        return
-      }
-      const activate = !isHttpLinkBackgroundOpen(state) && reveal.canReveal()
-      reveal.dispose()
-      if (activate && !isFloatingWorkspaceId(worktreeId)) {
-        reselectWorkspaceKeepingHost(state, worktreeId)
-      }
-      openLocalHttpLinkTab(getState(), worktreeId, chosenUrl, undefined, activate)
-    }
-    const localhostRoute = localhostLabelRouteForHttpLink(url, state, sourceOwner)
-    if (localhostRoute) {
-      void openLabeledLocalhostLink(url, localhostRoute, openLocal)
-    } else {
-      openLocal(url)
-    }
-    return 'orca-browser'
-  }
-
   const localhostRoute = state ? localhostLabelRouteForHttpLink(url, state, sourceOwner) : null
   if (localhostRoute) {
     void openLabeledLocalhostLink(url, localhostRoute, (labeledUrl) => {
@@ -294,7 +158,7 @@ function executeHttpLink(
       }
     })
   } else {
-    openOwnedSystemHttpLink(url, effectiveSourceOwner, worktreeId, openSystemHttpLink)
+    openOwnedSystemHttpLink(url, sourceOwner, worktreeId, openSystemHttpLink)
   }
   return 'system-browser'
 }

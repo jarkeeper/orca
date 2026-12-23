@@ -6,15 +6,13 @@ import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { ReduceVisualEffectsSetting } from './ReduceVisualEffectsSetting'
 import { getReduceVisualEffectsEntries } from './appearance-reduce-visual-effects-search'
 import { SettingsGroupDisclosure } from '../section-layout/SettingsGroupDisclosure'
-import { SettingsSearchableSelect } from '../form-controls/SettingsSearchableSelect'
+
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useShortcutKeyComboDetails } from '@/lib/keyboard/useShortcutLabel'
 import { ShortcutHintList } from './AppearanceShortcutHintList'
 import { AppFontFamilyControl } from './fonts/AppFontFamilyControl'
 import { SettingsRow, SettingsSwitchRow } from '../form-controls/SettingsFormControls'
 import {
-  APPEARANCE_EDITOR_THEME_SETTING_ID,
-  getCodeEditorThemeEntries,
   getThemeEntries,
   getTitlebarEntries,
   getTypographyEntries,
@@ -24,16 +22,9 @@ import { getMenuBarIconEntries, getSystemTrayEntries } from './appearance-system
 import { SHOW_UI_LANGUAGE_SETTING } from '@/i18n/supported-languages'
 import { useTranslate } from '@/i18n/use-translate'
 import { matchesSettingsSearch, normalizeSettingsSearchQuery } from '../search/settings-search'
-import {
-  getPluginIconThemeSearchEntry,
-  getThemeSlotSearchEntries
-} from './appearance-theme-slot-search'
-import {
-  AppearanceThemeControl,
-  AppearanceThemeSlotSelect,
-  CodeEditorThemeSelect
-} from './themes/AppearanceThemeControl'
-import { useIconThemePickerLabels } from './use-appearance-picker-labels'
+
+import { AppearanceThemeControl } from './themes/AppearanceThemeControl'
+
 import { AppearanceLanguageSetting } from './AppearanceLanguageSetting'
 
 type AppearanceInterfaceSectionProps = {
@@ -59,49 +50,12 @@ export function AppearanceInterfaceSection({
 }: AppearanceInterfaceSectionProps): React.JSX.Element {
   const t = useTranslate()
   const searchQuery = useAppStoreKey('settingsSearchQuery')
-  const iconThemes = useIconThemePickerLabels()
-  const pluginIconThemes = iconThemes.themes
-  const themeSlots = [
-    {
-      base: 'light' as const,
-      title: t('auto.components.settings.AppearanceInterfaceSection.lightTheme', 'Light theme')
-    },
-    {
-      base: 'dark' as const,
-      title: t('auto.components.settings.AppearanceInterfaceSection.darkTheme', 'Dark theme')
-    }
-  ]
-  const editorThemeEntry = getCodeEditorThemeEntries()[0]
-  const editorThemeSlots = [
-    {
-      base: 'light' as const,
-      title: t('settings.appearance.editorTheme.light', 'Light editor theme'),
-      description: t(
-        'settings.appearance.editorTheme.lightDescription',
-        'Editor, diff and notebook colors in light mode.'
-      )
-    },
-    {
-      base: 'dark' as const,
-      title: t('settings.appearance.editorTheme.dark', 'Dark editor theme'),
-      description: t(
-        'settings.appearance.editorTheme.darkDescription',
-        'Editor, diff and notebook colors in dark mode.'
-      )
-    }
-  ]
-  const iconThemeTitle = t(
-    'auto.components.settings.AppearanceInterfaceSection.pluginIconTheme.title',
-    'Icon theme'
-  )
   const isSearching = normalizeSettingsSearchQuery(searchQuery).length > 0
   const zoomInKeyCombos = useShortcutKeyComboDetails('zoom.in')
   const zoomOutKeyCombos = useShortcutKeyComboDetails('zoom.out')
   const menuBarIconEntry = getMenuBarIconEntries({ showMenuBarIcon: true })[0]
   const systemTrayEntry = getSystemTrayEntries({ showSystemTray: true })[0]
   const themeEntry = getThemeEntries()[0]
-  const themeSlotEntries = getThemeSlotSearchEntries()
-  const pluginIconThemeEntry = getPluginIconThemeSearchEntry()
   const themeLabel = t('auto.components.settings.AppearancePane.932ff1fbff', 'Theme')
   const titlebarEntry = getTitlebarEntries()[0]
   const typographyEntry = getTypographyEntries()[0]
@@ -135,103 +89,6 @@ export function AppearanceInterfaceSection({
           }
         />
       </SearchableSetting>
-
-      {themeSlots.map((slot) => (
-        <SearchableSetting
-          key={slot.base}
-          title={slot.title}
-          description={t(
-            'auto.components.settings.AppearanceInterfaceSection.themeSlot.description',
-            'App colors for this mode.'
-          )}
-          keywords={themeSlotEntries[slot.base].keywords}
-          forceVisible={forceVisiblePrimary}
-        >
-          <SettingsRow
-            label={slot.title}
-            control={
-              <AppearanceThemeSlotSelect
-                base={slot.base}
-                label={slot.title}
-                settings={settings}
-                updateSettings={updateSettings}
-              />
-            }
-          />
-        </SearchableSetting>
-      ))}
-
-      {editorThemeSlots.map((slot) => (
-        <SearchableSetting
-          key={slot.base}
-          // The light row comes first, so it stands for both editor theme rows.
-          id={slot.base === 'light' ? APPEARANCE_EDITOR_THEME_SETTING_ID : undefined}
-          title={slot.title}
-          description={editorThemeEntry?.description}
-          keywords={editorThemeEntry?.keywords ?? []}
-          forceVisible={forceVisiblePrimary}
-        >
-          <SettingsRow
-            label={slot.title}
-            description={slot.description}
-            control={
-              <CodeEditorThemeSelect
-                base={slot.base}
-                label={slot.title}
-                settings={settings}
-                updateSettings={updateSettings}
-              />
-            }
-          />
-        </SearchableSetting>
-      ))}
-
-      {pluginIconThemes.length > 0 ? (
-        <SearchableSetting
-          title={iconThemeTitle}
-          description={t(
-            'auto.components.settings.AppearanceInterfaceSection.pluginIconTheme.description',
-            'File and folder icons from an enabled plugin.'
-          )}
-          keywords={pluginIconThemeEntry.keywords}
-          forceVisible={forceVisiblePrimary}
-        >
-          <SettingsRow
-            label={iconThemeTitle}
-            control={
-              <SettingsSearchableSelect
-                ariaLabel={iconThemeTitle}
-                value={
-                  pluginIconThemes.find((theme) => theme.id === settings.pluginIconTheme)?.id ??
-                  'built-in'
-                }
-                onValueChange={(value) =>
-                  updateSettings({
-                    pluginIconTheme:
-                      pluginIconThemes.find((theme) => theme.id === value)?.id ?? null
-                  })
-                }
-                searchPlaceholder={t(
-                  'auto.components.settings.AppearanceInterfaceSection.pluginIconTheme.search',
-                  'Search icon themes…'
-                )}
-                groups={[
-                  {
-                    key: 'icon-themes',
-                    options: [
-                      { value: 'built-in', label: iconThemes.builtIn },
-                      ...pluginIconThemes.map((theme) => ({
-                        value: theme.id,
-                        label: iconThemes.labels.get(theme.id) ?? theme.label
-                      }))
-                    ]
-                  }
-                ]}
-              />
-            }
-          />
-        </SearchableSetting>
-      ) : null}
 
       {SHOW_UI_LANGUAGE_SETTING ? (
         <AppearanceLanguageSetting

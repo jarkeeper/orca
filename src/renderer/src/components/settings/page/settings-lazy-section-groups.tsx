@@ -2,7 +2,7 @@ import React, { Suspense, useState } from 'react'
 import { lazyWithPreload } from '@/app-shell/startup/lazy-with-retry'
 import type { Translate } from '@/i18n/use-translate'
 import { PROJECT_SETTINGS_SECTION_ID } from '../navigation/settings-navigation-types'
-import { isBotsSettingsSection } from '../bots/bot-settings-section-ids'
+
 import type { SettingsRenderContext } from './settings-render-context'
 
 type SectionGroupProps = {
@@ -17,9 +17,7 @@ type SettingsSectionGroupId =
   | 'interface-primary'
   | 'interface-secondary'
   | 'remote-security'
-  | 'advanced'
   | 'project'
-  | 'bots'
 
 const CAPABILITY_SECTIONS = new Set([
   'agents',
@@ -76,7 +74,6 @@ const LazyCapabilityGroup = lazyWithPreload(() =>
           {m.renderAccountsSettingsSection(context, t)}
           {m.renderOrchestrationSettingsSection(context, t)}
           {m.renderLinearSettingsSection(context, t)}
-          {m.renderDesktopCapabilitySettingsSections(context, t)}
         </>
       )
     }
@@ -88,16 +85,10 @@ const LazySetupWorkflowGroup = lazyWithPreload(() =>
     default: function SetupWorkflowSettingsGroup({ context, t }: SectionGroupProps) {
       return (
         <>
-          {m.renderOrcaAccountSettingsSection(context, t)}
-          {m.renderSetupGuideSettingsSection(context, t)}
           {m.renderGeneralSettingsSection(context, t)}
           {m.renderWorkspaceCleanupSettingsSection(context, t)}
           {m.renderIntegrationsSettingsSection(context, t)}
           {m.renderMobileSettingsSection(context, t)}
-          {m.renderAutomationsSettingsSection(context, t)}
-          {m.renderArtifactsSettingsSection(context, t)}
-          {m.renderShareSkillsSettingsSection(context, t)}
-          {m.renderSharedLinksSettingsSection(context, t)}
           {m.renderSessionHistorySettingsSection(context, t)}
         </>
       )
@@ -125,9 +116,6 @@ const LazyInterfacePrimaryGroup = lazyWithPreload(() =>
         <>
           {m.renderTerminalSettingsSection(context, t)}
           {m.renderQuickCommandsSettingsSection(context, t)}
-          {m.renderBrowserSettingsSection(context, t)}
-          {m.renderMobileEmulatorSettingsSection(context, t)}
-          {m.renderFloatingWorkspaceSettingsSection(context, t)}
         </>
       )
     }
@@ -144,7 +132,6 @@ const LazyInterfaceSecondaryGroup = lazyWithPreload(() =>
           {m.renderInputSettingsSection(context, t)}
           {m.renderNotificationsSettingsSection(context, t)}
           {m.renderShortcutsSettingsSection(context, t)}
-          {m.renderStatsSettingsSection(context, t)}
         </>
       )
     }
@@ -158,23 +145,7 @@ const LazyRemoteSecurityGroup = lazyWithPreload(() =>
         <>
           {m.renderServersSettingsSection(context, t)}
           {m.renderSshSettingsSection(context, t)}
-          {m.renderPrivacySettingsSection(context, t)}
           {m.renderDeveloperPermissionsSettingsSection(context, t)}
-        </>
-      )
-    }
-  }))
-)
-
-const LazyAdvancedGroup = lazyWithPreload(() =>
-  import('./settings-advanced-section-renderers').then((m) => ({
-    default: function AdvancedSettingsGroup({ context, t }: SectionGroupProps) {
-      return (
-        <>
-          {m.renderAdvancedSettingsSection(context, t)}
-          {m.renderExperimentalSettingsSection(context, t)}
-          {m.renderDevSettingsSection(context, t)}
-          {m.renderPluginsSettingsSection(context)}
         </>
       )
     }
@@ -189,14 +160,6 @@ const LazyProjectGroup = lazyWithPreload(() =>
   }))
 )
 
-const LazyBotsGroup = lazyWithPreload(() =>
-  import('../bots/settings-bots-section-renderer').then((m) => ({
-    default: function BotsSettingsGroup({ context }: SectionGroupProps) {
-      return <>{m.renderBotsSettingsSections(context)}</>
-    }
-  }))
-)
-
 const GROUP_COMPONENTS: Record<SettingsSectionGroupId, typeof LazyCapabilityGroup> = {
   capability: LazyCapabilityGroup,
   'setup-workflow': LazySetupWorkflowGroup,
@@ -204,9 +167,8 @@ const GROUP_COMPONENTS: Record<SettingsSectionGroupId, typeof LazyCapabilityGrou
   'interface-primary': LazyInterfacePrimaryGroup,
   'interface-secondary': LazyInterfaceSecondaryGroup,
   'remote-security': LazyRemoteSecurityGroup,
-  advanced: LazyAdvancedGroup,
-  project: LazyProjectGroup,
-  bots: LazyBotsGroup
+
+  project: LazyProjectGroup
 }
 
 export function resolveSettingsSectionGroup(sectionId: string): SettingsSectionGroupId {
@@ -235,10 +197,7 @@ export function resolveSettingsSectionGroup(sectionId: string): SettingsSectionG
   ) {
     return 'project'
   }
-  if (isBotsSettingsSection(sectionId)) {
-    return 'bots'
-  }
-  return 'advanced'
+  return 'setup-workflow'
 }
 
 export function preloadSettingsSectionGroup(sectionId: string): void {

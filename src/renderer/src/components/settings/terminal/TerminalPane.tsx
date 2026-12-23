@@ -1,3 +1,4 @@
+import { LiteZshSettings } from './LiteZshSettings'
 import type { SettingsHostScope } from '../host-scope/settings-host-scope'
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
@@ -280,6 +281,12 @@ export function TerminalPane({
 
   const visibleSections = [
     defaultShellSection,
+    isMac &&
+    (!hostScope || hostScope.target.kind === 'local') &&
+    window.api.settings.liteZsh &&
+    (!searchQuery || 'oh my zsh shell'.includes(searchQuery.toLowerCase())) ? (
+      <LiteZshSettings key="lite-zsh" />
+    ) : null,
     isWindows &&
     matchesSettingsSearch(searchQuery, getTerminalWindowsAdministratorSearchEntry()) ? (
       <SettingsGroup

@@ -2,15 +2,12 @@ import { usePluginTerminalThemes } from '@/store/plugins/appearance/plugin-theme
 import { withTerminalPluginPalettes } from '@/lib/terminal/themes/terminal-plugin-palettes'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { toast } from 'sonner'
-import { useAppStore } from '@/store/index'
-import { parseCustomTerminalThemeSelection } from '../../../../../../shared/terminal-themes/terminal-custom-themes'
+
 import {
-  terminalCustomThemeRemoval,
   DEFAULT_TERMINAL_THEME_DARK,
   DEFAULT_TERMINAL_THEME_LIGHT
 } from '../../../../../../shared/terminal-themes/terminal-theme-selection'
-import type { TerminalCustomThemeRemoval } from '../../../../../../shared/terminal-themes/terminal-theme-selection'
+
 import {
   hasTerminalColorOverrides,
   TERMINAL_COLOR_OVERRIDES_SETTING
@@ -27,13 +24,12 @@ import { searchKeywords } from '../../search/settings-search-keywords'
 import { SettingsGroupSubsection } from '../../section-layout/SettingsGroup'
 import { TERMINAL_THEME_MODE_SETTING_ID } from './terminal-theme-search'
 import { TerminalSettingsPreview } from '../appearance/TerminalSettingsPreview'
-import { WarpThemeImportButton } from './WarpThemeImportButton'
-import { YamlThemeImportButton } from './YamlThemeImportButton'
+
 import {
   getAvailableTerminalThemeOptions,
   resolveEffectiveTerminalAppearance
 } from '@/lib/terminal/appearance/terminal-theme'
-import type { TerminalThemeOption } from '@/lib/terminal/appearance/terminal-theme'
+
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { GlobalSettings } from '../../../../../../shared/settings/global-settings-types'
@@ -43,17 +39,6 @@ let lastEditedTerminalThemeTarget: TerminalThemeSlot | null = null
 
 function rememberTerminalThemeTarget(target: TerminalThemeSlot): void {
   lastEditedTerminalThemeTarget = target
-}
-
-// Why a queue: the store applies a write only once it is acknowledged, so each delete or undo must
-// read the list the previous one saved or a quick second delete would revive the first.
-let customThemeWrites: Promise<void> = Promise.resolve()
-
-function queueCustomThemeWrite(build: (settings: GlobalSettings) => Partial<GlobalSettings>): void {
-  customThemeWrites = customThemeWrites.then(() => {
-    const { settings, updateSettings } = useAppStore.getState()
-    return settings ? updateSettings(build(settings)) : undefined
-  })
 }
 
 function isCustomizedTheme(themeName: string, defaultThemeName: string): boolean {
@@ -89,9 +74,9 @@ type TerminalThemeCatalogSectionProps = {
   systemPrefersDark: boolean
   updateSettings: (updates: Partial<GlobalSettings>) => void
   previewFontFamily: string | null
-  importedHighlightSignal: number
-  warpThemes: UseWarpThemeImportReturn
-  showThemeImport: boolean
+  importedHighlightSignal?: number
+  warpThemes?: UseWarpThemeImportReturn
+  showThemeImport?: boolean
   preferredTarget?: TerminalThemeSlot
   renderAdvancedContent?: (colorOverrideSlot: TerminalThemeSlot) => ReactNode
 }
@@ -101,9 +86,6 @@ export function TerminalThemeCatalogSection({
   systemPrefersDark,
   updateSettings,
   previewFontFamily,
-  importedHighlightSignal,
-  warpThemes,
-  showThemeImport,
   preferredTarget,
   renderAdvancedContent
 }: TerminalThemeCatalogSectionProps): React.JSX.Element {
@@ -116,7 +98,9 @@ export function TerminalThemeCatalogSection({
     setTargetState(nextTarget)
   }
   const pluginTerminalThemes = usePluginTerminalThemes()
-  const themeOptions = getAvailableTerminalThemeOptions(settings, pluginTerminalThemes, t)
+  const themeOptions = getAvailableTerminalThemeOptions(settings, pluginTerminalThemes, t).filter(
+    (theme) => theme.group === 'built-in'
+  )
   const isLightTarget = target === 'light'
   const matchDarkMode = !settings.terminalUseSeparateLightTheme
   const lightModeMatchesDark = isLightTarget && matchDarkMode
@@ -124,31 +108,6 @@ export function TerminalThemeCatalogSection({
   // Light mode that matches dark paints the dark slot, so its overrides are the ones the preview shows.
   const advancedContent = renderAdvancedContent?.(lightModeMatchesDark ? 'dark' : target)
   const selectedTheme = isLightTarget ? settings.terminalThemeLight : settings.terminalThemeDark
-  const deleteImportedTheme = (theme: TerminalThemeOption): void => {
-    const themeId = parseCustomTerminalThemeSelection(theme.value)
-    if (!themeId) {
-      return
-    }
-    let removal: TerminalCustomThemeRemoval | null = null
-    queueCustomThemeWrite((current) => {
-      removal = terminalCustomThemeRemoval(current, themeId)
-      return removal.updates
-    })
-    toast(
-      t(
-        'auto.components.settings.TerminalThemeSections.deleted_imported_theme',
-        'Deleted "{{value0}}"',
-        { value0: theme.label }
-      ),
-      {
-        action: {
-          label: t('auto.components.settings.TerminalThemeSections.undo', 'Undo'),
-          onClick: () => queueCustomThemeWrite((current) => removal?.undo(current) ?? {})
-        }
-      }
-    )
-  }
-
   const pickerTitle = isLightTarget
     ? t('auto.components.settings.TerminalThemeSections.3d91303d0d', 'Light theme')
     : t('auto.components.settings.TerminalThemeSections.44a006ab99', 'Dark theme')
@@ -177,14 +136,6 @@ export function TerminalThemeCatalogSection({
   return (
     <SettingsGroupSubsection
       title={t('auto.components.settings.TerminalThemeSections.a39d64fe4a', 'Terminal themes')}
-      action={
-        showThemeImport ? (
-          <div className="flex flex-wrap items-center gap-2">
-            <WarpThemeImportButton warpThemes={warpThemes} />
-            <YamlThemeImportButton warpThemes={warpThemes} />
-          </div>
-        ) : null
-      }
     >
       <SearchableSetting
         id={TERMINAL_THEME_MODE_SETTING_ID}
@@ -325,8 +276,6 @@ export function TerminalThemeCatalogSection({
                   )
                 )
               }}
-              onDeleteImportedTheme={deleteImportedTheme}
-              importedHighlightSignal={showCustomControls ? importedHighlightSignal : undefined}
             />
           </SearchableSetting>
 

@@ -1,7 +1,3 @@
-import { BrowserPane } from '../browser/BrowserPane'
-import { FloatingWorkspacePane } from '../floating-workspaces/FloatingWorkspacePane'
-import { isFloatingWorkspaceInSettings } from '../../../../../shared/settings/floating-workspace-cohort'
-import { MobileEmulatorSettingsPane } from '../mobile/emulator/MobileEmulatorSettingsPane'
 import { QuickCommandsPane } from '../quick-commands/QuickCommandsPane'
 import { TerminalPane } from '../terminal/TerminalPane'
 import { SettingsSection } from '../section-layout/SettingsSection'
@@ -64,83 +60,6 @@ export function renderQuickCommandsSettingsSection(
             addCommandIntentSignal={model.quickCommandAddIntentSignal}
           />
         </SettingsGroup>
-      ) : null}
-    </SettingsSection>
-  )
-}
-
-export function renderBrowserSettingsSection(
-  context: SettingsRenderContext,
-  t: Translate = translate
-): React.JSX.Element | null {
-  const { model, actions, navigation, view } = context
-  return model.showDesktopOnlySettings ? (
-    <SettingsSection
-      id="browser"
-      title={t('auto.components.settings.Settings.c46215ea03', 'Browser')}
-      description={t(
-        'auto.components.settings.Settings.ad9788036f',
-        'Home page, link routing, and session cookies.'
-      )}
-      searchEntries={navigation.getSectionSearchEntries('browser')}
-    >
-      {view.isSectionMounted('browser') ? (
-        <BrowserPane
-          settings={model.settings}
-          updateSettings={model.updateSettings}
-          onOpenComputerUse={actions.openComputerUseFromBrowser}
-        />
-      ) : null}
-    </SettingsSection>
-  ) : null
-}
-
-export function renderMobileEmulatorSettingsSection(
-  context: SettingsRenderContext,
-  t: Translate = translate
-): React.JSX.Element | null {
-  const { model, navigation, view } = context
-  return model.showDesktopOnlySettings ? (
-    <SettingsSection
-      id="mobile-emulator"
-      title={t('auto.components.settings.Settings.129ae9859c', 'Mobile emulator')}
-      description={t(
-        'auto.components.settings.Settings.01f9d36292',
-        'Configure mobile emulator support for Orca and coding agents.'
-      )}
-      searchEntries={navigation.getSectionSearchEntries('mobile-emulator')}
-    >
-      {view.isSectionMounted('mobile-emulator') ? (
-        <MobileEmulatorSettingsPane
-          settings={model.settings}
-          updateSettings={model.updateSettings}
-        />
-      ) : null}
-    </SettingsSection>
-  ) : null
-}
-
-export function renderFloatingWorkspaceSettingsSection(
-  context: SettingsRenderContext,
-  t: Translate = translate
-): React.JSX.Element | null {
-  const { model, navigation, view } = context
-  // Same frozen cohort as the nav entry, so the section and its nav row never disagree.
-  if (!isFloatingWorkspaceInSettings(model.settings)) {
-    return null
-  }
-  return (
-    <SettingsSection
-      id="floating-workspace"
-      title={t('auto.components.settings.Settings.c2bb9fc528', 'Floating workspace')}
-      description={t(
-        'auto.components.settings.Settings.3d9adfe6a5',
-        'Global terminal, browser, and markdown tabs.'
-      )}
-      searchEntries={navigation.getSectionSearchEntries('floating-workspace')}
-    >
-      {view.isSectionMounted('floating-workspace') ? (
-        <FloatingWorkspacePane settings={model.settings} updateSettings={model.updateSettings} />
       ) : null}
     </SettingsSection>
   )

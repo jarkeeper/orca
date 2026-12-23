@@ -98,13 +98,10 @@ export const LAZY_INTEGRATION_RPC_METHOD_GROUPS: readonly LazyRpcMethodGroup[] =
     ['computer.'],
     async () => (await import('./computer/computer')).COMPUTER_METHODS
   ),
-  prefixRpcMethodGroup(['automation.', 'runtime.automaticWork.'], async () => {
-    const [{ AUTOMATION_METHODS }, { AUTOMATIC_WORK_METHODS }] = await Promise.all([
-      import('./automations/automations'),
-      import('./automations/automatic-work')
-    ])
-    return [...AUTOMATION_METHODS, ...AUTOMATIC_WORK_METHODS]
-  }),
+  prefixRpcMethodGroup(
+    ['runtime.automaticWork.'],
+    async () => (await import('./automations/automatic-work')).AUTOMATIC_WORK_METHODS
+  ),
   prefixRpcMethodGroup(
     ['artifacts.'],
     async () => (await import('./artifacts/artifacts')).ARTIFACT_METHODS

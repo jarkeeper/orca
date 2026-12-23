@@ -41,21 +41,9 @@ export function GeneralConfirmationsSection({
         updateSettings({ skipDeleteWorktreeConfirm: !settings.skipDeleteWorktreeConfirm })
     },
     {
-      ...entries.automation,
-      checked: !settings.skipDeleteAutomationConfirm,
-      onChange: () =>
-        updateSettings({ skipDeleteAutomationConfirm: !settings.skipDeleteAutomationConfirm })
-    },
-    {
       ...entries.chat,
       checked: !settings.skipDeleteChatConfirm,
       onChange: () => updateSettings({ skipDeleteChatConfirm: !settings.skipDeleteChatConfirm })
-    },
-    {
-      ...entries.artifact,
-      checked: !settings.skipDeleteArtifactConfirm,
-      onChange: () =>
-        updateSettings({ skipDeleteArtifactConfirm: !settings.skipDeleteArtifactConfirm })
     },
     {
       ...entries.phone,

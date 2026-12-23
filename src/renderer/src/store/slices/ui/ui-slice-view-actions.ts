@@ -2,7 +2,7 @@ import { isMainWindow } from '@/lib/workspace/ownership/window-ownership-client'
 import { routeAppViewToMainWindow } from '@/lib/workspace/ownership/route-app-view-to-main-window'
 import type { UISlice, UISliceGet, UISliceSet } from './ui-slice-contract'
 import { rewindHistoryIndexPastView } from './workspace-navigation-history'
-import { isAutomationsHistoryEntry } from './automations-page-location'
+
 import { appendAutomationsPageEntry } from './automations-page-history'
 
 export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<UISlice> {
@@ -45,33 +45,7 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
     setAutomationsPageNextVisitMode: (mode) => set({ automationsPageNextVisitMode: mode }),
     automationsPageFocusTitleOnOpen: false,
     setAutomationsPageFocusTitleOnOpen: (value) => set({ automationsPageFocusTitleOnOpen: value }),
-    openAutomationsPage: () => {
-      if (!isMainWindow()) {
-        routeAppViewToMainWindow({ view: 'automations' })
-        return
-      }
-      const state = get()
-      // Why: an open page already recorded its sub-page; a second sentinel would be a dead Back step.
-      if (
-        state.activeView !== 'automations' ||
-        !isAutomationsHistoryEntry(state.worktreeNavHistory[state.worktreeNavHistoryIndex])
-      ) {
-        state.recordViewVisit('automations')
-      }
-      // Why: a bot's filter request is for the visit that set it, never a later ordinary open.
-      set({
-        automationsPageNextVisitMode: 'push',
-        automationsPageFocusTitleOnOpen: true,
-        automationsPageBotFilterRequest: null
-      })
-      set((state) => ({
-        activeView: 'automations',
-        previousViewBeforeAutomations:
-          state.activeView === 'automations'
-            ? state.previousViewBeforeAutomations
-            : state.activeView
-      }))
-    },
+    openAutomationsPage: () => undefined,
     automationsPageBotFilterRequest: null,
     setAutomationsPageBotFilterRequest: (bot) => set({ automationsPageBotFilterRequest: bot }),
     closeAutomationsPage: () =>

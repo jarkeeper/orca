@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { Button } from '../../ui/button'
@@ -12,31 +12,10 @@ import {
 } from '@/components/notifications/mac-notification-permission-card'
 import { NotificationSettingToggle } from './NotificationSettingToggle'
 import { NotificationHostToggles } from './NotificationHostToggles'
-import { NotificationSoundSection } from './NotificationSoundSection'
+
 import { PerfNoticeToggles } from './PerfNoticeToggles'
 import { sendNotificationSettingsTestNotification } from '@/components/notifications/notification-test-delivery'
 import { useTranslate } from '@/i18n/use-translate'
-
-type NotificationVolumeDraftState = {
-  sourceVolume: number
-  draft: number
-}
-
-function createNotificationVolumeDraftState(sourceVolume: number): NotificationVolumeDraftState {
-  return {
-    sourceVolume,
-    draft: sourceVolume
-  }
-}
-
-function resolveNotificationVolumeDraftState(
-  state: NotificationVolumeDraftState,
-  sourceVolume: number
-): NotificationVolumeDraftState {
-  return state.sourceVolume === sourceVolume
-    ? state
-    : createNotificationVolumeDraftState(sourceVolume)
-}
 
 type NotificationsPaneProps = {
   settings: GlobalSettings
@@ -73,36 +52,12 @@ export function NotificationsPane({
     notificationSettingsRef.current = notificationSettings
   }, [notificationSettings])
 
-  const [volumeDraftState, setVolumeDraftState] = useState(() =>
-    createNotificationVolumeDraftState(notificationSettings.customSoundVolume)
-  )
-  const resolvedVolumeDraftState = resolveNotificationVolumeDraftState(
-    volumeDraftState,
-    notificationSettings.customSoundVolume
-  )
-  if (resolvedVolumeDraftState !== volumeDraftState) {
-    setVolumeDraftState(resolvedVolumeDraftState)
-  }
-  const volumeDraft = resolvedVolumeDraftState.draft
-  const setVolumeDraft = (value: number): void => {
-    setVolumeDraftState((current) => ({
-      ...resolveNotificationVolumeDraftState(current, notificationSettings.customSoundVolume),
-      draft: value
-    }))
-  }
-
-  const handleVolumeCommit = (value: number): void => {
-    if (notificationSettingsRef.current.customSoundVolume !== value) {
-      void updateNotificationSettings({ customSoundVolume: value })
-    }
-  }
-
   const handleSendTestNotification = async (): Promise<void> => {
     useAppStore.getState().recordFeatureInteraction('notifications')
     const showsMacPermissionCard = macPermissionState !== null
     const outcome = await sendNotificationSettingsTestNotification(
       notificationSettings,
-      volumeDraft,
+      notificationSettings.customSoundVolume,
       // Inline delivery state replaces ambiguous macOS banner-check toasts.
       showsMacPermissionCard ? { suppressSystemPermissionToasts: true } : undefined
     )
@@ -238,15 +193,6 @@ export function NotificationsPane({
             }
           />
         ) : null}
-
-        <NotificationSoundSection
-          notificationSettings={notificationSettings}
-          notificationsEnabled={notificationSettings.enabled}
-          volumeDraft={volumeDraft}
-          onVolumeDraftChange={setVolumeDraft}
-          onVolumeCommit={handleVolumeCommit}
-          onUpdateNotificationSettings={updateNotificationSettings}
-        />
 
         <NotificationSettingToggle
           label={t('auto.components.settings.NotificationsPane.badd7ed4cf', 'Mute while focused')}

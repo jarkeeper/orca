@@ -4,7 +4,6 @@ const MAIN_WINDOW_SERVICE_REQUIREMENTS = [
   ['runtime', 'Runtime must be initialized before opening the main window'],
   ['stats', 'Stats must be initialized before opening the main window'],
   ['rateLimits', 'Rate limit service must be initialized before opening the main window'],
-  ['automations', 'Automation service must be initialized before opening the main window'],
   ['codexAccounts', 'Codex account service must be initialized before opening the main window'],
   [
     'codexRuntimeHome',

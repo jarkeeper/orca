@@ -20,7 +20,8 @@ export function createBrowserHydrationActions(
   get: BrowserSliceGet
 ): Pick<BrowserSlice, 'hydrateBrowserSession'> {
   return {
-    hydrateBrowserSession: (session, options) => {
+    hydrateBrowserSession: (saved, options) => {
+      const session: typeof saved = { ...saved, browserTabsByWorktree: {} }
       const persistedTabsByWorktree = session.browserTabsByWorktree ?? {}
       const replaceKeys = options?.replaceWorkspaceKeys
         ? new Set(options.replaceWorkspaceKeys)

@@ -40,35 +40,6 @@
     "refreshingDetails": "체크 세부 정보 새로고침 중…"
   },
   "settings": {
-    "pages": {
-      "groups": {
-        "agents": "에이전트",
-        "connections": "연결",
-        "workspace": "워크스페이스",
-        "app": "앱"
-      },
-      "general": "일반",
-      "plugins": "플러그인",
-      "agents": "에이전트",
-      "bots": "봇",
-      "orchestration": "오케스트레이션",
-      "automations": "자동화",
-      "skillsMcp": "스킬 및 MCP",
-      "remoteHosts": "원격 호스트",
-      "mobile": "모바일",
-      "integrations": "연동",
-      "sharing": "공유",
-      "workspacesInput": "워크스페이스 및 입력",
-      "terminal": "터미널",
-      "gitReview": "Git 및 리뷰",
-      "appearance": "모양",
-      "notifications": "알림",
-      "keyboardShortcuts": "키보드 단축키",
-      "privacySecurity": "개인정보 및 보안",
-      "usageAccounts": "사용량 및 계정",
-      "chat": "채팅",
-      "browser": "브라우저"
-    },
     "chat": {
       "permissionsAgentsLink": "설정 → 에이전트",
       "permissionsTitle": "새 채팅의 권한",
@@ -278,11 +249,6 @@
         "fontKeywordTypography": "타이포그래피"
       },
       "editorTheme": {
-        "light": "밝은 편집기 테마",
-        "lightDescription": "밝은 모드의 편집기, 변경 비교 및 노트북 색상입니다.",
-        "dark": "어두운 편집기 테마",
-        "darkDescription": "어두운 모드의 편집기, 변경 비교 및 노트북 색상입니다.",
-        "followApp": "앱 테마와 동일",
         "title": "편집기 테마",
         "description": "앱 테마와 별도로 코드 편집기, 변경 내용 및 노트북의 색상을 설정합니다.",
         "keyword": {
@@ -1522,13 +1488,9 @@
         }
       },
       "confirmations": {
-        "artifactHelp": "공개 링크를 가진 모든 사람이 접근 권한을 잃습니다.",
         "pinned": "고정된 탭 닫기",
         "workspace": "워크스페이스 삭제",
         "runningHelp": "아직 실행 중인 에이전트나 명령을 중지하기 전에 확인합니다.",
-        "artifact": "아티팩트 삭제",
-        "automationHelp": "실행 기록도 함께 삭제됩니다.",
-        "automation": "자동화 삭제",
         "title": "확인",
         "running": "실행 중인 채팅 또는 터미널 닫기",
         "chat": "채팅 삭제",
@@ -1549,7 +1511,6 @@
           "claude": "Claude",
           "auto_save": "자동 저장",
           "source": "소스",
-          "share": "공유",
           "star": "스타",
           "gsd": "GSD",
           "update": "업데이트",
@@ -1559,10 +1520,8 @@
           "ask_before": "사전 확인",
           "confirmations": "확인",
           "command_line": "명령줄",
-          "artifact": "아티팩트",
           "version": "버전",
           "spaces": "공백",
-          "link": "링크",
           "tabs": "탭",
           "tab_characters": "탭 문자",
           "trim": "다듬기",
@@ -2387,7 +2346,6 @@
     "toggleRightSidebar": "오른쪽 사이드바 표시/숨기기",
     "showStatusBar": "상태 표시줄 표시",
     "showTasksButton": "작업 버튼 표시",
-    "showAutomationsButton": "자동화 버튼 표시",
     "showMobileButton": "Orca 모바일 버튼 표시",
     "showTitlebarAppName": "제목 표시줄 앱 이름 표시",
     "view": "보기",
@@ -2604,7 +2562,6 @@
     "store": {
       "slices": {
         "browser": {
-          "d175274b6d": "새 브라우저 탭",
           "08fc23631d": "브라우저",
           "remoteCookieImportUnavailable": "원격 런타임이 활성화되어 있는 동안에는 수동 쿠키 파일 가져오기를 사용할 수 없습니다."
         },
@@ -3662,12 +3619,10 @@
         "registrationToastTitle": "Orca가 PATH에 CLI를 등록해야 합니다."
       },
       "clientCreationActionPolicy": {
-        "floatingBrowserUnavailable": "웹 클라이언트의 플로팅 워크스페이스에서는 관리형 브라우저 탭을 사용할 수 없습니다.",
         "localBrowserUnavailable": "웹 클라이언트의 관리형 브라우저 탭은 이를 지원하는 페어링된 런타임에서 생성되어야 합니다.",
         "managedBrowserUnavailable": "이 웹 클라이언트의 페어링된 런타임이 브라우저 스트리밍을 지원하지 않아 관리형 브라우저 탭을 사용할 수 없습니다.",
         "mobileEmulatorUnavailable": "웹 클라이언트에서는 모바일 에뮬레이터를 사용할 수 없습니다.",
-        "runtimeBrowserUnavailable": "페어링된 런타임이 브라우저 스트리밍을 지원하지 않아 관리형 브라우저 탭을 사용할 수 없습니다.",
-        "sharedHostEmulatorUnavailable": "모바일 에뮬레이터를 사용하려면 이 공유 워크스페이스 컴퓨터에 더 최신 버전의 Orca가 필요합니다."
+        "runtimeBrowserUnavailable": "페어링된 런타임이 브라우저 스트리밍을 지원하지 않아 관리형 브라우저 탭을 사용할 수 없습니다."
       },
       "editor": {
         "fileOperations": {
@@ -8185,7 +8140,6 @@
         },
         "SidebarNav": {
           "80611a8b10": "검색",
-          "0c3395fd32": "워크트리 및 브라우저 탭 검색",
           "c86d83b5c3": "신규",
           "1b5c41caee": "Orca 모바일",
           "f323383e9a": "자동화",
@@ -9621,7 +9575,6 @@
           "907888cd09": "앱 아이콘",
           "8e374ce9a3": "파일 탐색기",
           "3a5d06686d": "상태 표시줄",
-          "7be0027489": "자동화 버튼 표시",
           "8063dd3b6b": "제목 표시줄에 앱 이름 표시",
           "d2b4ddbea0": "Orca 모바일 버튼 표시",
           "657a7230a2": "인터페이스 글꼴",
@@ -9893,15 +9846,6 @@
           "515baa0f5c": "화면 녹화"
         },
         "ExperimentalPane": {
-          "agentHibernation": {
-            "copy": "유휴 백그라운드 에이전트 터미널을 일정 시간 후 중지합니다. 다시 열면 지원되는 세션을 재개합니다. Orca가 시작한 에이전트는 실행 옵션을 유지합니다. 그 외에는 현재 기본값을 사용할 수 있습니다. 실험적 기능입니다.",
-            "description": "유휴 백그라운드 에이전트 터미널을 일정 시간 후 중지합니다. 다시 열면 지원되는 세션을 재개합니다.",
-            "idleMinutesDescription": "백그라운드 에이전트 완료 후 기다릴 유휴 시간입니다.",
-            "idleMinutesLabel": "절전까지",
-            "idleMinutesSuffix": "분",
-            "title": "유휴 에이전트 절전",
-            "toggleLabel": "에이전트 절전 전환"
-          },
           "nativeChat": {
             "shellEnvNamesLabel": "셸에서 전달할 변수",
             "shellEnvNamePlaceholder": "변수 이름",
@@ -9936,12 +9880,6 @@
             "description": "워크스페이스와 다른 페이지를 전환하는 왼쪽 가장자리의 아이콘 막대입니다.",
             "copy": "워크스페이스 목록 왼쪽에 아이콘 막대를 추가합니다. 워크스페이스, 설정, 도움말이 여기로 이동하며, 목록을 접어도 계속 표시됩니다.",
             "toggleLabel": "앱 레일 전환"
-          },
-          "sharedCodexServers": {
-            "title": "공유 Codex 서버",
-            "description": "설정이 일치하는 Codex 채팅을 하나의 프로세스에서 실행합니다.",
-            "copy": "새 로컬 채팅이 더 빠르게 시작되고 메모리를 덜 사용합니다. 프로세스가 중단되면 공유하는 모든 채팅이 다시 연결됩니다. 원격 및 WSL 채팅은 별도 프로세스를 유지합니다.",
-            "toggleLabel": "공유 Codex 서버 전환"
           },
           "activityCenter": {
             "title": "활동 센터",
@@ -10053,10 +9991,8 @@
           "externalWorktrees": "외부 워크트리",
           "externalWorktreesDescription": "Orca 외부에서 생성된 워크트리 중 이 호스트에 표시할 항목을 선택하세요.",
           "ad65d146f6": "앱에서 열기",
-          "2ffd7c4fc8": "아티팩트를 삭제하기 전에 확인",
           "c2d4beaf3a": "워크스페이스를 삭제하기 전에 확인",
-          "9d0ef6a2a6": "워크스페이스 디렉터리",
-          "3ae2a59ce9": "자동화를 삭제하기 전에 확인하세요"
+          "9d0ef6a2a6": "워크스페이스 디렉터리"
         },
         "GhosttyImportModal": {
           "f96688b6bc": "취소",
@@ -10276,15 +10212,10 @@
         },
         "NotificationsPane": {
           "2772d2f257": "알림을 발생시킨 워크트리가 이미 화면에 보이면 알림을 건너뜁니다.",
-          "2a42dd8d6f": "소리 볼륨",
-          "4aa5085cd7": "사용자 지정:",
-          "c258cb96dc": "알림 소리 선택",
-          "2a2033c388": "데스크톱 알림이 전달될 때 Orca가 재생하는 알림음을 선택합니다.",
           "b6fc369244": "백그라운드 터미널에서 벨 문자가 출력됩니다.",
           "e4b5e909ff": "끄면 사이드바의 숨기기 스위치로 숨긴 워크스페이스의 데스크톱 및 휴대폰 알림과 읽지 않음 표시가 꺼집니다.",
           "55f901a59b": "코딩 에이전트가 작업을 마치고 유휴 상태가 됩니다.",
           "deff6d30da": "백그라운드 이벤트에 대한 기본 시스템 알림입니다.",
-          "0fadad17ce": "알림음을 재생할 수 없습니다.",
           "406feb0aa6": "테스트 알림이 전달되지 않았습니다.",
           "6fc3781729": "알림이 비활성화되었습니다.",
           "4676a95bc3": "Orca에 대한 데스크톱 알림 설정을 확인하세요.",
@@ -10299,12 +10230,9 @@
           "6bc7bd7b6e": "터미널 벨",
           "0acae1066d": "에이전트 작업 완료",
           "3b77513cd0": "숨긴 워크스페이스 알림",
-          "0b8141ed49": "사용자 지정 파일 변경",
           "badd7ed4cf": "포커스 중 알림 끄기",
           "9c41a0d367": "알림 활성화",
           "f5b0498e1f": "테스트 알림 보내기",
-          "b3c7207c8f": "알림음",
-          "38e3bbeb25": "사용자 지정 파일 선택",
           "05f5c5ab50": "에이전트 입력 필요"
         },
         "OpenAiTranscriptionKeyDialog": {
@@ -10769,18 +10697,12 @@
           "unusedLinkExpires": "사용하지 않은 링크는 {{time}}에 만료됩니다"
         },
         "Settings": {
-          "075341c763": "아직 구체화되고 있는 새로운 기능입니다. 직접 사용해 보세요.",
-          "8b017f2506": "실험적",
-          "499c1cd7f9": "문제 해결을 위한 하위 수준 호환성 설정입니다.",
-          "1c87f8d024": "고급",
-          "c1b43dc4e2": "익명 사용 데이터 및 텔레메트리 제어.",
           "9b83cc62c2": "터미널에서 실행되는 개발자 도구의 macOS 개인정보 보호 접근 권한입니다.",
           "65660d4548": "macOS 권한",
           "c6c01ac209": "휴대폰에서 터미널과 에이전트를 제어하세요.",
           "c40dadaac8": "모바일",
           "c2ee313198": "SSH를 통해 기존 머신의 파일, 터미널, Git, 워크스페이스를 사용합니다.",
           "7686cb5c36": "이 브라우저를 저장된 Orca 서버에 연결하세요.",
-          "8acf3f22e0": "Orca 통계와 Claude, Codex, OpenCode, Muse 토큰 분석 및 Grok 구독 사용량.",
           "a737a4bb22": "일반 작업에 대한 키보드 단축키입니다.",
           "23bf7a1ad4": "단축키",
           "7210ac09c4": "에이전트 활동과 터미널 이벤트에 대한 네이티브 데스크톱 알림입니다.",
@@ -10788,9 +10710,6 @@
           "d0b7021d64": "선택 및 편집 동작.",
           "6d1a27e193": "테마, 확대/축소, 앱 및 터미널 모양, 사이드바, 상태 표시줄.",
           "2b4474780a": "모양",
-          "3d9adfe6a5": "전역 터미널, 브라우저, Markdown 탭.",
-          "01f9d36292": "Orca 및 코딩 에이전트에 대한 모바일 에뮬레이터 지원을 구성합니다.",
-          "ad9788036f": "홈페이지, 링크 라우팅 및 세션 쿠키.",
           "c46215ea03": "브라우저",
           "6742c7932c": "전역 또는 프로젝트별로 적용되는 저장된 터미널 명령입니다.",
           "b79b5b31e9": "셸, 렌더러, 세션, 터미널 동작.",
@@ -10799,10 +10718,6 @@
           "b07041697f": "GitHub, GitLab, Linear 및 소스 호스팅 서비스를 연결하세요.",
           "c9ca101a3b": "연동",
           "7807c11c4d": "일반",
-          "6855b0f77d": "Orca를 병렬 에이전트 작업에 유용하게 만드는 핵심 워크플로를 완료합니다.",
-          "6d119427ef": "온보딩 체크리스트",
-          "5063bb47a5": "음성",
-          "7118953f14": "에이전트가 컴퓨터의 모든 앱을 제어할 수 있도록 하세요.",
           "475980f53d": "Orca를 통해 여러 코딩 에이전트를 조율합니다.",
           "00c3a7950d": "오케스트레이션",
           "21f09426ea": "Orca는 기존 로그인 정보를 사용합니다. 계정 간 전환을 위해 여기에 계정을 추가하세요.",
@@ -10813,7 +10728,6 @@
           "43b68e10f0": "저장하지 않은 AI 설정이 있습니다. 나가면 해당 설정이 버려집니다.",
           "17bdee4ff1": "저장하지 않은 AI 설정을 버리시겠습니까?",
           "65358016ea": "버리기",
-          "devDescription": "UI 상태를 시험해 보기 위한 개발 전용 도구입니다.",
           "linearTitle": "Linear",
           "linearDescription": "Orca에서 Linear가 작동하는 방식, 설정 체크리스트, 에이전트 스킬, 프롬프트 예시입니다.",
           "tasksDescription": "공급자를 연결하고 Linear 스킬을 설치한 다음 작업에 표시할 항목을 선택하세요.",
@@ -10821,15 +10735,9 @@
           "noSettingsFoundForQuery": "\"{{value0}}\"에 대한 설정을 찾을 수 없습니다.",
           "045db77e21": "SSH 호스트",
           "c0900fa64a": "작업 소스",
-          "129ae9859c": "모바일 에뮬레이터",
           "022effa46f": "원격 Orca 서버",
           "d09b9d8f00": "Git 및 소스 제어",
-          "3eac6fb97f": "개발자 도구",
           "4198aae333": "AI 공급자 계정",
-          "3f3e11cb5d": "컴퓨터 사용",
-          "084f34826d": "통계 및 사용량",
-          "742ca66ea6": "개인정보 및 텔레메트리",
-          "c2bb9fc528": "플로팅 워크스페이스",
           "f1fddf7764": "입력 및 편집",
           "d60b7f0e58": "빠른 명령"
         },
@@ -11101,11 +11009,9 @@
           "400e950ca5": "자동 - \"{{value0}}\"에 대해 활성화되었습니다.",
           "04569feb07": "제공되는 글꼴의 경우에도 항상 꺼져 있습니다.",
           "7234abcd08": "항상 켜져 있습니다. 합자가 없는 글꼴은 있는 그대로 렌더링됩니다.",
-          "855a76343a": "Ghostty에서 가져오기",
           "4415beb958": "비활성화됨",
           "4e7d41a9f0": "활성화됨",
           "dimUnfocusedPanes": "포커스되지 않은 창을 흐리게 표시합니다.",
-          "kitty_import": "Kitty에서 가져오기",
           "4adb9364f4": "커서 모양",
           "4d8b35c479": "비활성 창 불투명도",
           "55c3f22e7c": "커서 불투명도",
@@ -11239,8 +11145,6 @@
           "match_dark_mode": "다크 모드와 일치",
           "light_preview_description": "적용 중인 라이트 터미널 모양을 표시합니다.",
           "dark_preview_description": "적용 중인 다크 터미널 모양을 표시합니다.",
-          "deleted_imported_theme": "\"{{value0}}\"을(를) 삭제했습니다",
-          "undo": "실행 취소",
           "3ebb499929": "다크 모드 미리보기",
           "2a11e028ff": "라이트 모드 미리보기",
           "a39d64fe4a": "터미널 테마",
@@ -12230,7 +12134,6 @@
             "7e9b556873": "건너뛰기",
             "ca86dd6e27": "대화 상자",
             "9f8558233a": "확인",
-            "7edf4f69e2": "자동화",
             "84c67d0108": "삭제",
             "df10666259": "워크트리",
             "93f6ec5e70": "디렉터리",
@@ -14382,24 +14285,12 @@
           "mdmManaged": "조직 정책에 따라 이 기기에서 로그인해야 합니다."
         },
         "automations": {
-          "title": "자동화",
-          "description": "에이전트 작업을 예약하고 사이드바에 자동화 표시 여부를 선택합니다.",
           "showButtonDescription": "사이드바에 자동화 바로 가기를 표시합니다.",
-          "howItWorksTitle": "자동화 작동 방식",
-          "howItWorksDescription": "에이전트 실행을 예약하고 결과를 한곳에서 리뷰합니다.",
-          "defineStepTitle": "작업 설명",
-          "defineStepDescription": "프로젝트, 에이전트, 프롬프트 및 일정을 선택합니다.",
-          "runStepTitle": "Orca가 각 실행 시작",
-          "runStepDescription": "각 실행은 새 워크스페이스에서 시작합니다.",
-          "reviewStepTitle": "결과 검토",
-          "reviewStepDescription": "최근 실행을 검토하고 필요할 때 언제든지 작업을 계속할 수 있습니다.",
-          "openAutomationsDescription": "일정을 생성하고 최근 실행을 확인합니다.",
           "keywordAutomations": "자동화",
           "keywordSchedule": "일정",
           "keywordAgent": "에이전트",
           "keywordRuns": "실행",
-          "d92f253d2d": "자동화 버튼 표시",
-          "9cb6e73d53": "자동화 열기"
+          "d92f253d2d": "자동화 버튼 표시"
         },
         "QuickCommandsList": {
           "noSearchMatches": "이 검색과 일치하는 명령이 없습니다."
@@ -14461,8 +14352,6 @@
         },
         "artifacts": {
           "signIn": "Orca에 로그인",
-          "title": "아티팩트",
-          "description": "팀과 HTML 및 Markdown 파일을 공유하고 공개 링크를 관리하세요.",
           "howToTitle": "아티팩트 사용 방법",
           "howToDescription": "HTML 또는 Markdown 파일을 공개 링크로 게시한 다음 팀과 공유하세요.",
           "shareStepTitle": "공유할 파일을 선택하세요",
@@ -14496,7 +14385,6 @@
           "7b2b114099": "아티팩트 열기"
         },
         "shareSkills": {
-          "description": "공개 목록에 표시되지 않는 링크로 스킬을 공유하세요. 링크가 있는 사람은 누구나 설치할 수 있습니다.",
           "allowAgentPublishing": "에이전트와 Orca CLI의 스킬 링크 게시 허용",
           "allowAgentPublishingDescription": "명령에서 이름을 지정한 스킬을 게시하도록 허용합니다. 폴더에 스크립트, 설정 또는 시크릿이 포함될 수 있어 기본적으로 꺼져 있습니다.",
           "allowAgentPublishingWebDescription": "데스크톱 전용. 이 설정을 변경하려면 호스트 기기에서 설정 → 스킬 공유를 여세요.",
@@ -14537,7 +14425,6 @@
           "keywordLink": "링크",
           "keywordUnlisted": "비공개",
           "keywordRevoke": "무효화",
-          "ca754fefa1": "스킬 공유",
           "57e360b791": "스킬에서 관리",
           "c07ba8ab0b": "스킬 열기"
         },
@@ -15212,23 +15099,11 @@
           "searchPlaceholder": "버전 검색…",
           "searchLabel": "버전 검색"
         },
-        "AppearanceThemeControl": {
-          "useTerminalTheme": "테마 색상 사용",
-          "dynamic": "동적",
-          "browseThemes": "테마 찾아보기",
-          "moreThemes": "더 많은 테마",
-          "moreThemesLoading": "테마 불러오는 중…",
-          "installingTheme": "{{value0}} 설치 중…",
-          "searchThemes": "테마 검색…",
-          "noThemes": "검색과 일치하는 테마가 없습니다.",
-          "7ad388ec82": "터미널에 맞춤"
-        },
         "AppearanceInterfaceSection": {
           "pluginIconTheme": {
             "title": "아이콘 테마",
             "description": "활성화된 플러그인의 파일 및 폴더 아이콘입니다.",
-            "builtIn": "기본 제공",
-            "search": "아이콘 테마 검색…"
+            "builtIn": "기본 제공"
           },
           "lightTheme": "라이트 테마",
           "darkTheme": "다크 테마",
@@ -19759,15 +19634,9 @@
               "34980395d4": "새 터미널 탭",
               "f2a1b33f8d": "활성 워크스페이스에 제목 없는 markdown 파일을 만듭니다.",
               "25349b66fc": "새 Markdown 파일",
-              "784812ca24": "활성 워크스페이스에서 브라우저 탭을 엽니다.",
-              "892bfa9339": "새 브라우저 탭",
               "splitChatRight": "채팅을 오른쪽으로 분할",
               "splitChatDown": "채팅을 아래로 분할",
               "verbs": {
-                "newBrowser": "새 브라우저",
-                "newBrowserTab": "새 브라우저 탭",
-                "openBrowser": "브라우저 열기",
-                "browserTab": "브라우저 탭",
                 "newMarkdown": "새 Markdown",
                 "newMarkdownFile": "새 markdown 파일",
                 "newMark": "새로운 마크",
@@ -19789,13 +19658,8 @@
                 "removeWorktree": "워크트리 제거",
                 "trashWorktree": "워크트리 휴지통으로 이동",
                 "addQuickCommand": "빠른 명령 추가",
-                "newQuickCommand": "새로운 빠른 명령",
-                "browserRight": "브라우저 오른쪽",
-                "splitBrowser": "브라우저 분할",
-                "browserSplit": "브라우저 분할"
-              },
-              "newBrowserTabSplitRight": "오른쪽 분할에 새 브라우저 탭",
-              "newBrowserTabSplitRightDescription": "오른쪽에 새 분할을 만들어 브라우저 탭을 엽니다."
+                "newQuickCommand": "새로운 빠른 명령"
+              }
             }
           },
           "palette": {
@@ -24989,7 +24853,6 @@
           "label": "무음 후 멈춤",
           "short": "말을 멈추면 받아쓰기를 끝냅니다."
         },
-        "pageDescription": "어느 창에서든 입력 대신 말하세요.",
         "dictation": {
           "label": "받아쓰기",
           "ready": "어느 창에서든 {{shortcut}}을 누르세요.",
@@ -25050,16 +24913,12 @@
           "correctionWordDescription": "방금 한 말을 취소할 때 말합니다: “4시에, {{word}}, 5시에”.",
           "correctionWordOff": "없음"
         },
-        "localOnlyNotice": "이 컴퓨터의 어느 창에서나 받아쓰기를 사용합니다. {{host}}은(는) 자체 설정을 유지합니다.",
         "keepLoaded": {
           "label": "모델 로드 유지",
           "description": "로드되어 있는 동안 받아쓰기가 바로 시작됩니다.",
           "always": "항상",
           "never": "안 함"
         }
-      },
-      "advanced": {
-        "localOnlyNotice": "호환성 설정은 이 컴퓨터에만 적용됩니다. {{host}}은(는) 자체 설정을 유지합니다."
       },
       "repositoryHooks": {
         "availableEnvVars": "사용 가능한 환경 변수"
@@ -25402,7 +25261,6 @@
       },
       "orcaAccount": {
         "server": {
-          "sectionDescription": "{{host}}이(가) 봇의 Slack, GitHub, Linear, 웹훅에 사용하는 Orca 계정입니다.",
           "unread": "{{host}}의 Orca 계정을 읽을 수 없습니다. {{host}}을(를) 업데이트하거나 다시 연결하세요.",
           "signInThere": "{{host}}에서 `orca auth login`을 실행해 로그인하세요.",
           "wslConnecting": "{{host}}에 연결 중…",
@@ -31425,7 +31283,6 @@
       "footerBots": "Bots",
       "matchesPurpose": "목적과 일치합니다.",
       "scopedStatus_other": "봇만 표시 중. 결과 {{count}}개를 찾았습니다.",
-      "sidebarSearchLabel": "봇, 워크스페이스 및 브라우저 탭 검색",
       "section": "Bots",
       "upNext_other": "새 제안 {{count}}개",
       "upNext_one": "새 제안 {{count}}개",

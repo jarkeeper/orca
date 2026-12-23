@@ -14,6 +14,24 @@ import { ROOT_HELP_TEXT_SECONDARY } from './root-help-text-secondary'
 
 const ROOT_HELP_TEXT = [ROOT_HELP_TEXT_PRIMARY, ROOT_HELP_TEXT_SECONDARY].join('\n')
 
+function rootHelp(specs: CommandSpec[]): string {
+  if (specs.some((spec) => spec.path[0] === 'automations')) {
+    return ROOT_HELP_TEXT
+  }
+  const commands = specs
+    .filter((spec) => !spec.hidden)
+    .map((spec) => `  ${spec.path.join(' ').padEnd(30)} ${spec.summary}`)
+  return [
+    'Orca Lite',
+    '',
+    'Usage: orca <command> [options]',
+    '',
+    ...commands,
+    '',
+    'Run orca <command> --help for details.'
+  ].join('\n')
+}
+
 export function printHelp(specs: CommandSpec[], commandPath: string[] = []): void {
   console.log(formatHelp(specs, commandPath))
 }
@@ -31,10 +49,10 @@ function formatHelp(specs: CommandSpec[], commandPath: string[]): string {
   if (commandPath.length > 0) {
     const { nextSteps } = unknownCommandData(specs, commandPath)
     const recovery = nextSteps.map((step) => `Next step: ${withInvokedCliCommand(step)}`).join('\n')
-    return `Unknown command: ${commandPath.join(' ')}${recovery ? `\n${recovery}` : ''}\n\n${withInvokedCliCommand(ROOT_HELP_TEXT)}`
+    return `Unknown command: ${commandPath.join(' ')}${recovery ? `\n${recovery}` : ''}\n\n${withInvokedCliCommand(rootHelp(specs))}`
   }
 
-  return withInvokedCliCommand(ROOT_HELP_TEXT)
+  return withInvokedCliCommand(rootHelp(specs))
 }
 
 export function formatCommandHelp(spec: CommandSpec): string {

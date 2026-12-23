@@ -1,7 +1,7 @@
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../../shared/workspace/identity/floating-workspace-id'
 import '../../../../../../shared/remote-runtime/protocol/protocol-version'
 import { BROWSER_SCREENCAST_RUNTIME_CAPABILITY } from '../../../../../../shared/browser/runtime/browser-runtime-capabilities'
-import { EMULATOR_SHARED_WORKSPACE_STREAM_CAPABILITY } from '../../../../../../shared/remote-runtime/protocol/emulator-runtime-capabilities'
+
 import { sharedBotHostFor } from '@/runtime/hosts/shared-bot-hosts/shared-bot-host-catalog'
 import { isPairedWebClientWindow } from '../../../../app-shell/chrome/desktop-window-chrome'
 import { runtimeEnvironmentIdOrLocalUnlessTwin } from '../../ownership/worktree-runtime-owner'
@@ -33,13 +33,6 @@ export function getRuntimeBrowserUnavailableMessage(): string {
   )
 }
 
-function getFloatingBrowserUnavailableMessage(): string {
-  return translate(
-    'auto.lib.clientCreationActionPolicy.floatingBrowserUnavailable',
-    'Managed browser tabs are unavailable in the web client floating workspace.'
-  )
-}
-
 function getLocalBrowserUnavailableMessage(): string {
   return translate(
     'auto.lib.clientCreationActionPolicy.localBrowserUnavailable',
@@ -51,13 +44,6 @@ function getMobileEmulatorUnavailableMessage(): string {
   return translate(
     'auto.lib.clientCreationActionPolicy.mobileEmulatorUnavailable',
     'Mobile Emulator is unavailable in the web client.'
-  )
-}
-
-function getSharedHostEmulatorUnavailableMessage(): string {
-  return translate(
-    'auto.lib.clientCreationActionPolicy.sharedHostEmulatorUnavailable',
-    "Mobile Emulator needs a newer Orca on this shared workspace's computer."
   )
 }
 
@@ -73,7 +59,7 @@ export type ClientCreationActionPolicy = Record<
   ClientCreationActionAvailability
 >
 
-export function resolveClientCreationActionPolicy(args: {
+export function resolveClientCreationActionPolicy(_args: {
   surface: 'electron' | 'paired-web'
   runtimeStatus: Pick<RuntimeStatus, 'capabilities' | 'hostPlatform'> | null
   floatingWorkspace?: boolean
@@ -82,35 +68,8 @@ export function resolveClientCreationActionPolicy(args: {
   /** The runtime is another person's shared workspace host, reached as a collaborator. */
   sharedWorkspaceHost?: boolean
 }): ClientCreationActionPolicy {
-  const browserStreamingAvailable = args.runtimeStatus?.capabilities?.includes(
-    BROWSER_SCREENCAST_RUNTIME_CAPABILITY
-  )
-
-  if (args.surface === 'electron') {
-    return {
-      'managed-browser': {
-        state: 'enabled',
-        provider:
-          browserStreamingAvailable || args.runtimeHostsPagesOnThisDesktop
-            ? 'paired-runtime'
-            : 'local-client'
-      },
-      // A shared workspace's host from before collaborators could stream its simulator refuses them.
-      'mobile-emulator':
-        args.sharedWorkspaceHost &&
-        !args.runtimeStatus?.capabilities?.includes(EMULATOR_SHARED_WORKSPACE_STREAM_CAPABILITY)
-          ? { state: 'hidden', reason: getSharedHostEmulatorUnavailableMessage() }
-          : { state: 'enabled', provider: 'local-client' }
-    }
-  }
-
   return {
-    'managed-browser': args.floatingWorkspace
-      ? { state: 'hidden', reason: getFloatingBrowserUnavailableMessage() }
-      : browserStreamingAvailable
-        ? { state: 'enabled', provider: 'paired-runtime' }
-        : { state: 'hidden', reason: getManagedBrowserUnavailableMessage() },
-    // The web preload cannot stream emulator frames, even when the host can run emulator tasks.
+    'managed-browser': { state: 'hidden', reason: getManagedBrowserUnavailableMessage() },
     'mobile-emulator': { state: 'hidden', reason: getMobileEmulatorUnavailableMessage() }
   }
 }

@@ -1,6 +1,3 @@
-import { installBrowserInitializationPresentationLifetime } from '@/runtime/web-session-tabs-sync/tab-projection/browser-initialization-presentation'
-import { installAppBrowserClientHostReclaim } from '@/runtime/browser/client-hosting/app-browser-client-host-reclaim'
-import { followSharedHostsInRepoCatalog } from '@/store/repos/shared-host-repo-catalog'
 import { applySleepingMailWorktrees } from '@/attention/sleeping-mail-worktrees'
 import { observeJiraImageHostStatus } from '@/runtime/jira/runtime-jira-image-cache'
 import { observeRuntimeHostStatusForPendingRemovals } from '@/store/repos/pending-runtime-repo-removal-replay'
@@ -15,21 +12,14 @@ import { registerWindowOwnershipMovedToast } from '@/runtime/window-ownership/wi
 import { installMainWindowViewRoutingListener } from '@/runtime/window-ownership/open-app-view-in-main-window'
 import { installSetWindowSelectionSync } from '@/runtime/window-ownership/set-window-selection-sync'
 import { installWindowOwnershipCreatedElsewhereToast } from '@/runtime/window-ownership/window-ownership-created-elsewhere-toast'
-import {
-  installBotOpenRoutingListener,
-  installWindowOwnershipAgentLaunchListener
-} from '@/runtime/window-ownership/window-ownership-routed-listeners'
+import { installWindowOwnershipAgentLaunchListener } from '@/runtime/window-ownership/window-ownership-routed-listeners'
 import * as tabReveal from '@/runtime/window-ownership/window-ownership-tab-reveal'
-import { emitBotsChangedWindowEvent } from '@/lib/bots-changed-window-event'
+
 import { emitPeerMailReturnedWindowEvent } from '@/lib/peer-mail-returned-window-event'
 import { emitMcpServersChangedWindowEvent } from '@/lib/mcp-servers-changed-window-event'
-import { installBotHostListing } from '@/lib/bot-host-listing'
-import { installSharedBotHostCatalog } from '@/runtime/hosts/shared-bot-hosts/shared-bot-host-catalog'
-import { installSharedBotHomeCatalog } from '@/runtime/hosts/shared-bot-hosts/shared-bot-home-catalog'
-import { installSharedBotNewChatSwap } from '@/runtime/hosts/shared-bot-hosts/shared-bot-new-chat-swap'
-import { isPairedWebClientWindow } from '@/app-shell/chrome/desktop-window-chrome'
+
 import { getTabIdsAwaitingHostHydrationRemount } from '@/components/terminal-pane/mounting/parked-terminal-host-hydration'
-import { emitAutomationsChangedWindowEvent } from '@/components/automations/events/automations-changed-window-event'
+
 import { emitWorkspaceCleanupRunFinishedWindowEvent } from '@/components/workspace-cleanup/events/workspace-cleanup-run-finished-window-event'
 import { createBackgroundSleepingAgentWakeDispatcher } from '@/lib/agent-session/resume/wake-sleeping-agents-in-background'
 import { remoteRuntimeTerminalColorPush } from '@/runtime/hosted-terminals/streams/remote-runtime-terminal-color-push'
@@ -37,11 +27,7 @@ import { resetAgentHookCompletionNotificationCoordinators } from '../../componen
 import { useAppStore } from '../../store/index'
 import { registerAgentStatusIpcBridge } from './agent-status/agent-status-ipc-bridge'
 import { registerBackgroundWorktreeRemovalBridge } from './workspace-catalog/background-worktree-removal-bridge'
-import {
-  registerBrowserRequestIpcBridge,
-  signalBrowserTabRequestsReadyAfterRestore
-} from './browser/browser-request-ipc-bridge'
-import { registerBrowserStateIpcBridge } from './browser/browser-state-ipc-bridge'
+
 import { registerContentCreationIpcBridge } from '../../lib/simulator/launch/content-creation-ipc-bridge'
 import { registerDirectSshStateIpcBridge } from './direct-ssh/direct-ssh-state-ipc-bridge'
 import { registerRuntimePortForwardsIpcBridge } from './runtime-events/runtime-port-forwards-ipc-bridge'
@@ -49,11 +35,10 @@ import { registerEphemeralVmLifecycleIpcBridge } from '../../runtime/ephemeral-v
 import { registerMobileAndTerminalCloseIpcBridge } from './mobile-driver/mobile-terminal-close-ipc-bridge'
 import { registerMobileDriverIpcBridge } from './mobile-driver/mobile-driver-ipc-bridge'
 import { registerOrcaProfileAuthIpcBridge } from '../../components/orca-profiles/orca-profile-auth-ipc-bridge'
-import { registerPluginViewIpcBridge } from '../../components/plugins/view/plugin-view-ipc-bridge'
-import { registerPluginLinkIpcBridge } from '../../components/plugins/declarative/plugin-link-ipc-bridge'
+
 import { registerPreflightWslRetryIpcBridge } from '../../runtime/hosts/wsl/preflight-wsl-retry-ipc-bridge'
 import { registerOsMarkdownFileOpenBridge } from './native-app/os-markdown-file-open-bridge'
-import { registerBotDeepLinkIpcBridge } from './bot-deep-link-ipc-bridge'
+
 import { registerProjectCatalogIpcBridge } from './workspace-catalog/project-catalog-ipc-bridge'
 import { registerRateLimitIpcBridge } from './native-app/rate-limit-ipc-bridge'
 import { registerClaudeAccountSwitchIpcBridge } from '../../lib/provider-accounts/claude-account-switch-ipc-bridge'
@@ -64,7 +49,7 @@ import {
   noteRemoteActivityMarksChanged,
   stopActivityMarkHostReads
 } from '@/runtime/activity-marks/activity-mark-host-reads'
-import { startBotItemMarkHostSync } from '@/lib/bot-item-mark-host-sync'
+
 import { registerSessionTabIpcBridge } from './session-tabs/session-tab-ipc-bridge'
 import { registerSettingsAndSidebarIpcBridge } from '../app-commands/settings-sidebar-ipc-bridge'
 import { registerQuitAndStopAllSessionsIpcBridge } from './native-app/quit-and-stop-all-sessions-ipc-bridge'
@@ -98,10 +83,7 @@ function remountTerminalTabsAwaitingHostHydration(): void {
 }
 
 export function installAppLifetimeIpcEvents(): () => void {
-  const unsubs = [
-    installBrowserInitializationPresentationLifetime(),
-    installAppBrowserClientHostReclaim()
-  ]
+  const unsubs: (() => void)[] = []
   if (window.api.ui.onSleepingMailChanged) {
     unsubs.push(window.api.ui.onSleepingMailChanged(applySleepingMailWorktrees))
     // Changes sent while no listener was attached were lost; start from the whole set.
@@ -109,23 +91,6 @@ export function installAppLifetimeIpcEvents(): () => void {
   }
   const backgroundWakeDispatcher = createBackgroundSleepingAgentWakeDispatcher()
   unsubs.push(backgroundWakeDispatcher.dispose)
-  unsubs.push(
-    window.api.automations.onChanged((payload) => emitAutomationsChangedWindowEvent(payload))
-  )
-  // This app's own runtime's bots; a paired server's arrive on its client-event stream.
-  unsubs.push(
-    window.api.botChanges.onChanged((scope) =>
-      emitBotsChangedWindowEvent(LOCAL_EXECUTION_HOST_ID, scope)
-    )
-  )
-  if (!isPairedWebClientWindow()) {
-    unsubs.push(
-      installSharedBotHostCatalog(followSharedHostsInRepoCatalog(useAppStore)),
-      installSharedBotHomeCatalog(useAppStore),
-      installSharedBotNewChatSwap()
-    )
-  }
-  unsubs.push(installBotHostListing(useAppStore, isPairedWebClientWindow()))
   for (const stop of [
     window.api.runtime.onOrchestrationSessionWorkersChanged?.(({ sessionId }) =>
       noteOrchestrationSessionWorkersChanged(null, sessionId)
@@ -180,11 +145,7 @@ export function installAppLifetimeIpcEvents(): () => void {
   }
   const unsubscribeRuntimeEnvironmentStore = registerRuntimeClientIpcBridge(unsubs, worktreeRuntime)
   // Marks for agents on a paired host go to that host, so every device sees the same read and cleared rows.
-  unsubs.push(
-    startActivityMarkHostSync(noteRemoteActivityMarksChanged),
-    stopActivityMarkHostReads,
-    startBotItemMarkHostSync()
-  )
+  unsubs.push(startActivityMarkHostSync(noteRemoteActivityMarksChanged), stopActivityMarkHostReads)
   registerBackgroundWorktreeRemovalBridge(unsubs)
   if (
     window.api.platform?.get?.().platform === 'win32' ||
@@ -209,12 +170,10 @@ export function installAppLifetimeIpcEvents(): () => void {
   registerOrcaProfileAuthIpcBridge(unsubs)
   registerWorkspaceShortcutIpcBridge(unsubs)
   registerOsMarkdownFileOpenBridge(unsubs)
-  registerBotDeepLinkIpcBridge(unsubs)
   startWindowOwnershipClientSync(unsubs)
   installWindowOwnershipSelectionSync(unsubs)
   registerWindowOwnershipMovedToast(unsubs)
   installMainWindowViewRoutingListener(unsubs)
-  installBotOpenRoutingListener(unsubs)
   installSetWindowSelectionSync(unsubs)
   installWindowOwnershipCreatedElsewhereToast(unsubs)
   installWindowOwnershipAgentLaunchListener(unsubs)
@@ -278,14 +237,9 @@ export function installAppLifetimeIpcEvents(): () => void {
   registerSessionTabIpcBridge(unsubs)
   registerMobileAndTerminalCloseIpcBridge(unsubs, backgroundWakeDispatcher.request)
   registerUpdaterStatusIpcBridge(unsubs)
-  registerBrowserStateIpcBridge(unsubs, isRuntimeEnvironmentActive)
   registerContentCreationIpcBridge(unsubs, isRuntimeEnvironmentActive)
-  registerBrowserRequestIpcBridge(unsubs)
-  signalBrowserTabRequestsReadyAfterRestore(unsubs)
   registerTabLifecycleIpcBridge(unsubs)
   registerRateLimitIpcBridge(unsubs)
-  registerPluginViewIpcBridge(unsubs)
-  registerPluginLinkIpcBridge(unsubs)
   registerClaudeAccountSwitchIpcBridge(unsubs)
   registerAntigravityAccountSwitchIpcBridge(unsubs)
   const stopDirectSshStateBridge = registerDirectSshStateIpcBridge(unsubs)

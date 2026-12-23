@@ -70,7 +70,6 @@ export function SettingsSidebar({
   searchCandidates,
   searchInputRef,
   searchAutoFocus = false,
-  setupGuideProgress,
   inSheet,
   onSkipToContent,
   onBack,
@@ -176,8 +175,6 @@ export function SettingsSidebar({
   }
   const leftSidebarStyle = useMemo(() => resolveLeftSidebarStyleVariables(settings), [settings])
   // Hiding the app-sidebar prompt must not remove Settings’ stable checklist entry.
-  const showSetupGuide =
-    setupGuideProgress?.ready && setupGuideProgress.doneCount < setupGuideProgress.total
   const resolvedActiveCheckout =
     activeCheckout ?? repoSectionById.get(activeSectionId)?.activeCheckout
   useEffect(() => {
@@ -194,7 +191,6 @@ export function SettingsSidebar({
     resolvedActiveCheckout,
     revealRequestTick,
     isSearching,
-    showSetupGuide,
     repoSections.length,
     projectTree.length
   ])
@@ -327,7 +323,7 @@ export function SettingsSidebar({
           ))}
           count={repoSections.length}
           activeSectionId={activeSectionId}
-          progress={showSetupGuide ? setupGuideProgress : null}
+          progress={null}
           onSelect={onSelectSection}
           onPreload={onPreloadSection}
           navItemClassName={navItemClassName}

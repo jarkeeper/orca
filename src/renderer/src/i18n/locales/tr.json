@@ -1117,35 +1117,6 @@
     "refreshingDetails": "Kontrol ayrıntıları yenileniyor…"
   },
   "settings": {
-    "pages": {
-      "groups": {
-        "agents": "Ajanlar",
-        "connections": "Bağlantılar",
-        "workspace": "Çalışma alanı",
-        "app": "Uygulama"
-      },
-      "general": "Genel",
-      "plugins": "Eklentiler",
-      "agents": "Ajanlar",
-      "bots": "Botlar",
-      "orchestration": "Orkestrasyon",
-      "automations": "Otomasyonlar",
-      "skillsMcp": "Beceriler ve MCP",
-      "remoteHosts": "Uzak ana makineler",
-      "mobile": "Mobil",
-      "integrations": "Entegrasyonlar",
-      "sharing": "Paylaşım",
-      "workspacesInput": "Çalışma alanları ve giriş",
-      "terminal": "Terminal",
-      "gitReview": "Git ve inceleme",
-      "appearance": "Görünüm",
-      "notifications": "Bildirimler",
-      "keyboardShortcuts": "Klavye kısayolları",
-      "privacySecurity": "Gizlilik ve güvenlik",
-      "usageAccounts": "Kullanım ve hesaplar",
-      "chat": "Sohbet",
-      "browser": "Tarayıcı"
-    },
     "chat": {
       "permissionsAgentsLink": "Ayarlar → Ajanlar",
       "permissionsTitle": "Yeni sohbetlerin izinleri",
@@ -1355,11 +1326,6 @@
         "terminalControlledTooltip": "Özelleştirmek için Terminal arayüzüyle eşleştir seçeneğini kapatın."
       },
       "editorTheme": {
-        "light": "Açık düzenleyici teması",
-        "lightDescription": "Açık modda düzenleyici, fark görünümü ve not defteri renkleri.",
-        "dark": "Koyu düzenleyici teması",
-        "darkDescription": "Koyu modda düzenleyici, fark görünümü ve not defteri renkleri.",
-        "followApp": "Uygulama temasıyla aynı",
         "title": "Düzenleyici teması",
         "description": "Uygulama temasından bağımsız olarak kod düzenleyicinin, fark görünümünün ve not defterlerinin renkleri.",
         "keyword": {
@@ -2183,9 +2149,6 @@
           "star": "yıldız",
           "confirmations": "onaylar",
           "ask_before": "önce sor",
-          "artifact": "artifact",
-          "share": "paylaş",
-          "link": "bağlantı",
           "diff": "diff",
           "whitespace": "boşluk",
           "spaces": "boşluklar",
@@ -2238,10 +2201,6 @@
         "running": "Çalışan bir sohbeti veya terminali kapatma",
         "runningHelp": "Hâlâ çalışan bir ajanı veya komutu durdurmadan önce onay istenir.",
         "workspace": "Bir çalışma alanını silme",
-        "automation": "Bir otomasyonu silme",
-        "automationHelp": "Çalıştırma geçmişi de silinir.",
-        "artifact": "Bir artifact'i silme",
-        "artifactHelp": "Herkese açık bağlantıya sahip olan herkes erişimini kaybeder.",
         "chat": "Sohbet silme",
         "phone": "Bir telefonu kaldırma"
       },
@@ -3464,7 +3423,6 @@
     "toggleRightSidebar": "Sağ Kenar Çubuğunu Aç/Kapat",
     "showStatusBar": "Durum Çubuğunu Göster",
     "showTasksButton": "Görevler Düğmesini Göster",
-    "showAutomationsButton": "Otomasyonlar Düğmesini Göster",
     "showMobileButton": "Orca Mobil Düğmesini Göster",
     "showTitlebarAppName": "Başlık Çubuğunda Uygulama Adını Göster",
     "view": "Görünüm",
@@ -3681,7 +3639,6 @@
     "store": {
       "slices": {
         "browser": {
-          "d175274b6d": "Yeni Tarayıcı Sekmesi",
           "08fc23631d": "Tarayıcı",
           "remoteCookieImportUnavailable": "Uzak bir çalışma zamanı etkinken elle çerez dosyası içe aktarma kullanılamaz."
         },
@@ -4739,12 +4696,10 @@
         "registrationToastTitle": "Orca’nın CLI komutunu PATH’e kaydetmesi gerekiyor."
       },
       "clientCreationActionPolicy": {
-        "floatingBrowserUnavailable": "Yönetilen tarayıcı sekmeleri web istemcisinin kayan çalışma alanında kullanılamaz.",
         "localBrowserUnavailable": "Web istemcisindeki yönetilen tarayıcı sekmeleri, bunu destekleyen eşleştirilmiş bir çalışma zamanı tarafından oluşturulmalıdır.",
         "managedBrowserUnavailable": "Bu web istemcisinin eşleştirilmiş çalışma zamanı tarayıcı akışını desteklemediği için yönetilen tarayıcı sekmeleri kullanılamıyor.",
         "mobileEmulatorUnavailable": "Mobil Emülatör web istemcisinde kullanılamıyor.",
-        "runtimeBrowserUnavailable": "Eşleştirilmiş çalışma zamanı tarayıcı akışını desteklemediği için yönetilen tarayıcı sekmeleri kullanılamıyor.",
-        "sharedHostEmulatorUnavailable": "Mobil Emülatör için bu paylaşılan çalışma alanının bilgisayarında daha yeni bir Orca sürümü gerekiyor."
+        "runtimeBrowserUnavailable": "Eşleştirilmiş çalışma zamanı tarayıcı akışını desteklemediği için yönetilen tarayıcı sekmeleri kullanılamıyor."
       },
       "editor": {
         "fileOperations": {
@@ -9309,7 +9264,6 @@
         },
         "SidebarNav": {
           "80611a8b10": "Ara",
-          "0c3395fd32": "Worktree'lerde ve tarayıcı sekmelerinde ara",
           "c86d83b5c3": "Yeni",
           "1b5c41caee": "Orca Mobile",
           "f323383e9a": "Otomasyonlar",
@@ -10733,7 +10687,6 @@
           "907888cd09": "Uygulama Simgesi",
           "8e374ce9a3": "Dosya Gezgini",
           "3a5d06686d": "Durum Çubuğu",
-          "7be0027489": "Otomasyonlar düğmesini göster",
           "8063dd3b6b": "Başlık çubuğunda uygulama adı",
           "d2b4ddbea0": "Orca Mobile Düğmesini Göster",
           "657a7230a2": "Arayüz yazı tipi",
@@ -11005,15 +10958,6 @@
           "515baa0f5c": "Ekran Kaydı"
         },
         "ExperimentalPane": {
-          "agentHibernation": {
-            "copy": "Boştaki arka plan ajan terminallerini bir süre sonra durdurun. Desteklenen oturumları sürdürmek için yeniden açın. Orca tarafından başlatılan ajanlar başlatma seçeneklerini korur. Diğerleri güncel varsayılanları kullanabilir. Deneyseldir.",
-            "description": "Boştaki arka plan ajan terminallerini bir süre sonra durdurun. Desteklenen oturumları sürdürmek için yeniden açın.",
-            "idleMinutesDescription": "Bir arka plan ajanı tamamlandıktan sonraki boşta kalma süresi.",
-            "idleMinutesLabel": "Şu süre sonra uyut",
-            "idleMinutesSuffix": "dakika",
-            "title": "Boştaki ajanları uyut",
-            "toggleLabel": "Ajan uykusunu aç/kapat"
-          },
           "nativeChat": {
             "resumeTitle": "Yeniden başlatmada çalışan ajanları sürdür",
             "resumeCopy": "Orca yeniden başladığında kesintiye uğrayan sohbetleri sürdür. Bu bilgisayar yeniden başladığında desteklenen terminal ajanlarını da yeniden aç ve çalışmakta olanlardan devam etmelerini iste.",
@@ -11048,12 +10992,6 @@
             "description": "Çalışma alanları ve diğer sayfalar arasında geçiş için sol kenardaki simge çubuğu.",
             "copy": "Çalışma alanı listesinin soluna bir simge çubuğu ekler. Çalışma Alanları, Ayarlar ve Yardım bu çubuğa taşınır. Liste daraltıldığında çubuk görünür kalır.",
             "toggleLabel": "Uygulama çubuğunu aç veya kapat"
-          },
-          "sharedCodexServers": {
-            "title": "Paylaşılan Codex sunucuları",
-            "description": "Ayarları eşleşen Codex sohbetlerini tek işlemde çalıştırın.",
-            "copy": "Yeni yerel sohbetler daha hızlı başlar ve daha az bellek kullanır. İşlem çökerse onu paylaşan tüm sohbetler yeniden bağlanır. Uzak ve WSL sohbetleri ayrı işlemlerde kalır.",
-            "toggleLabel": "Paylaşılan Codex sunucularını aç veya kapat"
           },
           "activityCenter": {
             "title": "Etkinlik Merkezi",
@@ -11165,10 +11103,8 @@
           "externalWorktrees": "Harici worktree'ler",
           "externalWorktreesDescription": "Orca dışında oluşturulan hangi worktree'lerin bu ana makinede görüneceğini seçin.",
           "ad65d146f6": "Şunda Aç Uygulamaları",
-          "2ffd7c4fc8": "Yapıtları Silmeden Önce Sor",
           "c2d4beaf3a": "Çalışma Alanlarını Silmeden Önce Sor",
-          "9d0ef6a2a6": "Çalışma Alanı Dizini",
-          "3ae2a59ce9": "Otomasyonları Silmeden Önce Sor"
+          "9d0ef6a2a6": "Çalışma Alanı Dizini"
         },
         "GhosttyImportModal": {
           "f96688b6bc": "İptal",
@@ -11427,15 +11363,10 @@
         },
         "NotificationsPane": {
           "2772d2f257": "Tetikleyen worktree zaten görünürken bildirimleri atlayın.",
-          "2a42dd8d6f": "Ses düzeyi",
-          "4aa5085cd7": "Özel:",
-          "c258cb96dc": "Bildirim sesini seçin",
-          "2a2033c388": "Orca'nın masaüstü bildirimi teslim edildiğinde çalacağı uyarı sesini seçin.",
           "b6fc369244": "Arka plandaki bir terminal zil karakteri yayınlar.",
           "e4b5e909ff": "Kenar çubuğunun Gizle anahtarlarıyla gizlenen çalışma alanlarında masaüstü ve telefon uyarılarını susturmak ve okunmamış noktalarını gizlemek için kapatın.",
           "55f901a59b": "Bir kodlama ajanı işini bitirip boşa geçer.",
           "deff6d30da": "Arka plan olayları için yerel sistem bildirimleri.",
-          "0fadad17ce": "Bildirim sesi çalınamadı",
           "406feb0aa6": "Test bildirimi teslim edilemedi",
           "6fc3781729": "Bildirimler devre dışı",
           "4676a95bc3": "Orca için masaüstü bildirim ayarlarınızı kontrol edin.",
@@ -11449,12 +11380,9 @@
           "6bc7bd7b6e": "Terminal Zili",
           "0acae1066d": "Ajan Görevi Tamamlandı",
           "3b77513cd0": "Gizli çalışma alanları hakkında bildirim gönder",
-          "0b8141ed49": "Özel Dosyayı Değiştir",
           "badd7ed4cf": "Odaktayken sessize al",
           "9c41a0d367": "Bildirimleri Etkinleştir",
           "f5b0498e1f": "Test Bildirimi Gönder",
-          "b3c7207c8f": "Bildirim Sesi",
-          "38e3bbeb25": "Özel Dosya Seç",
           "e1b1724793": "Bir kodlama ajanı izin istiyor veya soru soruyor.",
           "05f5c5ab50": "Ajan yanıt bekliyor"
         },
@@ -11926,18 +11854,12 @@
           "unusedLinkExpires": "Kullanılmayan bağlantının süresi {{time}} itibarıyla dolar"
         },
         "Settings": {
-          "075341c763": "Hâlâ şekillenmekte olan yeni özellikler. Bir deneyin.",
-          "8b017f2506": "Deneysel",
-          "499c1cd7f9": "Sorun giderme için düşük seviyeli uyumluluk ayarları.",
-          "1c87f8d024": "Gelişmiş",
-          "c1b43dc4e2": "Anonim kullanım verileri ve telemetri kontrolleri.",
           "9b83cc62c2": "Terminalden başlatılan geliştirici araçları için macOS gizlilik erişimi.",
           "65660d4548": "macOS İzinleri",
           "c6c01ac209": "Terminalleri ve ajanları telefonunuzdan kontrol edin.",
           "c40dadaac8": "Mobil",
           "c2ee313198": "Dosyalar, terminaller, Git ve çalışma alanları için SSH üzerinden mevcut makineleri kullanın.",
           "7686cb5c36": "Kayıtlı bir Orca sunucusuna bağlanın.",
-          "8acf3f22e0": "Orca istatistikleri; Claude, Codex, OpenCode ve Muse token analizleri ile Grok abonelik kullanımı.",
           "a737a4bb22": "Yaygın eylemler için klavye kısayolları.",
           "23bf7a1ad4": "Kısayollar",
           "7210ac09c4": "Ajan etkinliği ve terminal olayları için yerel masaüstü bildirimleri.",
@@ -11945,9 +11867,6 @@
           "d0b7021d64": "Seçim ve düzenleme davranışı.",
           "6d1a27e193": "Tema, yakınlaştırma, uygulama ve terminal görünümü, kenar çubukları ve durum çubuğu.",
           "2b4474780a": "Görünüm",
-          "3d9adfe6a5": "Genel terminal, tarayıcı ve markdown sekmeleri.",
-          "01f9d36292": "Orca ve kodlama ajanları için mobil emülatör desteğini yapılandırın.",
-          "ad9788036f": "Ana sayfa, bağlantı yönlendirmesi ve oturum çerezleri.",
           "c46215ea03": "Tarayıcı",
           "6742c7932c": "Genel olarak veya proje başına kapsamlandırılmış, kayıtlı terminal komutları.",
           "b79b5b31e9": "Kabuklar, render motoru, oturumlar ve terminal davranışı.",
@@ -11956,10 +11875,6 @@
           "b07041697f": "GitHub, GitLab, Linear ve kaynak barındırma hizmetlerine bağlanın.",
           "c9ca101a3b": "Entegrasyonlar",
           "7807c11c4d": "Genel",
-          "6855b0f77d": "Orca'yı paralel ajan çalışması için kullanışlı kılan temel iş akışlarını tamamlayın.",
-          "6d119427ef": "Başlangıç kontrol listesi",
-          "5063bb47a5": "Ses",
-          "7118953f14": "Ajanların bilgisayarınızdaki herhangi bir uygulamayı kontrol etmesini sağlayın.",
           "475980f53d": "Orca üzerinden birden fazla kodlama ajanını koordine edin.",
           "00c3a7950d": "Orkestrasyon",
           "21f09426ea": "Orca mevcut oturumlarınızı kullanır. Aralarında geçiş yapmak için buraya hesap ekleyin.",
@@ -11970,7 +11885,6 @@
           "43b68e10f0": "Kaydedilmemiş yapay zekâ ayarlarınız var. Çıkarsanız bunlar atılır.",
           "17bdee4ff1": "Kaydedilmemiş yapay zekâ ayarları atılsın mı?",
           "65358016ea": "At",
-          "devDescription": "UI durumlarını test etmek için yalnızca geliştiricilere yönelik araçlar.",
           "linearTitle": "Linear",
           "linearDescription": "Linear'ın Orca'da nasıl çalıştığı, kurulum kontrol listesi, ajan becerisi ve örnek istemler.",
           "tasksDescription": "Sağlayıcılara bağlanın, Linear becerisini yükleyin ve Görevler bölümünde nelerin görüneceğini seçin.",
@@ -11978,15 +11892,9 @@
           "noSettingsFoundForQuery": "\"{{value0}}\" için ayar bulunamadı",
           "045db77e21": "SSH Sunucuları",
           "c0900fa64a": "Görev Kaynakları",
-          "129ae9859c": "Mobil Emülatör",
           "022effa46f": "Uzak Orca Sunucuları",
           "d09b9d8f00": "Git ve Kaynak Kontrolü",
-          "3eac6fb97f": "Geliştirici Araçları",
           "4198aae333": "AI Sağlayıcı Hesapları",
-          "3f3e11cb5d": "Bilgisayar Kullanımı",
-          "084f34826d": "İstatistikler ve Kullanım",
-          "742ca66ea6": "Gizlilik ve Telemetri",
-          "c2bb9fc528": "Yüzen Çalışma Alanı",
           "f1fddf7764": "Girdi ve Düzenleme",
           "d60b7f0e58": "Hızlı Komutlar"
         },
@@ -12258,7 +12166,6 @@
           "400e950ca5": "Otomatik - \"{{value0}}\" için etkin.",
           "04569feb07": "Bitişik harfleri destekleyen yazı tiplerinde bile her zaman kapalı.",
           "7234abcd08": "Her zaman açık. Bitişik harfi olmayan yazı tipleri olduğu gibi görüntülenir.",
-          "855a76343a": "Ghostty'den içe aktar",
           "4415beb958": "devre dışı",
           "4e7d41a9f0": "etkin",
           "dimUnfocusedPanes": "Odaklanılmayan bölmeleri soluklaştır.",
@@ -12271,7 +12178,6 @@
           "bb4ac88514": "Yazı Tipi Kalınlığı",
           "5ae74b7796": "Terminal Tipografisi",
           "a157b95a08": "Yazı Tipi Ailesi",
-          "kitty_import": "Kitty’den içe aktar",
           "a14a427ae4": "Bölmeler arasındaki çizginin genişliği.",
           "835aad4f9d": "Ayırıcı Kalınlığı"
         },
@@ -12406,8 +12312,6 @@
           "2318e07c68": "Tema Modu",
           "3d91303d0d": "Açık Tema",
           "44a006ab99": "Koyu Tema",
-          "deleted_imported_theme": "“{{value0}}” silindi",
-          "undo": "Geri al",
           "5e0c24b5c8": "Açık modda bölmeler arasındaki ayırıcı çizgiyi kontrol eder.",
           "cbe56a0f79": "Koyu modda bölmeler arasındaki ayırıcı çizgiyi kontrol eder.",
           "match_dark_mode_description": "Koyu terminal temasını ve ayırıcı rengini açık modda da paylaşın.",
@@ -13403,7 +13307,6 @@
             "7e9b556873": "atla",
             "ca86dd6e27": "iletişim kutusu",
             "9f8558233a": "onayla",
-            "7edf4f69e2": "otomasyon",
             "84c67d0108": "sil",
             "df10666259": "worktree",
             "93f6ec5e70": "dizin",
@@ -15419,8 +15322,6 @@
         },
         "artifacts": {
           "signIn": "Orca'da oturum aç",
-          "title": "Artifact'ler",
-          "description": "HTML ve Markdown dosyalarını ekibinizle paylaşın ve herkese açık bağlantılarını yönetin.",
           "howToTitle": "Artifact'ler nasıl kullanılır",
           "howToDescription": "HTML veya Markdown dosyalarını herkese açık bağlantılar olarak yayınlayıp ekibinizle paylaşın.",
           "shareStepTitle": "Paylaşılacak bir dosya seçin",
@@ -15489,23 +15390,11 @@
         },
         "automations": {
           "showButtonDescription": "Otomasyonlar kısayolunu kenar çubuğunda gösterin.",
-          "howItWorksTitle": "Otomasyonlar nasıl çalışır",
-          "howItWorksDescription": "Ajan çalışmalarını zamanlayın ve sonuçlarını bir arada inceleyin.",
-          "defineStepTitle": "İşi tanımlayın",
-          "defineStepDescription": "Bir proje, ajan, istem ve zamanlama seçin.",
-          "runStepTitle": "Orca her çalıştırmayı başlatır",
-          "runStepDescription": "Her çalıştırma yeni bir çalışma alanında başlar.",
-          "reviewStepTitle": "Sonuçları inceleyin",
-          "reviewStepDescription": "Son çalıştırmaları inceleyin ve istediğiniz zaman işi devam ettirin.",
-          "openAutomationsDescription": "Zamanlamalar oluşturun ve son çalıştırmaları inceleyin.",
-          "title": "Otomasyonlar",
-          "description": "Ajan çalışmasını zamanlayın ve Otomasyonlar'ın kenar çubuğunda görünüp görünmeyeceğini seçin.",
           "keywordAutomations": "otomasyonlar",
           "keywordSchedule": "zamanlama",
           "keywordAgent": "ajan",
           "keywordRuns": "çalıştırmalar",
-          "d92f253d2d": "Otomasyonlar düğmesini göster",
-          "9cb6e73d53": "Otomasyonları aç"
+          "d92f253d2d": "Otomasyonlar düğmesini göster"
         },
         "AgentAwakeSetting": {
           "on": "Açık",
@@ -15531,7 +15420,6 @@
           "b3249d1abc": "GitHub Hesabı"
         },
         "shareSkills": {
-          "description": "Becerilerinizi listelenmeyen bir bağlantıyla paylaşın. Bağlantıya sahip herkes bunları yükleyebilir.",
           "allowAgentPublishing": "Ajanların ve Orca CLI'nin beceri bağlantıları yayınlamasına izin ver",
           "allowAgentPublishingDescription": "Komutların adlandırılmış becerileri yayımlamasına izin verin. Klasörler betik, ayar veya gizli bilgi içerebileceğinden varsayılan olarak kapalıdır.",
           "allowAgentPublishingWebDescription": "Yalnızca masaüstü. Bu ayarı değiştirmek için sunucu cihazda Ayarlar → Becerileri paylaş bölümünü açın.",
@@ -15572,7 +15460,6 @@
           "keywordLink": "bağlantı",
           "keywordUnlisted": "listelenmeyen",
           "keywordRevoke": "iptal et",
-          "ca754fefa1": "Becerileri paylaş",
           "57e360b791": "Beceriler bölümünde yönet",
           "c07ba8ab0b": "Beceriler bölümünü aç"
         },
@@ -16605,8 +16492,7 @@
           "pluginIconTheme": {
             "title": "Simge teması",
             "description": "Etkin bir eklentiden gelen dosya ve klasör simgeleri.",
-            "builtIn": "Yerleşik",
-            "search": "Simge temalarında ara…"
+            "builtIn": "Yerleşik"
           },
           "lightTheme": "Açık tema",
           "darkTheme": "Koyu tema",
@@ -16687,17 +16573,6 @@
         },
         "PluginContributionActionNewFile": {
           "create": "Oluştur"
-        },
-        "AppearanceThemeControl": {
-          "dynamic": "dinamik",
-          "searchThemes": "Temalarda ara…",
-          "noThemes": "Aramanızla eşleşen tema yok.",
-          "7ad388ec82": "Terminalle Eşleştir",
-          "useTerminalTheme": "Tema renklerini kullan",
-          "browseThemes": "Temalara göz at",
-          "moreThemes": "Daha fazla tema",
-          "moreThemesLoading": "Temalar yükleniyor…",
-          "installingTheme": "{{value0}} kuruluyor…"
         },
         "SettingsSearchableSelect": {
           "noMatches": "Eşleşme yok.",
@@ -20853,15 +20728,9 @@
               "34980395d4": "Yeni Terminal Sekmesi",
               "f2a1b33f8d": "Aktif çalışma alanında adsız bir markdown dosyası oluşturun.",
               "25349b66fc": "Yeni Markdown Dosyası",
-              "784812ca24": "Aktif çalışma alanında bir tarayıcı sekmesi açın.",
-              "892bfa9339": "Yeni Tarayıcı Sekmesi",
               "splitChatRight": "Sohbeti Sağa Böl",
               "splitChatDown": "Sohbeti Aşağı Böl",
               "verbs": {
-                "newBrowser": "yeni tarayıcı",
-                "newBrowserTab": "yeni tarayıcı sekmesi",
-                "openBrowser": "tarayıcı aç",
-                "browserTab": "tarayıcı sekmesi",
                 "newMarkdown": "yeni markdown",
                 "newMarkdownFile": "yeni markdown dosyası",
                 "newMark": "yeni mark",
@@ -20883,13 +20752,8 @@
                 "removeWorktree": "worktree kaldır",
                 "trashWorktree": "worktree'yi çöpe at",
                 "addQuickCommand": "hızlı komut ekle",
-                "newQuickCommand": "yeni hızlı komut",
-                "browserRight": "tarayıcı sağda",
-                "splitBrowser": "tarayıcıyı böl",
-                "browserSplit": "tarayıcı bölmesi"
-              },
-              "newBrowserTabSplitRight": "Sağdaki yeni bölmede tarayıcı sekmesi aç",
-              "newBrowserTabSplitRightDescription": "Sağda yeni bir bölme oluşturup içinde bir tarayıcı sekmesi açın."
+                "newQuickCommand": "yeni hızlı komut"
+              }
             }
           },
           "palette": {
@@ -26057,7 +25921,6 @@
           "label": "Sessizlikten sonra durdur",
           "short": "Konuşmayı bıraktığınızda dikteyi bitirir."
         },
-        "pageDescription": "Her bölmede yazmak yerine konuşun.",
         "dictation": {
           "label": "Dikte",
           "ready": "Herhangi bir bölmede {{shortcut}} tuşuna basın.",
@@ -26118,7 +25981,6 @@
           "correctionWordDescription": "Az önce söylediğinizi geri almak için bu sözcüğü söyleyin: “saat dörtte, {{word}}, saat beşte”.",
           "correctionWordOff": "Yok"
         },
-        "localOnlyNotice": "Bu bilgisayardaki herhangi bir bölmede dikte edin. {{host}} kendi ayarlarını korur.",
         "keepLoaded": {
           "label": "Modeli yüklü tut",
           "description": "Yüklü olduğu sürece dikte hemen başlar.",
@@ -26143,9 +26005,6 @@
           "removeLabel": "OpenAI uyumlu sağlayıcıyı kaldır",
           "setUp": "Kur"
         }
-      },
-      "advanced": {
-        "localOnlyNotice": "Uyumluluk ayarları yalnızca bu bilgisayar için geçerlidir. {{host}} kendi ayarlarını korur."
       },
       "repositoryHooks": {
         "availableEnvVars": "Kullanılabilir ortam değişkenleri"
@@ -26488,7 +26347,6 @@
       },
       "orcaAccount": {
         "server": {
-          "sectionDescription": "{{host}} üzerindeki botların Slack, GitHub, Linear ve webhook bağlantılarında kullanılan Orca hesabı.",
           "unread": "{{host}} üzerindeki Orca hesabı okunamadı. {{host}} üzerindeki Orca’yı güncelleyin veya bağlantıyı yeniden kurun.",
           "signInThere": "Oturum açmak için {{host}} üzerinde `orca auth login` komutunu çalıştırın.",
           "wslConnecting": "{{host}} ana makinesine bağlanıyor…",
@@ -30866,7 +30724,6 @@
       "matchesPurpose": "Amacıyla eşleşiyor.",
       "scopedStatus_one": "Yalnızca bots gösteriliyor. {{count}} sonuç bulundu.",
       "scopedStatus_other": "Yalnızca bots gösteriliyor. {{count}} sonuç bulundu.",
-      "sidebarSearchLabel": "Bots’ta, çalışma alanlarında ve tarayıcı sekmelerinde ara",
       "section": "Bots",
       "upNext_one": "{{count}} yeni öneri",
       "upNext_other": "{{count}} yeni öneri"

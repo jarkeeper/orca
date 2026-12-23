@@ -695,35 +695,6 @@
     "refreshingDetails": "Actualisation des détails de la vérification…"
   },
   "settings": {
-    "pages": {
-      "groups": {
-        "agents": "Agents",
-        "connections": "Connexions",
-        "workspace": "Espace de travail",
-        "app": "Application"
-      },
-      "general": "Général",
-      "plugins": "Plugins",
-      "agents": "Agents",
-      "bots": "Bots",
-      "orchestration": "Orchestration",
-      "automations": "Automatisations",
-      "skillsMcp": "Compétences et MCP",
-      "remoteHosts": "Hôtes distants",
-      "mobile": "Mobile",
-      "integrations": "Intégrations",
-      "sharing": "Partage",
-      "workspacesInput": "Espaces de travail et saisie",
-      "terminal": "Terminal",
-      "gitReview": "Git et revue",
-      "appearance": "Apparence",
-      "notifications": "Notifications",
-      "keyboardShortcuts": "Raccourcis clavier",
-      "privacySecurity": "Confidentialité et sécurité",
-      "usageAccounts": "Utilisation et comptes",
-      "chat": "Chat",
-      "browser": "Navigateur"
-    },
     "chat": {
       "permissionsAgentsLink": "Paramètres → Agents",
       "permissionsTitle": "Autorisations pour les nouveaux chats",
@@ -933,11 +904,6 @@
         "fontKeywordTypography": "typographie"
       },
       "editorTheme": {
-        "light": "Thème clair de l’éditeur",
-        "lightDescription": "Couleurs de l’éditeur, des diffs et des notebooks en mode clair.",
-        "dark": "Thème sombre de l’éditeur",
-        "darkDescription": "Couleurs de l’éditeur, des diffs et des notebooks en mode sombre.",
-        "followApp": "Identique au thème de l’application",
         "title": "Thème de l’éditeur",
         "description": "Couleurs de l’éditeur de code, des comparaisons et des notebooks, indépendamment du thème de l’application.",
         "keyword": {
@@ -2201,13 +2167,9 @@
         }
       },
       "confirmations": {
-        "artifactHelp": "Toute personne disposant de son lien public en perd l'accès.",
         "pinned": "Fermeture d'un onglet épinglé",
         "workspace": "Suppression d'un espace de travail",
         "runningHelp": "Demander avant d'arrêter un agent ou une commande encore en cours d'exécution.",
-        "artifact": "Suppression d'un artefact",
-        "automationHelp": "Son historique d'exécutions est aussi supprimé.",
-        "automation": "Suppression d'une automatisation",
         "title": "Confirmations",
         "running": "Fermeture d'un chat ou d'un terminal en cours d'exécution",
         "chat": "Suppression d'un chat",
@@ -2228,7 +2190,6 @@
           "claude": "Claude",
           "auto_save": "enregistrement automatique",
           "source": "source",
-          "share": "partager",
           "star": "étoile",
           "gsd": "GSD",
           "update": "mise à jour",
@@ -2238,10 +2199,8 @@
           "ask_before": "demander avant",
           "confirmations": "confirmations",
           "command_line": "ligne de commande",
-          "artifact": "artefact",
           "version": "version",
           "spaces": "espaces",
-          "link": "lien",
           "tabs": "onglets",
           "tab_characters": "caractères de tabulation",
           "trim": "espaces en début et fin de ligne",
@@ -3095,7 +3054,6 @@
     "toggleRightSidebar": "Basculer la barre latérale droite",
     "showStatusBar": "Afficher la barre d'état",
     "showTasksButton": "Afficher le bouton Tâches",
-    "showAutomationsButton": "Afficher le bouton Automatisations",
     "showMobileButton": "Afficher le bouton Orca Mobile",
     "showTitlebarAppName": "Afficher le nom de l'app dans la barre de titre",
     "view": "Affichage",
@@ -3313,7 +3271,6 @@
     "store": {
       "slices": {
         "browser": {
-          "d175274b6d": "Nouvel onglet de navigateur",
           "08fc23631d": "Navigateur",
           "remoteCookieImportUnavailable": "L'import manuel d'un fichier de cookies est indisponible tant qu'un runtime distant est actif."
         },
@@ -4382,12 +4339,10 @@
         "registrationToastTitle": "Orca doit enregistrer son CLI dans le PATH."
       },
       "clientCreationActionPolicy": {
-        "floatingBrowserUnavailable": "Les onglets de navigateur géré sont indisponibles dans l'espace de travail flottant du client web.",
         "localBrowserUnavailable": "Les onglets de navigateur géré dans le client web doivent être créés par un environnement d'exécution appairé compatible.",
         "managedBrowserUnavailable": "Les onglets de navigateur géré sont indisponibles car l'environnement d'exécution appairé de ce client web ne prend pas en charge le streaming du navigateur.",
         "mobileEmulatorUnavailable": "L'émulateur mobile est indisponible dans le client web.",
-        "runtimeBrowserUnavailable": "Les onglets de navigateur géré sont indisponibles car l'environnement d'exécution appairé ne prend pas en charge le streaming du navigateur.",
-        "sharedHostEmulatorUnavailable": "L'émulateur mobile nécessite une version plus récente d'Orca sur l'ordinateur de cet espace de travail partagé."
+        "runtimeBrowserUnavailable": "Les onglets de navigateur géré sont indisponibles car l'environnement d'exécution appairé ne prend pas en charge le streaming du navigateur."
       },
       "editor": {
         "fileOperations": {
@@ -9071,7 +9026,6 @@
         },
         "SidebarNav": {
           "80611a8b10": "Recherche",
-          "0c3395fd32": "Rechercher parmi les worktrees et les onglets du navigateur",
           "c86d83b5c3": "Nouveau",
           "1b5c41caee": "Orca Mobile",
           "f323383e9a": "Automatisations",
@@ -10513,7 +10467,6 @@
           "907888cd09": "Icône de l'app",
           "8e374ce9a3": "Explorateur de fichiers",
           "3a5d06686d": "Barre d'état",
-          "7be0027489": "Afficher le bouton Automatisations",
           "8063dd3b6b": "Nom de l’application dans la barre de titre",
           "d2b4ddbea0": "Afficher le bouton Orca Mobile",
           "657a7230a2": "Police de l’interface",
@@ -10785,15 +10738,6 @@
           "515baa0f5c": "Enregistrement de l'écran"
         },
         "ExperimentalPane": {
-          "agentHibernation": {
-            "copy": "Arrêtez les terminaux d’agents inactifs en arrière-plan après un délai. Rouvrez-les pour reprendre les sessions compatibles. Les agents démarrés par Orca conservent leurs options de lancement. Les autres peuvent utiliser les réglages par défaut actuels. Expérimental.",
-            "description": "Arrêtez les terminaux d’agents inactifs en arrière-plan après un délai. Rouvrez-les pour reprendre les sessions compatibles.",
-            "idleMinutesDescription": "Durée d’inactivité après la fin d’un agent en arrière-plan.",
-            "idleMinutesLabel": "Mise en veille après",
-            "idleMinutesSuffix": "minutes",
-            "title": "Mettre les agents inactifs en veille",
-            "toggleLabel": "Activer la mise en veille des agents"
-          },
           "nativeChat": {
             "shellEnvNamesLabel": "Variables à transmettre depuis votre shell",
             "shellEnvNamePlaceholder": "Nom de la variable",
@@ -10828,12 +10772,6 @@
             "description": "Barre d'icônes sur le bord gauche pour passer d'un espace de travail ou d'une page à l'autre.",
             "copy": "Ajoute une barre d'icônes à gauche de la liste des espaces de travail. Espaces de travail, Paramètres et Aide y sont déplacés, et elle reste visible quand la liste est réduite.",
             "toggleLabel": "Activer/désactiver la barre d'application"
-          },
-          "sharedCodexServers": {
-            "title": "Serveurs Codex partagés",
-            "description": "Exécutez les chats Codex aux réglages identiques dans un même processus.",
-            "copy": "Les nouveaux chats locaux démarrent plus vite et utilisent moins de mémoire. Si le processus plante, tous les chats partagés se reconnectent. Les chats distants et WSL gardent des processus distincts.",
-            "toggleLabel": "Activer ou désactiver les serveurs Codex partagés"
           },
           "activityCenter": {
             "title": "Centre d'activité",
@@ -10945,10 +10883,8 @@
           "externalWorktrees": "Worktrees externes",
           "externalWorktreesDescription": "Choisissez quels worktrees créés hors d’Orca apparaissent sur cet hôte.",
           "ad65d146f6": "Applications « Ouvrir dans »",
-          "2ffd7c4fc8": "Confirmer avant de supprimer les artefacts",
           "c2d4beaf3a": "Confirmer avant de supprimer les espaces de travail",
-          "9d0ef6a2a6": "Dossier des espaces de travail",
-          "3ae2a59ce9": "Confirmer avant de supprimer les automatisations"
+          "9d0ef6a2a6": "Dossier des espaces de travail"
         },
         "GhosttyImportModal": {
           "f96688b6bc": "Annuler",
@@ -11207,15 +11143,10 @@
         },
         "NotificationsPane": {
           "2772d2f257": "Ignorer les notifications quand le worktree déclencheur est déjà visible.",
-          "2a42dd8d6f": "Volume sonore",
-          "4aa5085cd7": "Personnalisé :",
-          "c258cb96dc": "Choisir le son de notification",
-          "2a2033c388": "Choisissez l'alerte jouée par Orca lors d'une notification bureau.",
           "b6fc369244": "Un terminal en arrière-plan émet un caractère de sonnerie.",
           "e4b5e909ff": "Désactivez pour couper les alertes de bureau et de téléphone et masquer les points non lus des espaces de travail masqués par les interrupteurs Masquer de la barre latérale.",
           "55f901a59b": "Un agent de codage termine et devient inactif.",
           "deff6d30da": "Notifications système natives pour les événements en arrière-plan.",
-          "0fadad17ce": "Impossible de lire le son de notification",
           "406feb0aa6": "La notification de test n'a pas été délivrée",
           "6fc3781729": "Les notifications sont désactivées",
           "4676a95bc3": "Vérifiez les réglages de notification bureau d'Orca.",
@@ -11230,12 +11161,9 @@
           "6bc7bd7b6e": "Sonnerie du terminal",
           "0acae1066d": "Tâche d'agent terminée",
           "3b77513cd0": "Notifier pour les espaces de travail masqués",
-          "0b8141ed49": "Changer de fichier personnalisé",
           "badd7ed4cf": "Couper le son quand la fenêtre est active",
           "9c41a0d367": "Activer les notifications",
           "f5b0498e1f": "Envoyer une notification de test",
-          "b3c7207c8f": "Son de notification",
-          "38e3bbeb25": "Choisir un fichier personnalisé",
           "05f5c5ab50": "L'agent attend une saisie"
         },
         "OpenAiTranscriptionKeyDialog": {
@@ -11707,18 +11635,12 @@
           "unusedLinkExpires": "Le lien inutilisé expire à {{time}}"
         },
         "Settings": {
-          "075341c763": "Nouvelles fonctionnalités encore en cours de construction. Essayez-les.",
-          "8b017f2506": "Expérimental",
-          "499c1cd7f9": "Paramètres de compatibilité bas niveau pour le dépannage.",
-          "1c87f8d024": "Avancé",
-          "c1b43dc4e2": "Données d'utilisation anonymes et contrôles de télémétrie.",
           "9b83cc62c2": "Accès de confidentialité macOS pour les outils de développement lancés depuis le terminal.",
           "65660d4548": "Autorisations macOS",
           "c6c01ac209": "Contrôlez les terminaux et les agents depuis votre téléphone.",
           "c40dadaac8": "Mobile",
           "c2ee313198": "Utilisez des machines existantes via SSH pour les fichiers, les terminaux, Git et les espaces de travail.",
           "7686cb5c36": "Connectez ce navigateur à un serveur Orca enregistré.",
-          "8acf3f22e0": "Statistiques Orca, plus analyses de tokens Claude, Codex, OpenCode, Muse et utilisation d'abonnement Grok.",
           "a737a4bb22": "Raccourcis clavier pour les actions courantes.",
           "23bf7a1ad4": "Raccourcis",
           "7210ac09c4": "Notifications natives du bureau pour l'activité des agents et les événements du terminal.",
@@ -11726,9 +11648,6 @@
           "d0b7021d64": "Comportement de sélection et d'édition.",
           "6d1a27e193": "Thème, zoom, apparence de l'app et du terminal, barres latérales et barre d'état.",
           "2b4474780a": "Apparence",
-          "3d9adfe6a5": "Onglets globaux de terminal, de navigateur et de markdown.",
-          "01f9d36292": "Configurez la prise en charge des émulateurs mobiles pour Orca et les agents de codage.",
-          "ad9788036f": "Page d'accueil, routage des liens et cookies de session.",
           "c46215ea03": "Navigateur",
           "6742c7932c": "Commandes de terminal enregistrées, globales ou par projet.",
           "b79b5b31e9": "Shells, moteur de rendu, sessions et comportement du terminal.",
@@ -11737,10 +11656,6 @@
           "b07041697f": "Connectez GitHub, GitLab, Linear et les services d'hébergement de sources.",
           "c9ca101a3b": "Intégrations",
           "7807c11c4d": "Général",
-          "6855b0f77d": "Terminez les workflows essentiels qui rendent Orca utile au travail parallèle avec des agents.",
-          "6d119427ef": "Checklist d'intégration",
-          "5063bb47a5": "Voix",
-          "7118953f14": "Permettez aux agents de contrôler n'importe quelle app de votre ordinateur.",
           "475980f53d": "Coordonnez plusieurs agents de codage via Orca.",
           "00c3a7950d": "Orchestration",
           "21f09426ea": "Orca utilise vos connexions existantes. Ajoutez des comptes ici pour passer de l’un à l’autre.",
@@ -11751,7 +11666,6 @@
           "43b68e10f0": "Des paramètres IA ne sont pas enregistrés. Ils seront abandonnés en quittant.",
           "17bdee4ff1": "Abandonner les paramètres IA non enregistrés ?",
           "65358016ea": "Abandonner",
-          "devDescription": "Outils réservés au développement pour exercer les états de l'UI.",
           "linearTitle": "Linear",
           "linearDescription": "Fonctionnement de Linear dans Orca, checklist de configuration, skill d'agent et exemples de prompts.",
           "tasksDescription": "Connectez des fournisseurs, installez le skill Linear et choisissez ce qui apparaît dans Tâches.",
@@ -11759,15 +11673,9 @@
           "noSettingsFoundForQuery": "Aucun paramètre trouvé pour \"{{value0}}\"",
           "045db77e21": "Hôtes SSH",
           "c0900fa64a": "Sources de tâches",
-          "129ae9859c": "Émulateur mobile",
           "022effa46f": "Serveurs Orca distants",
           "d09b9d8f00": "Git & gestion de code source",
-          "3eac6fb97f": "Outils dev",
           "4198aae333": "Comptes de fournisseurs d'IA",
-          "3f3e11cb5d": "Computer Use",
-          "084f34826d": "Statistiques & usage",
-          "742ca66ea6": "Confidentialité & télémétrie",
-          "c2bb9fc528": "Espace de travail flottant",
           "f1fddf7764": "Saisie & édition",
           "d60b7f0e58": "Commandes rapides"
         },
@@ -12039,11 +11947,9 @@
           "400e950ca5": "Auto - activées pour \"{{value0}}\".",
           "04569feb07": "Toujours désactivées, même pour les polices qui en proposent.",
           "7234abcd08": "Toujours activées. Les polices sans ligatures s'affichent simplement telles quelles.",
-          "855a76343a": "Importer depuis Ghostty",
           "4415beb958": "désactivé",
           "4e7d41a9f0": "activé",
           "dimUnfocusedPanes": "Assombrir les volets sans focus.",
-          "kitty_import": "Importer depuis Kitty",
           "4adb9364f4": "Forme du curseur",
           "4d8b35c479": "Opacité des volets inactifs",
           "55c3f22e7c": "Opacité du curseur",
@@ -12181,8 +12087,6 @@
           "match_dark_mode": "Aligner sur le mode sombre",
           "light_preview_description": "Affiche l'apparence effective du terminal en mode clair.",
           "dark_preview_description": "Affiche l'apparence effective du terminal en mode sombre.",
-          "deleted_imported_theme": "« {{value0}} » supprimé",
-          "undo": "Annuler",
           "3ebb499929": "Aperçu du mode sombre",
           "2a11e028ff": "Aperçu du mode clair",
           "a39d64fe4a": "Thèmes du terminal",
@@ -13172,7 +13076,6 @@
             "7e9b556873": "ignorer",
             "ca86dd6e27": "boîte de dialogue",
             "9f8558233a": "confirmer",
-            "7edf4f69e2": "automatisation",
             "84c67d0108": "supprimer",
             "df10666259": "worktree",
             "93f6ec5e70": "répertoire",
@@ -15254,8 +15157,6 @@
         },
         "artifacts": {
           "signIn": "Se connecter à Orca",
-          "title": "Artefacts",
-          "description": "Partagez des fichiers HTML et Markdown avec votre équipe et gérez leurs liens publics.",
           "howToTitle": "Comment utiliser Artifacts",
           "howToDescription": "Publiez des fichiers HTML ou Markdown sous forme de liens publics, puis partagez-les avec votre équipe.",
           "shareStepTitle": "Choisir un fichier à partager",
@@ -15324,23 +15225,11 @@
         },
         "automations": {
           "showButtonDescription": "Afficher le raccourci Automations dans la barre latérale.",
-          "howItWorksTitle": "Fonctionnement des Automations",
-          "howItWorksDescription": "Planifiez les exécutions d’agents et consultez leurs résultats ensemble.",
-          "defineStepTitle": "Décrire le travail",
-          "defineStepDescription": "Choisissez un projet, un agent, un prompt et une planification.",
-          "runStepTitle": "Orca lance chaque exécution",
-          "runStepDescription": "Chaque exécution démarre dans un nouvel espace de travail.",
-          "reviewStepTitle": "Consulter les résultats",
-          "reviewStepDescription": "Inspectez les exécutions récentes et poursuivez le travail dès que nécessaire.",
-          "openAutomationsDescription": "Créez des planifications et inspectez les exécutions récentes.",
-          "title": "Automatisations",
-          "description": "Planifiez le travail des agents et choisissez si Automatisations apparaît dans la barre latérale.",
           "keywordAutomations": "automatisations",
           "keywordSchedule": "planification",
           "keywordAgent": "agent",
           "keywordRuns": "exécutions",
-          "d92f253d2d": "Afficher le bouton Automatisations",
-          "9cb6e73d53": "Ouvrir Automations"
+          "d92f253d2d": "Afficher le bouton Automatisations"
         },
         "AgentAwakeSetting": {
           "on": "Activé",
@@ -15348,7 +15237,6 @@
           "off": "Désactivé"
         },
         "shareSkills": {
-          "description": "Partagez vos skills avec un lien non répertorié. Toute personne qui l'a peut les installer.",
           "allowAgentPublishing": "Autoriser les agents et la CLI Orca à publier des liens de skills",
           "allowAgentPublishingDescription": "Autorisez les commandes à publier des compétences nommées. Désactivé par défaut car les dossiers peuvent contenir des scripts, paramètres ou secrets.",
           "allowAgentPublishingWebDescription": "Bureau uniquement. Ouvrez Paramètres → Partage de skills sur l'appareil hôte pour modifier ce paramètre.",
@@ -15389,7 +15277,6 @@
           "keywordLink": "lien",
           "keywordUnlisted": "non répertorié",
           "keywordRevoke": "révoquer",
-          "ca754fefa1": "Partage de skills",
           "57e360b791": "Gérer dans Skills",
           "c07ba8ab0b": "Ouvrir Skills"
         },
@@ -16103,23 +15990,11 @@
           "searchLabel": "Rechercher des versions",
           "noMatches": "Aucune version correspondante."
         },
-        "AppearanceThemeControl": {
-          "useTerminalTheme": "Utiliser les couleurs du thème",
-          "dynamic": "dynamique",
-          "browseThemes": "Parcourir les thèmes",
-          "moreThemes": "Plus de thèmes",
-          "moreThemesLoading": "Chargement des thèmes…",
-          "installingTheme": "Installation de {{value0}}…",
-          "searchThemes": "Rechercher des thèmes…",
-          "noThemes": "Aucun thème ne correspond à votre recherche.",
-          "7ad388ec82": "Comme le terminal"
-        },
         "AppearanceInterfaceSection": {
           "pluginIconTheme": {
             "title": "Thème d’icônes",
             "description": "Icônes de fichiers et dossiers d’un plugin activé.",
-            "builtIn": "Intégré",
-            "search": "Rechercher des thèmes d’icônes…"
+            "builtIn": "Intégré"
           },
           "lightTheme": "Thème clair",
           "darkTheme": "Thème sombre",
@@ -20722,15 +20597,9 @@
               "34980395d4": "Nouvel onglet de terminal",
               "f2a1b33f8d": "Créer un fichier markdown sans titre dans l'espace de travail actif.",
               "25349b66fc": "Nouveau fichier markdown",
-              "784812ca24": "Ouvrir un onglet de navigateur dans l'espace de travail actif.",
-              "892bfa9339": "Nouvel onglet de navigateur",
               "splitChatRight": "Diviser le chat à droite",
               "splitChatDown": "Diviser la discussion",
               "verbs": {
-                "newBrowser": "nouveau navigateur",
-                "newBrowserTab": "nouvel onglet de navigateur",
-                "openBrowser": "ouvrir le navigateur",
-                "browserTab": "onglet de navigateur",
                 "newMarkdown": "nouveau markdown",
                 "newMarkdownFile": "nouveau fichier markdown",
                 "newMark": "nouveau mark",
@@ -20752,13 +20621,8 @@
                 "removeWorktree": "retirer le worktree",
                 "trashWorktree": "mettre le worktree à la corbeille",
                 "addQuickCommand": "ajouter une commande rapide",
-                "newQuickCommand": "nouvelle commande rapide",
-                "browserRight": "navigateur à droite",
-                "splitBrowser": "diviser navigateur",
-                "browserSplit": "navigateur divisé"
-              },
-              "newBrowserTabSplitRight": "Nouvel onglet de navigateur dans la division de droite",
-              "newBrowserTabSplitRightDescription": "Ouvrir un onglet de navigateur dans une nouvelle division à droite."
+                "newQuickCommand": "nouvelle commande rapide"
+              }
             }
           },
           "palette": {
@@ -26088,7 +25952,6 @@
           "label": "Arrêt après un silence",
           "short": "Arrête la dictée quand vous cessez de parler."
         },
-        "pageDescription": "Parlez au lieu de taper, dans n’importe quel volet.",
         "dictation": {
           "label": "Dictée",
           "ready": "Appuyez sur {{shortcut}} dans n’importe quel volet.",
@@ -26149,16 +26012,12 @@
           "correctionWordDescription": "Dites-le pour rectifier ce que vous venez de dire : « à quatre heures, {{word}}, à cinq heures ».",
           "correctionWordOff": "Aucun"
         },
-        "localOnlyNotice": "Dictez dans n’importe quel volet de cet ordinateur. {{host}} garde ses propres réglages.",
         "keepLoaded": {
           "label": "Garder le modèle chargé",
           "description": "La dictée démarre aussitôt tant qu’il est chargé.",
           "always": "Toujours",
           "never": "Jamais"
         }
-      },
-      "advanced": {
-        "localOnlyNotice": "Les réglages de compatibilité s’appliquent uniquement à cet ordinateur. {{host}} garde ses propres réglages."
       },
       "repositoryHooks": {
         "availableEnvVars": "Variables d'environnement disponibles"
@@ -26516,7 +26375,6 @@
       },
       "orcaAccount": {
         "server": {
-          "sectionDescription": "Le compte Orca sous lequel {{host}} s'exécute, pour Slack, GitHub, Linear et les webhooks de ses bots.",
           "unread": "Impossible de lire le compte Orca de {{host}}. Mettez à jour ou reconnectez {{host}}.",
           "signInThere": "Exécutez `orca auth login` sur {{host}} pour le connecter.",
           "wslConnecting": "Connexion à {{host}}…",
@@ -31801,7 +31659,6 @@
       "scopedStatus_one": "Bots uniquement. {{count}} résultat trouvé.",
       "scopedStatus_other": "Bots uniquement. {{count}} résultats trouvés.",
       "scopedStatus_many": "Bots uniquement. {{count}} résultats trouvés.",
-      "sidebarSearchLabel": "Rechercher parmi les bots, les espaces de travail et les onglets du navigateur",
       "section": "Bots",
       "upNext_one": "{{count}} nouvelle suggestion",
       "upNext_other": "{{count}} nouvelles suggestions",

@@ -289,14 +289,12 @@ it('activates only after scheduler commitment and headless continuation, keeping
   const runner = await service.get()
   const activate = vi.spyOn(runner, 'activate')
   const cleanup: (() => void)[] = []
-  const usage = { getAutomationRunUsage: vi.fn() }
+
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'], now: 1000 })
   try {
     expect(runtime.getStatus().capabilities).not.toContain('agent-cli-receipts.v1')
     expect(activate).not.toHaveBeenCalled()
-    startOrcadSchedulers(runtime, store, { claudeUsage: usage, codexUsage: usage }, (fn) =>
-      cleanup.push(fn)
-    )
+    startOrcadSchedulers(runtime, store, (fn) => cleanup.push(fn))
     expect(activate).not.toHaveBeenCalled()
     const before = vi.getTimerCount()
     runtime.structuredAgentSessionLaunchContinuation.start(undefined)

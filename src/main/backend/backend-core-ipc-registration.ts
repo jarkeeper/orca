@@ -177,10 +177,6 @@ export function registerBackendCoreIpcHandlers(opts: RegisterBackendCoreIpcOptio
       runtime.setAgentListPublication(null)
     }
   })
-  registerLazyBackendIpcGroup(registrar, channelsByPrefix('automations:'), async (ipc) => {
-    const { registerAutomationHandlers } = await import('../ipc/automations')
-    registerAutomationHandlers(store, services.automations, ipc)
-  })
   // Every populated boot calls hooks:check; its own group keeps it off the heavy lazy-workspace chunk.
   registerLazyBackendIpcGroup(registrar, ['hooks:check'], async (ipc) => {
     const check = await import('../ipc/hooks/register-worktree-hook-check-handler')

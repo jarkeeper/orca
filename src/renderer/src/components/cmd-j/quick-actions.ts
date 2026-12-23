@@ -8,8 +8,6 @@ import {
   GitPullRequest,
   FileText,
   FolderPlus,
-  Globe,
-  PanelRightClose,
   Play,
   SquareTerminal,
   Trash2
@@ -124,45 +122,6 @@ export const getCmdJQuickActions = createLocalizedCatalog((): CmdJQuickAction[] 
       await openGitGraph(ctx.activeWorktreeId)
       return { status: 'ok' }
     }
-  },
-  {
-    id: 'new-browser-tab',
-    kind: 'action',
-    title: translate('auto.components.cmd.j.quick.actions.892bfa9339', 'New Browser Tab'),
-    description: translate(
-      'auto.components.cmd.j.quick.actions.784812ca24',
-      'Open a browser tab in the active workspace.'
-    ),
-    icon: Globe,
-    verbKeywords: [
-      translate('auto.components.cmd.j.quick.actions.verbs.newBrowser', 'new browser'),
-      translate('auto.components.cmd.j.quick.actions.verbs.newBrowserTab', 'new browser tab'),
-      translate('auto.components.cmd.j.quick.actions.verbs.openBrowser', 'open browser'),
-      translate('auto.components.cmd.j.quick.actions.verbs.browserTab', 'browser tab')
-    ],
-    isAvailable: getBrowserWorkspaceActionAvailability,
-    run: (ctx) => runBrowserWorkspaceAction(ctx, ctx.openNewBrowserTab)
-  },
-  {
-    id: 'new-browser-tab-split-right',
-    kind: 'action',
-    title: translate(
-      'auto.components.cmd.j.quick.actions.newBrowserTabSplitRight',
-      'New Browser Tab in Right Split'
-    ),
-    description: translate(
-      'auto.components.cmd.j.quick.actions.newBrowserTabSplitRightDescription',
-      'Open a browser tab in a new split to the right.'
-    ),
-    icon: PanelRightClose,
-    verbKeywords: [
-      translate('auto.components.cmd.j.quick.actions.verbs.browserRight', 'browser right'),
-      translate('auto.components.cmd.j.quick.actions.verbs.splitBrowser', 'split browser'),
-      translate('auto.components.cmd.j.quick.actions.verbs.browserSplit', 'browser split')
-    ],
-    isAvailable: getBrowserWorkspaceActionAvailability,
-    run: (ctx) =>
-      runBrowserWorkspaceAction(ctx, (groupId) => ctx.openNewBrowserTab(groupId, 'right'))
   },
   {
     id: 'new-markdown-file',

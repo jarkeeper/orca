@@ -19,6 +19,7 @@ import type {
 export type AgentHookRowState = { agent: string; present: boolean | null }
 
 export type SettingsApi = {
+  liteZsh?: (action: 'status' | 'system' | 'manage' | 'update') => Promise<string>
   get: () => Promise<GlobalSettings>
   /** Blocking IPC for startup decisions that cannot wait for hydration; call sparingly. */
   getSync: () => GlobalSettings | null

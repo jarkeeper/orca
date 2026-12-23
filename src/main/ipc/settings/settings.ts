@@ -1,3 +1,4 @@
+import { liteZshAction } from '../../pty/shell-startup/lite-zsh'
 import { BrowserWindow, ipcMain, nativeTheme } from 'electron'
 import { AGENT_HOOK_NOTICE_CHANNEL } from '../../../shared/agent-hook-listener/configuration/agent-hook-notice'
 import type { Store } from '../../persistence/loading-store/store'
@@ -29,6 +30,9 @@ export function registerSettingsHandlers(
   store: Store,
   agentAwakeService?: AgentAwakeService
 ): void {
+  if (process.platform === 'darwin') {
+    ipcMain.handle('settings:liteZsh', (_event, action: unknown) => liteZshAction(action))
+  }
   registerLazySettingsImportAndAppIconHandlers(store)
   ipcMain.handle(
     'agentAwake:getStatus',

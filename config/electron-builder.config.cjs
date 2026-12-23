@@ -260,7 +260,7 @@ const commonExtraResources = [
   orcadTemplateNodeModulesExtraResource,
   ...bundledRipgrepExtraResources,
   skillFreshnessResources,
-  ...agentBrowserSkillResources,
+  ...(lite ? [] : agentBrowserSkillResources),
   nativeChatVisualsResource,
   emojiShortcodeDatasetResource
 ]
@@ -696,12 +696,14 @@ module.exports = {
     }
     stampPackagedCliVersion(resourcesDir, context.packager.appInfo.version)
     // Before the prune, which drops the copied packages' type declarations too.
-    copyPackagedTranscribeCpp(
-      readPackage,
-      resourcesDir,
-      context.electronPlatformName,
-      normalizeElectronArchitecture(context.arch)
-    )
+    if (!lite) {
+      copyPackagedTranscribeCpp(
+        readPackage,
+        resourcesDir,
+        context.electronPlatformName,
+        normalizeElectronArchitecture(context.arch)
+      )
+    }
     prunePackagedRuntimeNodeModules(resourcesDir, context.electronPlatformName, context.arch)
     minifyPackagedRuntimeNodeModules(resourcesDir)
     prunePackagedUnusedSharedFiles(resourcesDir)
@@ -796,7 +798,7 @@ module.exports = {
       filename.startsWith('agent-browser-')
     )
     // Each driver now comes from its own optional package, which a host-only install skips.
-    if (agentBrowserDrivers.length === 0) {
+    if (!lite && agentBrowserDrivers.length === 0) {
       throw new Error(
         `No agent-browser driver in ${resourcesDir}; install with --cpu/--os for the target`
       )
@@ -1027,17 +1029,13 @@ module.exports = {
     notarize: isMacRelease,
     extraResources: [
       ...commonExtraResources,
-      browserRelayResource,
+      { from: '.build/oh-my-zsh.tar.gz', to: 'oh-my-zsh.tar.gz' },
       worktreeCowCloneExtraResource,
       ...createPlatformRustHelperResources('darwin'),
       ...createPackagedRuntimeNodeModuleResources('darwin'),
       {
         from: 'resources/darwin/bin/orca',
         to: 'bin/orca'
-      },
-      {
-        from: 'node_modules/@agent-browser/cli-darwin-${arch}/bin/agent-browser',
-        to: 'agent-browser-darwin-${arch}'
       },
       {
         from: 'native/menu-bar-macos/.build/release/Orca Menu Bar.app',

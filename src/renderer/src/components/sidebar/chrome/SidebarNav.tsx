@@ -14,7 +14,7 @@ import { WorktreeJumpPalette } from '@/components/worktree-jump/worktree-jump-pa
 import { useTranslate } from '@/i18n/use-translate'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
-import { useBotsEnabled } from '@/lib/bot-catalog'
+
 import { selectAppRailVisible } from '../../app-rail/app-rail-layout'
 import { useCurrentWindowProjectClaim } from '@/lib/workspace/ownership/window-ownership-client'
 import { findProjectWindowRepo } from '@/lib/workspace/creation/project-window-create-target'
@@ -28,9 +28,9 @@ export function shouldShowMobileButton(
 }
 
 export function shouldShowAutomationsButton(
-  settings: Partial<Pick<GlobalSettings, 'showAutomationsButton'>> | null | undefined
+  _settings: Partial<Pick<GlobalSettings, 'showAutomationsButton'>> | null | undefined
 ): boolean {
-  return settings?.showAutomationsButton !== false
+  return false
 }
 
 export function shouldShowArtifactsButton(
@@ -73,7 +73,6 @@ const SidebarNav = React.memo(function SidebarNav({
   projectScoped?: boolean
 }) {
   const t = useTranslate()
-  const botsEnabled = useBotsEnabled()
   const projectClaim = useCurrentWindowProjectClaim()
   const repos = useAppStoreKey('repos')
   const projectName = React.useMemo(() => {
@@ -144,12 +143,7 @@ const SidebarNav = React.memo(function SidebarNav({
               ? t('sidebar.projectWindow.searchProject', 'Search {{project}}', {
                   project: projectName
                 })
-              : botsEnabled
-                ? t('bots.palette.sidebarSearchLabel', 'Search bots, workspaces, and browser tabs')
-                : t(
-                    'auto.components.sidebar.SidebarNav.0c3395fd32',
-                    'Search worktrees and browser tabs'
-                  )
+              : t('settings.lite.search', 'Search workspaces')
           }
           className="group flex min-w-0 flex-1 items-center gap-2 rounded-md bg-worktree-sidebar-foreground/5 px-2 py-1.5 text-left text-[13px] font-medium tracking-tight text-worktree-sidebar-foreground/60 transition-colors hover:bg-worktree-sidebar-foreground/8"
         >

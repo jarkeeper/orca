@@ -95,23 +95,7 @@ function startProcessCrashObservers(): void {
   })
 }
 
-function startThemeAndSpeech(store: Store, fallbackMs: number): void {
-  runAfterFirstWindowShown(() => {
-    void import('../claude/theme-sync/claude-code-theme-sync-schedule')
-      .then(({ startClaudeCodeThemeSync }) => {
-        startClaudeCodeThemeSync({
-          getSettings: () => store.getSettings(),
-          onSettingsChanged: (listener) => store.onSettingsChanged(listener),
-          systemPrefersDark: () => nativeTheme.shouldUseDarkColors,
-          onSystemThemeChanged: (listener) => nativeTheme.on('updated', listener),
-          onAppFocused: (listener) => app.on('browser-window-focus', listener),
-          userDataPath: app.getPath('userData')
-        })
-      })
-      .catch((error: unknown) =>
-        console.warn('[claude] Could not load Claude Code theme sync:', error)
-      )
-  }, fallbackMs)
+function startTheme(store: Store): void {
   nativeTheme.themeSource = store.getSettings().theme ?? 'system'
 }
 
@@ -165,7 +149,7 @@ function desktopCoreNative(store: Store): DesktopCoreNative {
     createAgentBrowserBridge: createAgentBrowserBridgeWithHub,
     configureBrowserAutomation: configureBrowserAutomationWhenHubLoads,
     afterFirstWindowShown: runAfterFirstWindowShown,
-    startThemeAndSpeech: (fallbackMs) => startThemeAndSpeech(store, fallbackMs),
+    startThemeAndSpeech: () => startTheme(store),
     startCrashObservers: startProcessCrashObservers
   }
 }

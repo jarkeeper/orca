@@ -40,35 +40,6 @@
     "refreshingDetails": "正在刷新检查详情…"
   },
   "settings": {
-    "pages": {
-      "groups": {
-        "agents": "智能体",
-        "connections": "连接",
-        "workspace": "工作区",
-        "app": "应用"
-      },
-      "general": "通用",
-      "plugins": "插件",
-      "agents": "智能体",
-      "bots": "机器人",
-      "orchestration": "编排",
-      "automations": "自动化",
-      "skillsMcp": "技能与 MCP",
-      "remoteHosts": "远程主机",
-      "mobile": "移动端",
-      "integrations": "集成",
-      "sharing": "共享",
-      "workspacesInput": "工作区与输入",
-      "terminal": "终端",
-      "gitReview": "Git 与代码审查",
-      "appearance": "外观",
-      "notifications": "通知",
-      "keyboardShortcuts": "键盘快捷键",
-      "privacySecurity": "隐私与安全",
-      "usageAccounts": "用量与账户",
-      "chat": "聊天",
-      "browser": "浏览器"
-    },
     "chat": {
       "permissionsAgentsLink": "设置 → 智能体",
       "permissionsTitle": "新聊天的权限",
@@ -278,11 +249,6 @@
         "resetKeyword": "重置"
       },
       "editorTheme": {
-        "light": "浅色编辑器主题",
-        "lightDescription": "浅色模式下的编辑器、差异视图和笔记本颜色。",
-        "dark": "深色编辑器主题",
-        "darkDescription": "深色模式下的编辑器、差异视图和笔记本颜色。",
-        "followApp": "与应用主题相同",
         "title": "编辑器主题",
         "description": "独立于应用主题设置代码编辑器、差异视图和笔记本的颜色",
         "keyword": {
@@ -1089,13 +1055,9 @@
         }
       },
       "confirmations": {
-        "artifactHelp": "持有其公开链接的人将无法再访问",
         "pinned": "关闭固定的标签页",
         "workspace": "删除工作区",
         "runningHelp": "停止仍在运行的智能体或命令前先询问",
-        "artifact": "删除产物",
-        "automationHelp": "其运行历史记录也会一并删除",
-        "automation": "删除自动化",
         "title": "操作确认",
         "running": "关闭运行中的聊天或终端",
         "chat": "删除聊天",
@@ -1116,7 +1078,6 @@
           "claude": "Claude",
           "auto_save": "自动保存",
           "source": "来源",
-          "share": "分享",
           "star": "星标",
           "gsd": "GSD",
           "update": "更新",
@@ -1126,10 +1087,8 @@
           "ask_before": "询问",
           "confirmations": "确认",
           "command_line": "命令行",
-          "artifact": "产物",
           "version": "版本",
           "spaces": "空格",
-          "link": "链接",
           "tabs": "标签页",
           "tab_characters": "制表符",
           "trim": "去除",
@@ -2387,7 +2346,6 @@
     "toggleRightSidebar": "显示/隐藏右侧边栏",
     "showStatusBar": "显示状态栏",
     "showTasksButton": "显示任务按钮",
-    "showAutomationsButton": "显示自动化按钮",
     "showMobileButton": "显示 Orca Mobile 按钮",
     "showTitlebarAppName": "显示标题栏应用名称",
     "view": "查看",
@@ -2604,7 +2562,6 @@
     "store": {
       "slices": {
         "browser": {
-          "d175274b6d": "新浏览器选项卡",
           "08fc23631d": "浏览器",
           "remoteCookieImportUnavailable": "远程运行时激活期间无法手动导入 Cookie 文件"
         },
@@ -3662,12 +3619,10 @@
         "registrationToastTitle": "Orca 需要将其 CLI 注册到 PATH。"
       },
       "clientCreationActionPolicy": {
-        "floatingBrowserUnavailable": "托管浏览器标签页在网页客户端浮动工作区中不可用。",
         "localBrowserUnavailable": "网页客户端中的托管浏览器标签页必须由支持该功能的配对运行时创建。",
         "managedBrowserUnavailable": "托管浏览器标签页不可用，因为此网页客户端的配对运行时不支持浏览器串流。",
         "mobileEmulatorUnavailable": "移动模拟器在网页客户端中不可用。",
-        "runtimeBrowserUnavailable": "托管浏览器标签页不可用，因为配对运行时不支持浏览器串流。",
-        "sharedHostEmulatorUnavailable": "移动模拟器需要此共享工作区所在电脑上的更新版本 Orca。"
+        "runtimeBrowserUnavailable": "托管浏览器标签页不可用，因为配对运行时不支持浏览器串流。"
       },
       "editor": {
         "fileOperations": {
@@ -8182,7 +8137,6 @@
         },
         "SidebarNav": {
           "80611a8b10": "搜索",
-          "0c3395fd32": "搜索工作树和浏览器标签页",
           "c86d83b5c3": "新功能",
           "1b5c41caee": "Orca Mobile",
           "f323383e9a": "自动化",
@@ -9623,7 +9577,6 @@
           "907888cd09": "应用程序图标",
           "8e374ce9a3": "文件浏览器",
           "3a5d06686d": "状态栏",
-          "7be0027489": "显示自动化按钮",
           "8063dd3b6b": "在标题栏显示应用名称",
           "d2b4ddbea0": "显示 Orca Mobile 按钮",
           "657a7230a2": "界面字体",
@@ -9895,15 +9848,6 @@
           "515baa0f5c": "屏幕录制"
         },
         "ExperimentalPane": {
-          "agentHibernation": {
-            "copy": "在空闲一段时间后停止后台智能体终端。重新打开可恢复受支持的会话。Orca 启动的智能体保留启动选项，其他智能体可能使用当前默认值。实验性功能。",
-            "description": "在空闲一段时间后停止后台智能体终端。重新打开可恢复受支持的会话。",
-            "idleMinutesDescription": "后台智能体完成任务后等待的空闲时长。",
-            "idleMinutesLabel": "睡眠等待时间",
-            "idleMinutesSuffix": "分钟",
-            "title": "让空闲智能体休眠",
-            "toggleLabel": "切换智能体睡眠"
-          },
           "nativeChat": {
             "shellEnvNamesLabel": "从 shell 传递的变量",
             "shellEnvNamePlaceholder": "变量名",
@@ -9938,12 +9882,6 @@
             "description": "位于左侧边缘的图标栏，用于在工作区和其他页面之间切换",
             "copy": "在工作区列表左侧添加一个图标栏。“工作区”、“设置”和“帮助”会移到图标栏上，且在列表折叠时它仍保持可见",
             "toggleLabel": "切换应用栏"
-          },
-          "sharedCodexServers": {
-            "title": "共享 Codex 服务器",
-            "description": "在同一进程中运行设置相同的 Codex 聊天。",
-            "copy": "新本地聊天启动更快，内存占用更少。若进程崩溃，所有共享聊天都会重新连接。远程和 WSL 聊天继续使用独立进程。",
-            "toggleLabel": "切换共享 Codex 服务器"
           },
           "activityCenter": {
             "title": "活动中心",
@@ -10055,10 +9993,8 @@
           "externalWorktrees": "外部工作树",
           "externalWorktreesDescription": "选择此主机上显示哪些在 Orca 外创建的工作树。",
           "ad65d146f6": "在应用程序中打开",
-          "2ffd7c4fc8": "删除产物前询问",
           "c2d4beaf3a": "删除工作区之前询问",
-          "9d0ef6a2a6": "工作区目录",
-          "3ae2a59ce9": "删除自动化之前询问"
+          "9d0ef6a2a6": "工作区目录"
         },
         "GhosttyImportModal": {
           "f96688b6bc": "取消",
@@ -10278,15 +10214,10 @@
         },
         "NotificationsPane": {
           "2772d2f257": "当触发工作树已经可见时跳过通知",
-          "2a42dd8d6f": "音量",
-          "4aa5085cd7": "自定义：",
-          "c258cb96dc": "选择通知声音",
-          "2a2033c388": "选择发送桌面通知时 Orca 播放的警报",
           "b6fc369244": "后台终端发出响铃字符",
           "e4b5e909ff": "关闭后，对被侧边栏“隐藏”开关隐藏的工作区，静音桌面和手机通知并隐藏未读圆点。",
           "55f901a59b": "编码智能体完成并变得空闲",
           "deff6d30da": "后台事件的本机系统通知",
-          "0fadad17ce": "无法播放通知声音",
           "406feb0aa6": "测试通知未送达",
           "6fc3781729": "通知已禁用",
           "4676a95bc3": "检查 Orca 的桌面通知设置",
@@ -10300,12 +10231,9 @@
           "6bc7bd7b6e": "终端响铃",
           "0acae1066d": "智能体任务完成",
           "3b77513cd0": "通知已隐藏的工作区",
-          "0b8141ed49": "更改自定义文件",
           "badd7ed4cf": "聚焦时静音",
           "9c41a0d367": "启用通知",
           "f5b0498e1f": "发送测试通知",
-          "b3c7207c8f": "通知声音",
-          "38e3bbeb25": "选择自定义文件",
           "e1b1724793": "编码智能体请求权限或提出问题",
           "05f5c5ab50": "智能体需要输入"
         },
@@ -10771,18 +10699,12 @@
           "unusedLinkExpires": "未使用的链接将于 {{time}} 过期"
         },
         "Settings": {
-          "075341c763": "仍在完善中的新功能，欢迎试用",
-          "8b017f2506": "实验性",
-          "499c1cd7f9": "排查问题用的底层兼容性设置",
-          "1c87f8d024": "高级",
-          "c1b43dc4e2": "匿名使用数据与遥测控制",
           "9b83cc62c2": "终端启动的开发者工具所需的 macOS 隐私权限",
           "65660d4548": "macOS 权限",
           "c6c01ac209": "用手机控制终端和智能体",
           "c40dadaac8": "移动端",
           "c2ee313198": "通过 SSH 在已有机器上处理文件、终端、Git 和工作区",
           "7686cb5c36": "将此浏览器连接到已保存的 Orca 服务器",
-          "8acf3f22e0": "Orca 统计，以及 Claude、Codex、OpenCode、Muse Token 分析和 Grok 订阅使用量",
           "a737a4bb22": "常用操作的键盘快捷键",
           "23bf7a1ad4": "快捷键",
           "7210ac09c4": "智能体与终端事件的桌面通知",
@@ -10790,9 +10712,6 @@
           "d0b7021d64": "选择与编辑相关行为",
           "6d1a27e193": "主题、缩放、应用与终端外观，以及侧边栏和状态栏",
           "2b4474780a": "外观",
-          "3d9adfe6a5": "全局终端、浏览器和 Markdown 标签页",
-          "01f9d36292": "为 Orca 与编码智能体配置手机模拟器",
-          "ad9788036f": "主页、链接路由和会话 cookie",
           "c46215ea03": "浏览器",
           "6742c7932c": "已保存的终端命令，可全局或按项目",
           "b79b5b31e9": "Shell、渲染器、会话和终端行为",
@@ -10801,10 +10720,6 @@
           "b07041697f": "连接 GitHub、GitLab、Linear 和代码托管服务",
           "c9ca101a3b": "集成",
           "7807c11c4d": "通用",
-          "6855b0f77d": "完成 Orca 并行智能体工作流所需的核心步骤",
-          "6d119427ef": "入门清单",
-          "5063bb47a5": "语音",
-          "7118953f14": "让智能体控制本机应用",
           "475980f53d": "通过 Orca 协调多个编码智能体",
           "00c3a7950d": "编排",
           "21f09426ea": "Orca 使用你现有的登录信息。在此添加账户以便切换。",
@@ -10815,7 +10730,6 @@
           "43b68e10f0": "你有未保存的 AI 设置，离开后这些设置将被放弃",
           "17bdee4ff1": "放弃未保存的 AI 设置？",
           "65358016ea": "放弃",
-          "devDescription": "仅用于调试 UI 状态",
           "linearTitle": "Linear",
           "linearDescription": "Linear 在 Orca 中的用法、设置清单、技能与提示示例",
           "tasksDescription": "连接提供商、安装 Linear 技能，并选择任务中显示的内容",
@@ -10823,15 +10737,9 @@
           "noSettingsFoundForQuery": "找不到“{{value0}}”的设置",
           "045db77e21": "SSH 远程主机",
           "c0900fa64a": "任务来源",
-          "129ae9859c": "手机模拟器",
           "022effa46f": "远程 Orca 服务器",
           "d09b9d8f00": "Git 和源代码控制",
-          "3eac6fb97f": "开发工具",
           "4198aae333": "AI 提供商账户",
-          "3f3e11cb5d": "计算机控制",
-          "084f34826d": "统计和使用情况",
-          "742ca66ea6": "隐私与遥测",
-          "c2bb9fc528": "浮动工作区",
           "f1fddf7764": "输入与编辑",
           "d60b7f0e58": "快捷命令"
         },
@@ -11103,7 +11011,6 @@
           "400e950ca5": "自动 - 为“{{value0}}”启用",
           "04569feb07": "始终关闭，即使对于附带它们的字体也是如此",
           "7234abcd08": "始终开启，没有连字的字体只是按原样渲染",
-          "855a76343a": "从 Ghostty 导入",
           "4415beb958": "已禁用",
           "4e7d41a9f0": "已启用",
           "dimUnfocusedPanes": "调暗未聚焦的窗格",
@@ -11116,7 +11023,6 @@
           "bb4ac88514": "字体粗细",
           "5ae74b7796": "终端排版",
           "a157b95a08": "字体家族",
-          "kitty_import": "从 Kitty 导入",
           "a14a427ae4": "窗格分隔线宽度。",
           "835aad4f9d": "分隔线粗细"
         },
@@ -11247,8 +11153,6 @@
           "2318e07c68": "主题模式",
           "3d91303d0d": "浅色主题",
           "44a006ab99": "深色主题",
-          "deleted_imported_theme": "已删除“{{value0}}”",
-          "undo": "撤销",
           "5e0c24b5c8": "控制浅色模式下窗格之间的分割分隔线",
           "cbe56a0f79": "控制深色模式下窗格之间的分割分隔线",
           "match_dark_mode_description": "在浅色模式中共享深色终端主题和分隔线颜色",
@@ -12232,7 +12136,6 @@
             "7e9b556873": "跳过",
             "ca86dd6e27": "对话",
             "9f8558233a": "确认",
-            "7edf4f69e2": "自动化",
             "84c67d0108": "删除",
             "df10666259": "工作树",
             "93f6ec5e70": "目录",
@@ -14409,8 +14312,6 @@
         },
         "artifacts": {
           "signIn": "登录 Orca",
-          "title": "产物",
-          "description": "与团队分享 HTML 和 Markdown 文件，并管理其公开链接",
           "howToTitle": "如何使用产物",
           "howToDescription": "将 HTML 或 Markdown 文件发布为公开链接，然后分享给团队",
           "shareStepTitle": "选择要分享的文件",
@@ -14479,26 +14380,13 @@
         },
         "automations": {
           "showButtonDescription": "在侧边栏显示自动化快捷入口",
-          "howItWorksTitle": "自动化如何工作",
-          "howItWorksDescription": "安排智能体运行，并集中查看结果。",
-          "defineStepTitle": "描述工作",
-          "defineStepDescription": "选择项目、智能体、提示和计划",
-          "runStepTitle": "Orca 启动每次运行",
-          "runStepDescription": "每次运行都从新工作区开始。",
-          "reviewStepTitle": "评审结果",
-          "reviewStepDescription": "查看最近运行，并在需要时继续工作",
-          "openAutomationsDescription": "创建计划并查看最近运行",
-          "title": "自动化",
-          "description": "安排智能体工作，并选择是否在侧边栏显示自动化",
           "keywordAutomations": "自动化",
           "keywordSchedule": "计划",
           "keywordAgent": "智能体",
           "keywordRuns": "运行",
-          "d92f253d2d": "显示自动化按钮",
-          "9cb6e73d53": "打开自动化"
+          "d92f253d2d": "显示自动化按钮"
         },
         "shareSkills": {
-          "description": "通过非公开链接分享技能，任何拥有链接的人都可以安装",
           "allowAgentPublishing": "允许智能体和 Orca CLI 发布技能链接",
           "allowAgentPublishingDescription": "允许命令发布指定名称的技能。由于文件夹可能包含脚本、设置或密钥，此项默认关闭。",
           "allowAgentPublishingWebDescription": "仅限桌面端，请在主机设备上打开“设置 → 分享技能”更改此设置",
@@ -14539,7 +14427,6 @@
           "keywordLink": "链接",
           "keywordUnlisted": "非公开",
           "keywordRevoke": "撤销",
-          "ca754fefa1": "分享技能",
           "57e360b791": "管理技能",
           "c07ba8ab0b": "打开技能"
         },
@@ -15219,23 +15106,11 @@
           "noMatches": "没有匹配的版本",
           "searchLabel": "搜索版本"
         },
-        "AppearanceThemeControl": {
-          "useTerminalTheme": "使用主题配色",
-          "dynamic": "动态",
-          "searchThemes": "搜索主题…",
-          "noThemes": "没有与搜索内容匹配的主题",
-          "7ad388ec82": "匹配终端",
-          "browseThemes": "浏览主题",
-          "moreThemes": "更多主题",
-          "moreThemesLoading": "正在加载主题…",
-          "installingTheme": "正在安装 {{value0}}…"
-        },
         "AppearanceInterfaceSection": {
           "pluginIconTheme": {
             "title": "图标主题",
             "description": "来自已启用插件的文件和文件夹图标",
-            "builtIn": "内置",
-            "search": "搜索图标主题…"
+            "builtIn": "内置"
           },
           "lightTheme": "浅色主题",
           "darkTheme": "深色主题",
@@ -19761,15 +19636,9 @@
               "34980395d4": "新终端选项卡",
               "f2a1b33f8d": "在活动工作区中创建一个无标题的 Markdown 文件",
               "25349b66fc": "新的 Markdown 文件",
-              "784812ca24": "在活动工作区中打开浏览器选项卡",
-              "892bfa9339": "新浏览器选项卡",
               "splitChatRight": "向右拆分聊天",
               "splitChatDown": "向下拆分聊天",
               "verbs": {
-                "newBrowser": "新浏览器",
-                "newBrowserTab": "新的浏览器页",
-                "openBrowser": "打开浏览器",
-                "browserTab": "浏览器页面",
                 "newMarkdown": "新 markdown",
                 "newMarkdownFile": "新的 Markdown",
                 "newMark": "新标记",
@@ -19791,13 +19660,8 @@
                 "removeWorktree": "删除工作树",
                 "trashWorktree": "垃圾工作树",
                 "addQuickCommand": "添加快捷命令",
-                "newQuickCommand": "新的快捷命令",
-                "browserRight": "右侧浏览器",
-                "splitBrowser": "拆分浏览器",
-                "browserSplit": "浏览器分屏"
-              },
-              "newBrowserTabSplitRight": "在右侧分屏中新建浏览器标签页",
-              "newBrowserTabSplitRightDescription": "在右侧新建分屏并打开浏览器标签页"
+                "newQuickCommand": "新的快捷命令"
+              }
             }
           },
           "palette": {
@@ -24975,7 +24839,6 @@
           "label": "静音后停止",
           "short": "你停止说话时结束听写"
         },
-        "pageDescription": "在任意面板中用说话代替打字",
         "dictation": {
           "label": "听写",
           "ready": "在任意面板中按 {{shortcut}}",
@@ -25059,11 +24922,7 @@
           "correctionWord": "更正词",
           "correctionWordDescription": "说出这个词即可撤回刚说的内容：“四点，{{word}}，五点”",
           "correctionWordOff": "无"
-        },
-        "localOnlyNotice": "在此电脑的任意窗格中听写。{{host}} 保留自己的设置。"
-      },
-      "advanced": {
-        "localOnlyNotice": "兼容性设置仅适用于此电脑。{{host}} 保留自己的设置。"
+        }
       },
       "repositoryHooks": {
         "availableEnvVars": "可用的环境变量"
@@ -25406,7 +25265,6 @@
       },
       "orcaAccount": {
         "server": {
-          "sectionDescription": "{{host}} 运行时所用的 Orca 账户，用于其 bots 的 Slack、GitHub、Linear 和 Webhook",
           "unread": "无法读取 {{host}} 的 Orca 账户。请更新或重新连接 {{host}}",
           "signInThere": "在 {{host}} 上运行 `orca auth login` 以登录",
           "wslConnecting": "正在连接到 {{host}}…",
@@ -31025,7 +30883,6 @@
       "footerBots": "Bots",
       "matchesPurpose": "与用途匹配",
       "scopedStatus_other": "仅显示 bots。找到 {{count}} 个结果",
-      "sidebarSearchLabel": "搜索 bots、工作区和浏览器标签页",
       "section": "Bots",
       "upNext_one": "{{count}} 条新建议",
       "upNext_other": "{{count}} 条新建议",

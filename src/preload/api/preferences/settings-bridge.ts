@@ -20,6 +20,8 @@ import {
 } from '../../../shared/agent-hook-listener/configuration/agent-hook-notice'
 
 export const settingsApi = {
+  liteZsh: (action: 'status' | 'system' | 'manage' | 'update') =>
+    ipcRenderer.invoke('settings:liteZsh', action),
   get: () => ipcRenderer.invoke('settings:get'),
 
   getSync: () => ipcRenderer.sendSync('settings:get-sync'),

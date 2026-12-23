@@ -18,6 +18,7 @@ export const BACKEND_SESSION_IPC_INVOKE_CHANNELS = [
 
 export const BACKEND_SETTINGS_IPC_INVOKE_CHANNELS = [
   'settings:get',
+  'settings:liteZsh',
   'settings:set',
   'settings:set-perf-notice-off',
   'settings:update-pr-bot-author-override',

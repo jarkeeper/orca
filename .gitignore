@@ -165,3 +165,5 @@ ci-shards/
 /.build/windows-native-benchmark/
 
 .local/static-analysis-research/
+
+/.build/oh-my-zsh.tar.gz

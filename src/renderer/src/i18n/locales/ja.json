@@ -40,35 +40,6 @@
     "refreshingDetails": "チェックの詳細を更新中…"
   },
   "settings": {
-    "pages": {
-      "groups": {
-        "agents": "Agent",
-        "connections": "接続",
-        "workspace": "ワークスペース",
-        "app": "アプリ"
-      },
-      "general": "一般",
-      "plugins": "プラグイン",
-      "agents": "Agent",
-      "bots": "ボット",
-      "orchestration": "オーケストレーション",
-      "automations": "オートメーション",
-      "skillsMcp": "スキルと MCP",
-      "remoteHosts": "リモートホスト",
-      "mobile": "モバイル",
-      "integrations": "連携",
-      "sharing": "共有",
-      "workspacesInput": "ワークスペースと入力",
-      "terminal": "ターミナル",
-      "gitReview": "Git とレビュー",
-      "appearance": "外観",
-      "notifications": "通知",
-      "keyboardShortcuts": "キーボードショートカット",
-      "privacySecurity": "プライバシーとセキュリティ",
-      "usageAccounts": "使用状況とアカウント",
-      "chat": "チャット",
-      "browser": "ブラウザ"
-    },
     "chat": {
       "launch": {
         "on": "チャット UI はオンです",
@@ -278,11 +249,6 @@
         "resetKeyword": "リセット"
       },
       "editorTheme": {
-        "light": "エディターのライトテーマ",
-        "lightDescription": "ライトモードのエディター、差分、ノートブックの配色。",
-        "dark": "エディターのダークテーマ",
-        "darkDescription": "ダークモードのエディター、差分、ノートブックの配色。",
-        "followApp": "アプリのテーマに合わせる",
         "title": "エディターのテーマ",
         "description": "アプリのテーマとは別に、コードエディター、差分、ノートブックの色を設定します。",
         "keyword": {
@@ -801,13 +767,9 @@
         }
       },
       "confirmations": {
-        "artifactHelp": "パブリックリンクを知っているユーザーはアクセスできなくなります。",
         "pinned": "ピン留めしたタブを閉じるとき",
         "workspace": "ワークスペースを削除するとき",
         "runningHelp": "実行中の Agent やコマンドを停止する前に確認します。",
-        "artifact": "アーティファクトを削除するとき",
-        "automationHelp": "実行履歴も削除されます。",
-        "automation": "オートメーションを削除するとき",
         "title": "確認",
         "running": "実行中のチャットまたはターミナルを閉じるとき",
         "chat": "チャットの削除",
@@ -828,7 +790,6 @@
           "claude": "Claude",
           "auto_save": "自動保存",
           "source": "ソース",
-          "share": "共有",
           "star": "スター",
           "gsd": "GSD",
           "update": "更新",
@@ -838,10 +799,8 @@
           "ask_before": "事前に確認",
           "confirmations": "確認",
           "command_line": "コマンドライン",
-          "artifact": "アーティファクト",
           "version": "バージョン",
           "spaces": "スペース",
-          "link": "リンク",
           "tabs": "タブ",
           "tab_characters": "タブ文字",
           "trim": "トリム",
@@ -2387,7 +2346,6 @@
     "toggleRightSidebar": "右サイドバーの表示/非表示",
     "showStatusBar": "ステータスバーを表示",
     "showTasksButton": "タスクボタンを表示",
-    "showAutomationsButton": "オートメーションボタンを表示",
     "showMobileButton": "Orca Mobile ボタンを表示",
     "showTitlebarAppName": "タイトルバーのアプリ名を表示",
     "view": "表示",
@@ -2604,7 +2562,6 @@
     "store": {
       "slices": {
         "browser": {
-          "d175274b6d": "新規ブラウザタブ",
           "08fc23631d": "ブラウザ",
           "remoteCookieImportUnavailable": "リモートランタイムの実行中は、Cookie ファイルの手動インポートを使用できません。"
         },
@@ -3662,12 +3619,10 @@
         "registrationToastTitle": "Orca CLI を PATH に登録する必要があります。"
       },
       "clientCreationActionPolicy": {
-        "floatingBrowserUnavailable": "Web クライアントのフローティングワークスペースでは管理ブラウザタブを使用できません。",
         "localBrowserUnavailable": "Web クライアントの管理ブラウザタブは、対応するペアリング済みランタイムから作成する必要があります。",
         "managedBrowserUnavailable": "この Web クライアントのペアリング済みランタイムがブラウザストリーミングに対応していないため、管理ブラウザタブを使用できません。",
         "mobileEmulatorUnavailable": "Web クライアントではモバイルエミュレータを使用できません。",
-        "runtimeBrowserUnavailable": "ペアリング済みランタイムがブラウザストリーミングに対応していないため、管理ブラウザタブを使用できません。",
-        "sharedHostEmulatorUnavailable": "モバイルエミュレータを使用するには、この共有ワークスペースのコンピュータに新しいバージョンの Orca が必要です。"
+        "runtimeBrowserUnavailable": "ペアリング済みランタイムがブラウザストリーミングに対応していないため、管理ブラウザタブを使用できません。"
       },
       "editor": {
         "fileOperations": {
@@ -8185,7 +8140,6 @@
         },
         "SidebarNav": {
           "80611a8b10": "検索",
-          "0c3395fd32": "ワークツリーとブラウザタブを検索する",
           "c86d83b5c3": "新機能",
           "1b5c41caee": "Orca モバイル",
           "f323383e9a": "自動化",
@@ -9621,7 +9575,6 @@
           "907888cd09": "アプリアイコン",
           "8e374ce9a3": "ファイルエクスプローラー",
           "3a5d06686d": "ステータスバー",
-          "7be0027489": "オートメーションボタンを表示",
           "8063dd3b6b": "タイトルバーのアプリ名",
           "d2b4ddbea0": "Orca Mobile ボタンを表示",
           "657a7230a2": "インターフェースのフォント",
@@ -9893,15 +9846,6 @@
           "515baa0f5c": "画面録画"
         },
         "ExperimentalPane": {
-          "agentHibernation": {
-            "copy": "一定時間アイドル状態のバックグラウンド Agent ターミナルを停止します。開き直すと対応するセッションを再開します。Orca から起動した Agent は起動オプションを保持します。それ以外は現在の既定値を使う場合があります。実験的機能です。",
-            "description": "一定時間アイドル状態のバックグラウンド Agent ターミナルを停止します。開き直すと対応するセッションを再開します。",
-            "idleMinutesDescription": "バックグラウンド Agent の完了後に待つアイドル時間。",
-            "idleMinutesLabel": "スリープまで",
-            "idleMinutesSuffix": "分",
-            "title": "アイドル状態の Agent をスリープ",
-            "toggleLabel": "Agent のスリープを切り替え"
-          },
           "nativeChat": {
             "shellEnvNamesLabel": "シェルから渡す変数",
             "shellEnvNamePlaceholder": "変数名",
@@ -9930,12 +9874,6 @@
           "worktreeCardStyle": {
             "title": "カードのスタイル",
             "classic": "クラシック"
-          },
-          "sharedCodexServers": {
-            "title": "共有 Codex サーバー",
-            "description": "設定が一致する Codex チャットを 1 つのプロセスで実行します。",
-            "copy": "新規ローカルチャットの起動を高速化し、メモリ使用量を減らします。プロセスがクラッシュすると、共有する全チャットが再接続します。リモートと WSL のチャットは個別のプロセスを使います。",
-            "toggleLabel": "共有 Codex サーバーを切り替える"
           },
           "activityCenter": {
             "title": "アクティビティセンター",
@@ -10053,10 +9991,8 @@
           "externalWorktrees": "外部ワークツリー",
           "externalWorktreesDescription": "Orca の外で作成されたワークツリーのうち、このホストに表示するものを選択します。",
           "ad65d146f6": "アプリで開く",
-          "2ffd7c4fc8": "アーティファクトを削除する前に確認する",
           "c2d4beaf3a": "ワークスペースを削除する前に確認する",
-          "9d0ef6a2a6": "ワークスペースディレクトリ",
-          "3ae2a59ce9": "オートメーションを削除する前に確認する"
+          "9d0ef6a2a6": "ワークスペースディレクトリ"
         },
         "GhosttyImportModal": {
           "f96688b6bc": "キャンセル",
@@ -10315,15 +10251,10 @@
         },
         "NotificationsPane": {
           "2772d2f257": "トリガー元のワークツリーがすでに表示されている場合は、通知をスキップします。",
-          "2a42dd8d6f": "音量",
-          "4aa5085cd7": "カスタム：",
-          "c258cb96dc": "通知音を選択する",
-          "2a2033c388": "デスクトップ通知が配信されたときに Orca が再生するアラートを選択します。",
           "b6fc369244": "バックグラウンドターミナルがベル文字を出力したとき。",
           "e4b5e909ff": "オフにすると、サイドバーの「非表示」スイッチで隠したワークスペースのデスクトップ・スマートフォンへの通知と未読マークを無効にします。",
           "55f901a59b": "コーディング Agent が終了し、アイドル状態になります。",
           "deff6d30da": "バックグラウンドイベントのネイティブシステム通知。",
-          "0fadad17ce": "通知音が再生できませんでした",
           "406feb0aa6": "テスト通知が配信されませんでした",
           "6fc3781729": "通知が無効になっています",
           "4676a95bc3": "Orca のデスクトップ通知設定を確認してください。",
@@ -10338,12 +10269,9 @@
           "6bc7bd7b6e": "ターミナルベル",
           "0acae1066d": "Agent のタスクが完了しました",
           "3b77513cd0": "非表示のワークスペースを通知",
-          "0b8141ed49": "カスタムファイルの変更",
           "badd7ed4cf": "フォーカス中はミュート",
           "9c41a0d367": "通知を有効にする",
           "f5b0498e1f": "テスト通知を送信する",
-          "b3c7207c8f": "通知音",
-          "38e3bbeb25": "カスタムファイルの選択",
           "05f5c5ab50": "Agent が入力を求めている"
         },
         "OpenAiTranscriptionKeyDialog": {
@@ -10808,18 +10736,12 @@
           "unusedLinkExpires": "未使用のリンクは {{time}} に期限切れになります"
         },
         "Settings": {
-          "075341c763": "まだ形になりつつある新機能。試してみてください。",
-          "8b017f2506": "実験的機能",
-          "499c1cd7f9": "トラブルシューティングのための低レベルの互換性設定。",
-          "1c87f8d024": "詳細設定",
-          "c1b43dc4e2": "匿名の使用状況データとテレメトリ制御。",
           "9b83cc62c2": "ターミナルで起動される開発者ツールの macOS プライバシーアクセス。",
           "65660d4548": "macOS のアクセス許可",
           "c6c01ac209": "スマートフォンからターミナルと Agent を操作します。",
           "c40dadaac8": "モバイル",
           "c2ee313198": "ファイル、ターミナル、Git、ワークスペースに既存のマシンを SSH 経由で使用します。",
           "7686cb5c36": "このブラウザを保存された Orca サーバーに接続します。",
-          "8acf3f22e0": "Orca の統計に加え、Claude、Codex、OpenCode、Muse のトークン分析と Grok サブスクリプション使用状況。",
           "a737a4bb22": "よく使う操作のキーボードショートカット。",
           "23bf7a1ad4": "ショートカット",
           "7210ac09c4": "Agent のアクティビティとターミナルイベントに関するネイティブのデスクトップ通知。",
@@ -10827,9 +10749,6 @@
           "d0b7021d64": "選択と編集の動作。",
           "6d1a27e193": "テーマ、ズーム、アプリとターミナルの外観、サイドバー、ステータスバー。",
           "2b4474780a": "外観",
-          "3d9adfe6a5": "グローバルターミナル、ブラウザ、および markdown タブ。",
-          "01f9d36292": "Orca およびコーディング Agent のモバイルエミュレータのサポートを構成します。",
-          "ad9788036f": "ホームページ、リンクルーティング、およびセッション Cookie。",
           "c46215ea03": "ブラウザ",
           "6742c7932c": "グローバルまたはプロジェクトごとにスコープ設定された、保存されたターミナルコマンド。",
           "b79b5b31e9": "シェル、レンダラー、セッション、およびターミナルの動作。",
@@ -10838,10 +10757,6 @@
           "b07041697f": "GitHub、GitLab、Linear、およびソースホスティングサービスを接続します。",
           "c9ca101a3b": "連携",
           "7807c11c4d": "一般",
-          "6855b0f77d": "Orca を並列 Agent 作業に活用するためのコアワークフローを完了します。",
-          "6d119427ef": "オンボーディングチェックリスト",
-          "5063bb47a5": "音声",
-          "7118953f14": "Agent がコンピュータ上の任意のアプリを制御できるようにします。",
           "475980f53d": "Orca を通じて複数のコーディング Agent を調整します。",
           "00c3a7950d": "オーケストレーション",
           "21f09426ea": "Orca は既存のログイン情報を使います。切り替えるには、ここでアカウントを追加します。",
@@ -10852,7 +10767,6 @@
           "43b68e10f0": "未保存の AI 設定があります。離れると破棄されます。",
           "17bdee4ff1": "未保存の AI 設定を破棄しますか？",
           "65358016ea": "破棄",
-          "devDescription": "UI の状態を確認するための開発者専用ツール。",
           "linearTitle": "Linear",
           "linearDescription": "Orca での Linear の仕組み、セットアップチェックリスト、Agent スキル、プロンプト例。",
           "tasksDescription": "プロバイダーを接続し、Linear スキルをインストールして、タスクに表示する項目を選択します。",
@@ -10860,15 +10774,9 @@
           "noSettingsFoundForQuery": "検索条件に一致する設定が見つかりませんでした:「{{value0}}」",
           "045db77e21": "SSH ホスト",
           "c0900fa64a": "タスクソース",
-          "129ae9859c": "モバイルエミュレータ",
           "022effa46f": "リモート Orca サーバー",
           "d09b9d8f00": "Git とソース管理",
-          "3eac6fb97f": "開発者ツール",
           "4198aae333": "AI プロバイダーアカウント",
-          "3f3e11cb5d": "コンピュータ操作",
-          "084f34826d": "統計と使用状況",
-          "742ca66ea6": "プライバシーとテレメトリ",
-          "c2bb9fc528": "フローティングワークスペース",
           "f1fddf7764": "入力と編集",
           "d60b7f0e58": "クイックコマンド"
         },
@@ -11140,11 +11048,9 @@
           "400e950ca5": "自動 - 「{{value0}}」に対して有効になります。",
           "04569feb07": "合字を含むフォントであっても、常にオフになります。",
           "7234abcd08": "常にオン。合字のないフォントはそのままレンダリングされます。",
-          "855a76343a": "Ghostty からインポート",
           "4415beb958": "無効",
           "4e7d41a9f0": "有効",
           "dimUnfocusedPanes": "フォーカスされていないペインを暗くします。",
-          "kitty_import": "Kitty からインポート",
           "4adb9364f4": "カーソル形状",
           "4d8b35c479": "非アクティブなペインの不透明度",
           "55c3f22e7c": "カーソルの不透明度",
@@ -11278,8 +11184,6 @@
           "match_dark_mode": "ダークモードに合わせる",
           "light_preview_description": "有効なライトターミナルの外観を表示します。",
           "dark_preview_description": "有効なダークターミナルの外観を表示します。",
-          "deleted_imported_theme": "「{{value0}}」を削除しました",
-          "undo": "元に戻す",
           "3ebb499929": "ダークモードのプレビュー",
           "2a11e028ff": "ライトモードのプレビュー",
           "a39d64fe4a": "ターミナルテーマ",
@@ -12269,7 +12173,6 @@
             "7e9b556873": "スキップ",
             "ca86dd6e27": "ダイアログ",
             "9f8558233a": "確認",
-            "7edf4f69e2": "オートメーション",
             "84c67d0108": "削除",
             "df10666259": "ワークツリー",
             "93f6ec5e70": "ディレクトリ",
@@ -14407,8 +14310,6 @@
         },
         "artifacts": {
           "signIn": "Orca にサインインする",
-          "title": "アーティファクト",
-          "description": "HTML および Markdown ファイルをチームと共有し、パブリックリンクを管理します。",
           "howToTitle": "アーティファクトの使用方法",
           "howToDescription": "HTML または Markdown ファイルをパブリックリンクとして公開し、チームと共有します。",
           "shareStepTitle": "共有するファイルを選択してください",
@@ -14477,26 +14378,13 @@
         },
         "automations": {
           "showButtonDescription": "サイドバーにオートメーションのショートカットを表示します。",
-          "howItWorksTitle": "自動化の仕組み",
-          "howItWorksDescription": "Agent の実行をスケジュールし、結果をまとめて確認します。",
-          "defineStepTitle": "作業内容を設定",
-          "defineStepDescription": "プロジェクト、Agent、プロンプト、スケジュールを選択します。",
-          "runStepTitle": "Orca が各実行を開始します",
-          "runStepDescription": "実行ごとに新しいワークスペースで開始します。",
-          "reviewStepTitle": "結果を確認する",
-          "reviewStepDescription": "最近の実行を検査し、必要に応じていつでも作業を続行します。",
-          "openAutomationsDescription": "スケジュールを作成し、最近の実行を検査します。",
-          "title": "自動化",
-          "description": "Agent の作業をスケジュールし、自動化をサイドバーに表示するかどうかを選択します。",
           "keywordAutomations": "自動化",
           "keywordSchedule": "スケジュール",
           "keywordAgent": "Agent",
           "keywordRuns": "実行",
-          "d92f253d2d": "オートメーションボタンを表示",
-          "9cb6e73d53": "オートメーションを開く"
+          "d92f253d2d": "オートメーションボタンを表示"
         },
         "shareSkills": {
-          "description": "非公開リンクを使用してスキルを共有してください。持っている人なら誰でもインストールできます。",
           "allowAgentPublishing": "Agent と Orca CLI がスキルリンクを公開できるようにする",
           "allowAgentPublishingDescription": "コマンドから名前を指定したスキルを公開できるようにします。フォルダーにスクリプト、設定、シークレットが含まれる場合があるため、デフォルトではオフです。",
           "allowAgentPublishingWebDescription": "デスクトップのみ。この設定を変更するには、ホストデバイスで [設定] → [スキルと MCP] → [スキルを共有する] を開いてください。",
@@ -14537,7 +14425,6 @@
           "keywordLink": "リンク",
           "keywordUnlisted": "非公開",
           "keywordRevoke": "取り消す",
-          "ca754fefa1": "スキルを共有する",
           "57e360b791": "スキルで管理",
           "c07ba8ab0b": "スキルを開く"
         },
@@ -15212,23 +15099,11 @@
           "searchPlaceholder": "バージョンを検索…",
           "noMatches": "一致するバージョンが見つかりません。"
         },
-        "AppearanceThemeControl": {
-          "useTerminalTheme": "テーマの色を使用",
-          "dynamic": "動的",
-          "browseThemes": "テーマを見る",
-          "moreThemes": "その他のテーマ",
-          "moreThemesLoading": "テーマを読み込み中…",
-          "installingTheme": "{{value0}} をインストール中…",
-          "searchThemes": "テーマを検索…",
-          "noThemes": "検索に一致するテーマはありません。",
-          "7ad388ec82": "ターミナルに合わせる"
-        },
         "AppearanceInterfaceSection": {
           "pluginIconTheme": {
             "title": "アイコンテーマ",
             "description": "有効なプラグインのファイルとフォルダーのアイコンです。",
-            "builtIn": "組み込み",
-            "search": "アイコンテーマを検索…"
+            "builtIn": "組み込み"
           },
           "lightTheme": "ライトテーマ",
           "darkTheme": "ダークテーマ",
@@ -19759,15 +19634,9 @@
               "34980395d4": "新規ターミナルタブ",
               "f2a1b33f8d": "アクティブなワークスペースに無題の markdown ファイルを作成します。",
               "25349b66fc": "新規 Markdown ファイル",
-              "784812ca24": "アクティブなワークスペースでブラウザタブを開きます。",
-              "892bfa9339": "新規ブラウザタブ",
               "splitChatRight": "右の分割チャット",
               "splitChatDown": "チャットを下に分割",
               "verbs": {
-                "newBrowser": "新規ブラウザ",
-                "newBrowserTab": "新規ブラウザタブ",
-                "openBrowser": "ブラウザを開く",
-                "browserTab": "ブラウザタブ",
                 "newMarkdown": "新規 markdown",
                 "newMarkdownFile": "新規 markdown ファイル",
                 "newMark": "新規マーク",
@@ -19789,13 +19658,8 @@
                 "removeWorktree": "ワークツリーを削除する",
                 "trashWorktree": "ワークツリーをゴミ箱へ移動",
                 "addQuickCommand": "クイックコマンドを追加",
-                "newQuickCommand": "新規クイックコマンド",
-                "browserRight": "ブラウザ右",
-                "splitBrowser": "ブラウザを分割",
-                "browserSplit": "ブラウザ分割"
-              },
-              "newBrowserTabSplitRight": "右の分割に新規ブラウザタブ",
-              "newBrowserTabSplitRightDescription": "右側の新しい分割にブラウザタブを開きます。"
+                "newQuickCommand": "新規クイックコマンド"
+              }
             }
           },
           "palette": {
@@ -24989,7 +24853,6 @@
           "label": "無音で停止",
           "short": "話し終えると音声入力を終了します。"
         },
-        "pageDescription": "どのペインでも、入力の代わりに話せます。",
         "dictation": {
           "label": "音声入力",
           "ready": "どのペインでも {{shortcut}} を押します。",
@@ -25055,11 +24918,7 @@
           "description": "読み込まれている間は、音声入力がすぐに始まります。",
           "always": "常に",
           "never": "しない"
-        },
-        "localOnlyNotice": "このコンピュータのどのペインでも音声入力できます。{{host}} は独自の設定を保持します。"
-      },
-      "advanced": {
-        "localOnlyNotice": "互換性設定はこのコンピュータにのみ適用します。{{host}} は独自の設定を保持します。"
+        }
       },
       "repositoryHooks": {
         "availableEnvVars": "利用可能な環境変数"
@@ -25154,7 +25013,6 @@
       },
       "orcaAccount": {
         "server": {
-          "sectionDescription": "{{host}} がボットの Slack、GitHub、Linear、Webhook に使用する Orca アカウントです。",
           "unread": "{{host}} の Orca アカウントを読み取れません。{{host}} を更新するか、再接続してください。",
           "signInThere": "サインインするには、{{host}} で `orca auth login` を実行してください。",
           "wslConnecting": "{{host}} に接続中…",
@@ -31485,7 +31343,6 @@
       "footerBots": "Bots",
       "matchesPurpose": "目的が一致しています。",
       "scopedStatus_other": "ボットのみを表示しています。{{count}} 件の結果が見つかりました。",
-      "sidebarSearchLabel": "ボット、ワークスペース、ブラウザタブを検索する",
       "section": "Bots",
       "upNext_other": "新規提案 {{count}} 件",
       "upNext_one": "新しい提案 {{count}} 件",

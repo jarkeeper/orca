@@ -36,8 +36,7 @@ import {
   normalizeSettingsSearchQuery,
   type SettingsSearchEntry
 } from '../search/settings-search'
-import { SidebarSectionsSetting } from './SidebarSectionsSetting'
-import { AppRailExperimentalSetting } from '../../app-rail/AppRailExperimentalSetting'
+
 import { appStoreActions } from '@/store/actions'
 
 type AppearanceWindowSidebarSectionProps = {
@@ -140,18 +139,6 @@ export function AppearanceWindowSidebarSection({
       >
         <LeftSidebarAppearanceSetting settings={settings} updateSettings={updateSettings} />
       </SearchableSetting>
-
-      <SidebarSectionsSetting
-        settings={settings}
-        updateSettings={updateSettings}
-        forceVisible={forceVisiblePrimary}
-      />
-
-      <AppRailExperimentalSetting
-        settings={settings}
-        updateSettings={updateSettings}
-        forceVisible={forceVisiblePrimary}
-      />
 
       {worktreeCardStyleEntry ? (
         <WorktreeCardStyleSetting
@@ -284,28 +271,6 @@ export function AppearanceWindowSidebarSection({
                   checked={settings.showTasksButton !== false}
                   onChange={() =>
                     updateSettings({ showTasksButton: !(settings.showTasksButton !== false) })
-                  }
-                />
-              </SearchableSetting>
-
-              <SearchableSetting
-                title={t(
-                  'auto.components.settings.AppearancePane.7be0027489',
-                  'Show Automations button'
-                )}
-                description={sidebarEntries[1]?.description}
-                keywords={sidebarEntries[1]?.keywords}
-              >
-                <SettingsSwitchRow
-                  label={t(
-                    'auto.components.settings.AppearancePane.7be0027489',
-                    'Show Automations button'
-                  )}
-                  checked={settings.showAutomationsButton !== false}
-                  onChange={() =>
-                    updateSettings({
-                      showAutomationsButton: !(settings.showAutomationsButton !== false)
-                    })
                   }
                 />
               </SearchableSetting>

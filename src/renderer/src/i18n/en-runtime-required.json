@@ -3762,6 +3762,16 @@
         "sendingNotConfigured": "sending diagnostics is not configured for this build"
       }
     },
+    "lite": {
+      "agents": "Agents",
+      "appearance": "Appearance",
+      "general": "General",
+      "git-review": "Projects & Git",
+      "privacy-security": "Security",
+      "remote-hosts": "Remote",
+      "shortcuts": "Keyboard Shortcuts",
+      "terminal": "Terminal"
+    },
     "mcp": {
       "serverCount_one": "{{count}} server",
       "serverCount_other": "{{count}} servers"
@@ -3843,35 +3853,6 @@
         "tooLong": "Proxy URL is too long.",
         "unsupportedProtocol": "Use an http, https, socks, socks4, or socks5 proxy URL."
       }
-    },
-    "pages": {
-      "agents": "Agents",
-      "appearance": "Appearance",
-      "automations": "Automations",
-      "bots": "Bots",
-      "browser": "Browser",
-      "chat": "Chat",
-      "general": "General",
-      "gitReview": "Git & review",
-      "groups": {
-        "agents": "Agents",
-        "app": "App",
-        "connections": "Connections",
-        "workspace": "Workspace"
-      },
-      "integrations": "Integrations",
-      "keyboardShortcuts": "Keyboard shortcuts",
-      "mobile": "Mobile",
-      "notifications": "Notifications",
-      "orchestration": "Orchestration",
-      "plugins": "Plugins",
-      "privacySecurity": "Privacy & security",
-      "remoteHosts": "Remote hosts",
-      "sharing": "Sharing",
-      "skillsMcp": "Skills & MCP",
-      "terminal": "Terminal",
-      "usageAccounts": "Usage & accounts",
-      "workspacesInput": "Workspaces & input"
     },
     "project": {
       "header": {

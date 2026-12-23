@@ -1,3 +1,4 @@
+import { liteZshEnvironment } from '../../pty/shell-startup/lite-zsh'
 import { win32 as pathWin32 } from 'node:path'
 import { shouldUseShellReadyStartupDelivery } from '../../../shared/agent-launch/startup/codex-startup-delivery'
 import { expandWindowsPathEnvironmentVariables } from '../../../shared/shell/launch/windows-environment-expansion'
@@ -96,7 +97,12 @@ export function finalizeLocalPtySpawnEnvironment(args: {
     delete env[POSIX_SHELL_STARTUP_COMMAND_ENV]
     const userShellArgs = !spawn.command && !spawn.launchAgent ? spawn.terminalShellArgs : undefined
     // Capture before launch config prefixes XDG_DATA_DIRS.
+    Object.assign(
+      env,
+      liteZshEnvironment(plan.shellPath, Boolean(spawn.command || spawn.launchAgent), env.ZDOTDIR)
+    )
     const fishLaunch = {
+      inheritedZdotdir: env.ZDOTDIR,
       inheritedXdgDataDirs: env.XDG_DATA_DIRS,
       shellArgs: plan.shellArgs
     }

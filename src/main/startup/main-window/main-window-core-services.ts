@@ -49,7 +49,6 @@ async function installMainWindowCoreServices(
   const codexAccounts = state.core.codexAccounts
   const claudeAccounts = state.core.claudeAccounts
   const rateLimits = state.core.rateLimits
-  const automations = state.core.automations
   const keybindings = state.core.keybindings
   const codexRuntimeHome = state.core.codexRuntimeHome
   const claudeRuntimeAuth = state.core.claudeRuntimeAuth
@@ -62,7 +61,6 @@ async function installMainWindowCoreServices(
     !codexAccounts ||
     !claudeAccounts ||
     !rateLimits ||
-    !automations ||
     !keybindings ||
     !codexRuntimeHome ||
     !claudeRuntimeAuth ||
@@ -77,7 +75,7 @@ async function installMainWindowCoreServices(
     codexAccounts,
     claudeAccounts,
     rateLimits,
-    automations,
+    undefined,
     {
       prepareForCodexLaunch: prepareCodexRuntimeHomeForLaunch,
       prepareForClaudeLaunch: (target) => claudeRuntimeAuth.prepareForClaudeLaunch(target),
@@ -157,7 +155,6 @@ async function installMainWindowCoreServices(
   if (window.isDestroyed() || mainWindow() !== window || state.isQuitting) {
     throw new Error('Main window closed while preparing services')
   }
-  automations.start()
   await attachMainWindowServices(
     window,
     store,

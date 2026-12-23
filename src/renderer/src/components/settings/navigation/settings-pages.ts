@@ -19,175 +19,64 @@ export const SETTINGS_PAGE_GROUPS: readonly {
   id: SettingsPageGroupId
   titleKey: string | null
   titleDefault: string
-}[] = [
-  { id: 'top', titleKey: null, titleDefault: '' },
-  { id: 'agents', titleKey: 'settings.pages.groups.agents', titleDefault: 'Agents' },
-  { id: 'connections', titleKey: 'settings.pages.groups.connections', titleDefault: 'Connections' },
-  { id: 'workspace', titleKey: 'settings.pages.groups.workspace', titleDefault: 'Workspace' },
-  { id: 'app', titleKey: 'settings.pages.groups.app', titleDefault: 'App' }
-]
+}[] = [{ id: 'top', titleKey: null, titleDefault: '' }]
 
 export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
   {
     id: 'general',
     group: 'top',
-    titleKey: 'settings.pages.general',
+    titleKey: 'settings.lite.general',
     titleDefault: 'General',
-    members: ['general', 'advanced', 'dev']
-  },
-  {
-    id: 'plugins',
-    group: 'top',
-    titleKey: 'settings.pages.plugins',
-    titleDefault: 'Plugins',
-    members: ['plugins']
-  },
-  {
-    id: 'agents',
-    group: 'agents',
-    titleKey: 'settings.pages.agents',
-    titleDefault: 'Agents',
-    members: ['agents']
-  },
-  {
-    id: 'accounts',
-    group: 'agents',
-    titleKey: 'auto.hooks.useSettingsNavigationMetadata.f70ac54d38',
-    titleDefault: 'AI Provider Accounts',
-    members: ['accounts']
-  },
-  {
-    id: 'bots',
-    group: 'agents',
-    titleKey: 'settings.pages.bots',
-    titleDefault: 'Bots',
-    members: ['bots']
-  },
-  {
-    id: 'chat-voice',
-    group: 'agents',
-    titleKey: 'settings.pages.chat',
-    titleDefault: 'Chat',
-    members: ['chat', 'voice']
-  },
-  {
-    id: 'orchestration',
-    group: 'agents',
-    titleKey: 'settings.pages.orchestration',
-    titleDefault: 'Orchestration',
-    members: ['orchestration']
-  },
-  {
-    id: 'automations',
-    group: 'agents',
-    titleKey: 'settings.pages.automations',
-    titleDefault: 'Automations',
-    members: ['automations']
-  },
-  {
-    id: 'browser-computer-use',
-    group: 'agents',
-    titleKey: 'settings.pages.browser',
-    titleDefault: 'Browser',
-    members: ['browser', 'computer-use']
-  },
-  {
-    id: 'skills-mcp',
-    group: 'agents',
-    titleKey: 'settings.pages.skillsMcp',
-    titleDefault: 'Skills & MCP',
-    members: ['share-skills', 'mcp-servers']
-  },
-  {
-    id: 'remote-hosts',
-    group: 'connections',
-    titleKey: 'settings.pages.remoteHosts',
-    titleDefault: 'Remote hosts',
-    members: ['servers', 'ssh']
-  },
-  {
-    id: 'mobile',
-    group: 'connections',
-    titleKey: 'settings.pages.mobile',
-    titleDefault: 'Mobile',
-    members: ['mobile', 'mobile-emulator']
-  },
-  {
-    id: 'integrations',
-    group: 'connections',
-    titleKey: 'settings.pages.integrations',
-    titleDefault: 'Integrations',
-    members: ['integrations', 'tasks', 'linear']
-  },
-  {
-    id: 'sharing',
-    group: 'connections',
-    titleKey: 'settings.pages.sharing',
-    titleDefault: 'Sharing',
-    members: ['artifacts', 'shared-links']
-  },
-  {
-    id: 'workspaces-input',
-    group: 'workspace',
-    titleKey: 'settings.pages.workspacesInput',
-    titleDefault: 'Workspaces & input',
-    members: ['workspace-cleanup', 'input', 'floating-workspace']
-  },
-  {
-    id: 'terminal',
-    group: 'workspace',
-    titleKey: 'settings.pages.terminal',
-    titleDefault: 'Terminal',
-    members: ['terminal', 'quick-commands']
-  },
-  {
-    id: 'git-review',
-    group: 'workspace',
-    titleKey: 'settings.pages.gitReview',
-    titleDefault: 'Git & review',
-    members: ['git']
+    members: ['general', 'input']
   },
   {
     id: 'appearance',
-    group: 'app',
-    titleKey: 'settings.pages.appearance',
+    group: 'top',
+    titleKey: 'settings.lite.appearance',
     titleDefault: 'Appearance',
     members: ['appearance']
   },
   {
-    id: 'notifications',
-    group: 'app',
-    titleKey: 'settings.pages.notifications',
-    titleDefault: 'Notifications',
-    members: ['notifications']
+    id: 'terminal',
+    group: 'top',
+    titleKey: 'settings.lite.terminal',
+    titleDefault: 'Terminal',
+    members: ['terminal', 'quick-commands']
   },
   {
-    id: 'keyboard-shortcuts',
-    group: 'app',
-    titleKey: 'settings.pages.keyboardShortcuts',
-    titleDefault: 'Keyboard shortcuts',
+    id: 'agents',
+    group: 'top',
+    titleKey: 'settings.lite.agents',
+    titleDefault: 'Agents',
+    members: ['agents', 'accounts', 'chat', 'orchestration', 'mcp-servers', 'notifications']
+  },
+  {
+    id: 'git-review',
+    group: 'top',
+    titleKey: 'settings.lite.git-review',
+    titleDefault: 'Projects & Git',
+    members: ['git', 'workspace-cleanup', 'tasks', 'integrations', 'linear']
+  },
+  {
+    id: 'remote-hosts',
+    group: 'top',
+    titleKey: 'settings.lite.remote-hosts',
+    titleDefault: 'Remote',
+    members: ['servers', 'ssh', 'mobile']
+  },
+  {
+    id: 'shortcuts',
+    group: 'top',
+    titleKey: 'settings.lite.shortcuts',
+    titleDefault: 'Keyboard Shortcuts',
     members: ['shortcuts']
   },
   {
     id: 'privacy-security',
-    group: 'app',
-    titleKey: 'settings.pages.privacySecurity',
-    titleDefault: 'Privacy & security',
-    members: ['privacy', 'developer-permissions', 'session-history']
-  },
-  {
-    id: 'experimental',
-    group: 'app',
-    titleKey: 'auto.hooks.useSettingsNavigationMetadata.225071c560',
-    titleDefault: 'Experimental',
-    members: ['experimental']
-  },
-  {
-    id: 'usage-accounts',
-    group: 'pinned',
-    titleKey: 'settings.pages.usageAccounts',
-    titleDefault: 'Usage & accounts',
-    members: ['orca-account', 'stats']
+    group: 'top',
+    titleKey: 'settings.lite.privacy-security',
+    titleDefault: 'Security',
+    members: ['developer-permissions', 'session-history']
   }
 ]
 
@@ -255,10 +144,7 @@ export function buildSettingsPageRows(
       {
         id: page.id,
         group: page.group,
-        title:
-          members.length === 1 && page.members.length > 1
-            ? lead.title
-            : t(page.titleKey, page.titleDefault),
+        title: t(page.titleKey, page.titleDefault),
         icon: lead.icon,
         // Only a single-section page inherits a badge (Plugins Alpha); individual sections keep their own badges.
         badge: members.length === 1 ? lead.badge : undefined,

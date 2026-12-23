@@ -53,6 +53,7 @@ export function getShellLaunchConfig(
   features: readonly ShellStartupFeature[],
   startupCommand?: string,
   fishLaunch?: {
+    inheritedZdotdir?: string
     inheritedXdgDataDirs: string | undefined
     shellArgs?: readonly string[]
   }
@@ -74,7 +75,11 @@ export function getShellLaunchConfig(
     return {
       args: ['-l'],
       env: {
-        ...inheritedZdotdirEnv(resolveInheritedZdotdir(process.env)),
+        ...inheritedZdotdirEnv(
+          resolveInheritedZdotdir(
+            fishLaunch?.inheritedZdotdir ? { ZDOTDIR: fishLaunch.inheritedZdotdir } : process.env
+          )
+        ),
         ZDOTDIR: `${getShellReadyWrapperRoot()}/zsh`,
         [SHELL_STARTUP_FEATURE_ENV]: encodeShellStartupFeatures(wrapperFeatures),
         ...(startupCommand !== undefined

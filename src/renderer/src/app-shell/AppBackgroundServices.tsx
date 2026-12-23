@@ -3,7 +3,6 @@ import { LazyBackgroundService } from './LazyBackgroundService'
 import { AiVaultTabTitleSyncGate } from '../lib/agent-session/history/title-sync/AiVaultTabTitleSyncGate'
 import { TerminalSessionNameSyncGate } from '../lib/agent-session/history/session-names/TerminalSessionNameSyncGate'
 import { SavedHostScopeWidenGate } from '../components/sidebar/worktree-list/listing/SavedHostScopeWidenGate'
-import { RemoteHostBrowserControlNoticeHost } from '../components/browser-pane/remote-host-control/RemoteHostBrowserControlNoticeHost'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { ActiveWorkspaceSyncGate } from './ActiveWorkspaceSyncGate'
 import { usePairedMobileDevices } from '../components/mobile/paired-mobile-devices'
@@ -19,11 +18,6 @@ const WorkspacePortScanner = lazy(() =>
 const MacosTccPromptNoticeHost = lazy(() =>
   import('../hooks/MacosTccPromptNoticeHost').then((module) => ({
     default: module.MacosTccPromptNoticeHost
-  }))
-)
-const AgentHibernationGate = lazy(() =>
-  import('../lib/agent-session/hibernation/AgentHibernationGate').then((module) => ({
-    default: module.AgentHibernationGate
   }))
 )
 // Headless native-chat projections reconcile from store state on mount, so they need not ship in the boot graph.
@@ -54,10 +48,6 @@ export function AppBackgroundServices(): React.JSX.Element {
   const canPublishAgentList = desktop && Boolean(window.api.agentStatus?.publishListVerdicts)
   // The list builds on every agent update, so only a desktop with a paired phone pays for it.
   const { hasPairedDevice } = usePairedMobileDevices({ enabled: canPublishAgentList })
-  const agentHibernationEnabled = useAppStoreKey(
-    'settings',
-    (settings) => settings?.experimentalAgentHibernation === true
-  )
 
   return (
     <>
@@ -75,16 +65,10 @@ export function AppBackgroundServices(): React.JSX.Element {
           <MacosTccPromptNoticeHost />
         </LazyBackgroundService>
       ) : null}
-      <RemoteHostBrowserControlNoticeHost />
       {/* Keep agent-status retention subscriptions out of the App render tree. */}
       <AiVaultTabTitleSyncGate />
       <TerminalSessionNameSyncGate />
       <SavedHostScopeWidenGate />
-      {agentHibernationEnabled ? (
-        <LazyBackgroundService boundaryId="app.background.agent-hibernation-gate">
-          <AgentHibernationGate />
-        </LazyBackgroundService>
-      ) : null}
       {/* Paired phones list agents with the desktop Agents list's verdicts; web clients have no host to tell. */}
       {canPublishAgentList && hasPairedDevice ? (
         <LazyBackgroundService boundaryId="app.background.agent-list-verdict-publisher">
