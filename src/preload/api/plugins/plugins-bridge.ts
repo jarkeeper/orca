@@ -28,14 +28,15 @@ import type {
 import type { PluginHostListEntry } from '../../../shared/plugins/plugin-list-entry'
 import type { PreloadApi } from '../../api-types'
 
+// Keep shared consumers on their built-in defaults without starting a plugin host.
 export const pluginsApi = {
-  list: (): Promise<PluginHostListEntry[]> => ipcRenderer.invoke('plugins:list'),
-  listLanguagePacks: () => ipcRenderer.invoke('plugins:listLanguagePacks'),
-  listThemes: () => ipcRenderer.invoke('plugins:listThemes'),
-  listTerminalThemes: () => ipcRenderer.invoke('plugins:listTerminalThemes'),
-  listIconThemes: () => ipcRenderer.invoke('plugins:listIconThemes'),
+  list: (): Promise<PluginHostListEntry[]> => Promise.resolve([]),
+  listLanguagePacks: () => Promise.resolve([]),
+  listThemes: () => Promise.resolve([]),
+  listTerminalThemes: () => Promise.resolve([]),
+  listIconThemes: () => Promise.resolve([]),
   loadIconTheme: (id) => ipcRenderer.invoke('plugins:loadIconTheme', id),
-  listSyntaxes: () => ipcRenderer.invoke('plugins:listSyntaxes'),
+  listSyntaxes: () => Promise.resolve([]),
   loadSyntax: (id) => ipcRenderer.invoke('plugins:loadSyntax', id),
   consent: (args: PluginConsentRequest): Promise<PluginHostListEntry[]> =>
     ipcRenderer.invoke('plugins:consent', args),
@@ -120,10 +121,10 @@ export const pluginsApi = {
       ipcRenderer.removeListener(PLUGIN_OPEN_HTTP_LINK_CHANNEL, listener)
     }
   },
-  getAutoUpdateState: () => ipcRenderer.invoke('plugins:getAutoUpdateState'),
-  takeRequiredPluginFailures: () => ipcRenderer.invoke('plugins:takeRequiredPluginFailures'),
-  takeUpdateReviewNotices: () => ipcRenderer.invoke('plugins:takeUpdateReviewNotices'),
-  getInstallCounts: () => ipcRenderer.invoke('plugins:getInstallCounts'),
+  getAutoUpdateState: () => Promise.resolve({ updated: {}, needsReview: {} }),
+  takeRequiredPluginFailures: () => Promise.resolve({ pluginKeys: [], notify: false }),
+  takeUpdateReviewNotices: () => Promise.resolve([]),
+  getInstallCounts: () => Promise.resolve({}),
   onInstallCountsChanged: (callback): (() => void) => {
     const listener = (): void => callback()
     ipcRenderer.on('plugins:installCountsChanged', listener)
@@ -131,7 +132,7 @@ export const pluginsApi = {
       ipcRenderer.removeListener('plugins:installCountsChanged', listener)
     }
   },
-  statusBarState: () => ipcRenderer.invoke('plugins:statusBarState'),
+  statusBarState: () => Promise.resolve({}),
   editorSaveHook: (event) => ipcRenderer.invoke('plugins:editorSaveHook', event),
   onStatusBarChanged: (callback): (() => void) => {
     const listener = (_event: Electron.IpcRendererEvent, overrides: PluginStatusBarOverrides) =>

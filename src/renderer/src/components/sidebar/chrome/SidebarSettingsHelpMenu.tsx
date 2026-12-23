@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useShortcutKeyDetails } from '@/lib/keyboard/useShortcutLabel'
 import { ShortcutKeyCombo } from '@/components/ui/ShortcutKeyCombo'
-import { useSetupGuideProgress } from '../../setup-guide/use-setup-guide-progress'
 import { useTranslate } from '@/i18n/use-translate'
 import type { SetupMilestones } from './help-menu-controller'
 import { HelpMenu } from './HelpMenu'
@@ -28,13 +27,8 @@ export function SettingsTooltipLabel(): React.JSX.Element {
   )
 }
 
-/** Milestones to show in Help, or null once core setup is done. Runs setup-guide refresh work while mounted. */
 export function useSetupMilestones(): SetupMilestones | null {
-  const setupProgress = useSetupGuideProgress(true, false, false)
-  const show = setupProgress.ready && setupProgress.coreDoneCount < setupProgress.coreTotal
-  const done = setupProgress.coreDoneCount
-  const total = setupProgress.coreTotal
-  return React.useMemo(() => (show ? { done, total } : null), [show, done, total])
+  return null
 }
 
 export function SidebarSettingsHelpMenu({
