@@ -1,3 +1,5 @@
+import { useTranslate } from '@/i18n/use-translate'
+import { ComputerPopup } from './ComputerList'
 import { workerActions } from './actions'
 import { useEffect, useState } from 'react'
 import {
@@ -21,6 +23,7 @@ import { Health, HostDot } from './Health'
 import { Enrollment } from './Enrollment'
 type Modal = { title: string; content: React.ReactNode }
 export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
+  const t = useTranslate()
   const [state, set] = useState<State>()
   const [current, pick] = useState(recalled('worker'))
   const [computers, manage] = useState(false)
@@ -56,13 +59,13 @@ export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
       if (m.op === 'lost') {
         connect(false)
         wait(false)
-        warn('Connection lost. Retrying…')
+        warn(t('jar.connectionLostRetrying', 'Connection lost. Retrying…'))
       }
       if (m.op === 'denied') {
         set(undefined)
         connect(false)
         wait(false)
-        warn('Sign-in failed. Check the password and paired Mac.')
+        warn(t('jar.signInFailedCheckThe', 'Sign-in failed. Check the password and paired Mac.'))
       }
       if (m.op === 'error') {
         warn(m.error)
@@ -72,13 +75,17 @@ export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
         progress(m.label)
       }
     })
-    const error = (ev: Event): void => warn((ev as CustomEvent<string>).detail)
+    const error = (ev: Event): void => {
+      if (ev instanceof CustomEvent && typeof ev.detail === 'string') {
+        warn(ev.detail)
+      }
+    }
     window.addEventListener('jar-error', error)
     return () => {
       off()
       window.removeEventListener('jar-error', error)
     }
-  }, [])
+  }, [t])
   useEffect(() => {
     if (online) {
       warn('')
@@ -96,6 +103,7 @@ export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
     install(true)
   }
   const { confirm, form, move, menu, projectMenu } = workerActions(
+    t,
     state,
     online,
     collapsed,
@@ -124,7 +132,7 @@ export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
       }}
     >
       <Layers />
-      Local workspaces
+      {t('jar.localWorkspaces', 'Local workspaces')}
     </Button>
   )
   if (!state) {
@@ -147,13 +155,13 @@ export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
           <Button
             size="icon"
             variant={worker || computers ? 'ghost' : 'secondary'}
-            aria-label="Home"
+            aria-label={t('jar.home', 'Home')}
             onClick={() => select('')}
           >
             <House />
           </Button>
           <Button
-            aria-label="Computers"
+            aria-label={t('jar.computers', 'Computers')}
             variant={computers ? 'secondary' : 'ghost'}
             size="icon"
             onClick={() => {
@@ -166,7 +174,7 @@ export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
           <div className="flex-1" />
           <Button
             size="icon"
-            aria-label="Sign out"
+            aria-label={t('jar.signOut', 'Sign out')}
             variant="ghost"
             onClick={() => {
               void bridge.call({ op: 'logout' })
@@ -178,12 +186,14 @@ export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
         </div>
         <aside className="flex w-60 flex-col gap-2 p-2 overflow-y-auto scrollbar-sleek">
           <div className="flex items-center px-2">
-            <h2 className="text-xs font-semibold text-muted-foreground flex-1">Projects</h2>
+            <h2 className="text-xs font-semibold text-muted-foreground flex-1">
+              {t('jar.projects', 'Projects')}
+            </h2>
             <Button
               variant="ghost"
               size="icon-sm"
-              aria-label="Add project"
-              onClick={() => form('New project', 'project')}
+              aria-label={t('jar.addProject', 'Add project')}
+              onClick={() => form(t('jar.newProject', 'New project'), 'project')}
             >
               <Plus />
             </Button>
@@ -224,7 +234,7 @@ export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
                 <Button
                   size="icon-xs"
                   variant="ghost"
-                  aria-label="Project options"
+                  aria-label={t('jar.projectOptions', 'Project options')}
                   onClick={() => projectMenu(p)}
                 >
                   <Ellipsis />
@@ -232,8 +242,14 @@ export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
                 <Button
                   size="icon-xs"
                   variant="ghost"
-                  aria-label={`Add worker to ${p.name}`}
-                  onClick={() => form(`Add worker · ${p.name}`, 'create', p)}
+                  aria-label={t('jar.addWorkerToName', 'Add worker to {{name}}', { name: p.name })}
+                  onClick={() =>
+                    form(
+                      t('jar.addWorkerName', 'Add worker · {{name}}', { name: p.name }),
+                      'create',
+                      p
+                    )
+                  }
                 >
                   <Plus />
                 </Button>
@@ -258,7 +274,8 @@ export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
                       >
                         <Button
                           variant="ghost"
-                          className="flex-1 min-w-0 justify-start h-auto py-2"
+                          size="lg"
+                          className="flex-1 min-w-0 justify-start"
                           onClick={() => select(w.id)}
                         >
                           <HostDot online={online && !!h?.online} />
@@ -272,7 +289,7 @@ export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
                         <Button
                           variant="ghost"
                           size="icon-xs"
-                          aria-label="Worker options"
+                          aria-label={t('jar.workerOptions', 'Worker options')}
                           onClick={() => menu(w)}
                         >
                           <Ellipsis />
@@ -309,8 +326,9 @@ export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
               hosts={online ? state.hosts : state.hosts.map((h) => ({ ...h, online: false }))}
               add={addHost}
               remove={(h) =>
-                confirm(`Revoke access for ${h.name}?`, () =>
-                  send({ op: 'removeHost', host: h.id })
+                confirm(
+                  t('jar.revokeAccessForName', 'Revoke access for {{name}}?', { name: h.name }),
+                  () => send({ op: 'removeHost', host: h.id })
                 )
               }
             />
@@ -319,40 +337,26 @@ export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
       </div>
       <footer className="flex items-center px-3 py-1 gap-2 text-xs text-muted-foreground">
         <HostDot online={online} />
-        {online ? 'Connected to Jar Core' : 'Reconnecting…'}
+        {online
+          ? t('jar.connectedToJarCore', 'Connected to Jar Core')
+          : t('jar.reconnecting', 'Reconnecting…')}
         <div className="flex-1" />
         <Button variant="ghost" size="xs" onClick={() => pop(!popup)}>
           <Server />
-          Computers {online ? state.hosts.filter((h) => h.online).length : 0}
+          {t('jar.computers', 'Computers')}{' '}
+          {online ? state.hosts.filter((h) => h.online).length : 0}
         </Button>
       </footer>
       {popup && (
-        <div className="absolute bottom-10 right-3 bg-popover p-3 w-72 rounded-lg border shadow-floating">
-          <h2 className="text-2xs uppercase tracking-wider text-muted-foreground px-2 py-1 font-semibold">
-            Computers
-          </h2>
-          {state.hosts.map((h) => (
-            <Button
-              variant="ghost"
-              className="justify-start w-full"
-              key={h.id}
-              onClick={() => {
-                select('')
-                manage(true)
-              }}
-            >
-              <HostDot online={online && h.online} />
-              {h.name}
-              <span className="ml-auto text-xs">
-                {online && h.online ? 'Connected' : 'Offline'}
-              </span>
-            </Button>
-          ))}
-          <Button variant="ghost" onClick={addHost}>
-            <Plus />
-            Add computer
-          </Button>
-        </div>
+        <ComputerPopup
+          hosts={state.hosts}
+          online={online}
+          open={() => {
+            select('')
+            manage(true)
+          }}
+          addHost={addHost}
+        />
       )}
       <Dialog
         open={!!modal || installing}
@@ -364,8 +368,12 @@ export function Jar({ legacy }: { legacy: () => void }): React.JSX.Element {
         }}
       >
         <DialogContent>
-          <DialogTitle>{installing ? 'Add computer' : modal?.title}</DialogTitle>
-          <DialogDescription className="sr-only">Jar controls</DialogDescription>
+          <DialogTitle>
+            {installing ? t('jar.addComputer', 'Add computer') : modal?.title}
+          </DialogTitle>
+          <DialogDescription className="sr-only">
+            {t('jar.jarControls', 'Jar controls')}
+          </DialogDescription>
           {installing ? <Enrollment done={() => install(false)} status={status} /> : modal?.content}
         </DialogContent>
       </Dialog>

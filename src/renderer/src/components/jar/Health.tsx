@@ -1,4 +1,6 @@
-import { getIntlLocale } from '@/i18n/i18n'
+import { useTranslate } from '@/i18n/use-translate'
+import { useIntlLocale } from '@/i18n/use-translate'
+import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
 import { useEffect, useState } from 'react'
 import { Activity, Plus, Server } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -30,10 +32,11 @@ export function Health({
   add: () => void
   remove: (host: Host) => void
 }): React.JSX.Element {
+  const t = useTranslate()
+  const locale = useIntlLocale()
   const [now, clock] = useState(() => Date.now())
   useEffect(() => {
-    const timer = setInterval(() => clock(Date.now()), 30000)
-    return () => clearInterval(timer)
+    return installWindowVisibilityInterval({ run: () => clock(Date.now()), intervalMs: 30000 })
   }, [])
   const [active, select] = useState('')
   const [points, setPoints] = useState<Point[]>([])
@@ -56,13 +59,16 @@ export function Health({
     <div className="mx-auto max-w-4xl p-8 space-y-6">
       {summary && (
         <section className="space-y-4">
-          <h1 className="text-xl font-semibold">Home</h1>
+          <h1 className="text-xl font-semibold">{t('jar.home', 'Home')}</h1>
           <div className="grid grid-cols-3 gap-4">
             {[
-              ['Computers online', `${connected.length} / ${hosts.length}`],
-              ['Workers', workerCount],
               [
-                'Live terminals',
+                t('jar.computersOnline', 'Computers online'),
+                `${connected.length} / ${hosts.length}`
+              ],
+              [t('jar.workerTotal', 'Workers'), workerCount],
+              [
+                t('jar.liveTerminals', 'Live terminals'),
                 connected.reduce((total, h) => total + (h.metrics.terminals ?? 0), 0)
               ]
             ].map(([title, value]) => (
@@ -75,18 +81,21 @@ export function Health({
         </section>
       )}
       <div className="flex items-center gap-3">
-        <h1 className="text-xl font-semibold flex-1">Computers</h1>
+        <h1 className="text-xl font-semibold flex-1">{t('jar.computers', 'Computers')}</h1>
         <Button size="sm" onClick={add}>
           <Plus />
-          Add computer
+          {t('jar.addComputer', 'Add computer')}
         </Button>
       </div>
       {!hosts.length && (
         <div className="flex flex-col items-center gap-3 py-16 border rounded-lg">
           <Server className="size-5" />
-          <strong>Connect an Ubuntu computer</strong>
+          <strong>{t('jar.connectAnUbuntuComputer', 'Connect an Ubuntu computer')}</strong>
           <p className="text-muted-foreground">
-            Use SSH once to set up persistent terminals and health reporting.
+            {t(
+              'jar.useSshOnceToSet',
+              'Use SSH once to set up persistent terminals and health reporting.'
+            )}
           </p>
         </div>
       )}
@@ -94,14 +103,14 @@ export function Health({
         const m = h.metrics
         const stale = now / 1000 - h.last > 90
         const metrics = [
-          ['CPU', m.cpu === undefined ? '—' : `${m.cpu.toFixed(1)}%`, m.cpu],
+          [t('jar.cpu', 'CPU'), m.cpu === undefined ? '—' : `${m.cpu.toFixed(1)}%`, m.cpu],
           [
-            'Memory',
+            t('jar.memory', 'Memory'),
             `${gb(m.ram)} / ${gb(m.ramTotal)}`,
             m.ramTotal && (100 * (m.ram || 0)) / m.ramTotal
           ],
           [
-            'Storage',
+            t('jar.storage', 'Storage'),
             `${gb(m.disk)} / ${gb(m.diskTotal)}`,
             m.diskTotal && (100 * (m.disk || 0)) / m.diskTotal
           ]
@@ -112,10 +121,15 @@ export function Health({
               <HostDot online={h.online && !stale} />
               <strong className="text-base">{h.name}</strong>
               <span className="text-muted-foreground text-xs">
-                {!h.online ? 'Offline' : stale ? 'Stale' : 'Online'} ·{' '}
+                {!h.online
+                  ? t('jar.offline', 'Offline')
+                  : stale
+                    ? t('jar.stale', 'Stale')
+                    : t('jar.online', 'Online')}{' '}
+                ·{' '}
                 {m.terminals === undefined
-                  ? 'Waiting for first reading'
-                  : new Date(h.last * 1000).toLocaleString(getIntlLocale())}
+                  ? t('jar.waitingForFirstReading', 'Waiting for first reading')
+                  : new Date(h.last * 1000).toLocaleString(locale)}
               </span>
             </div>
             <div className="grid grid-cols-3 gap-6">
@@ -134,7 +148,7 @@ export function Health({
                       className="h-16 w-full text-foreground"
                       viewBox="0 0 200 60"
                       preserveAspectRatio="none"
-                      aria-label={`${label} history`}
+                      aria-label={t('jar.labelHistory', '{{label}} history', { label })}
                     >
                       <polyline
                         fill="none"
@@ -164,26 +178,35 @@ export function Health({
             </div>
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <span className="flex-1">
-                {m.workers ?? '—'} {m.workers === 1 ? 'worker' : 'workers'} · {m.terminals ?? '—'}{' '}
-                {m.terminals === 1 ? 'terminal' : 'terminals'} ·{' '}
+                {m.workers ?? '—'}{' '}
+                {m.workers === 1 ? t('jar.worker', 'worker') : t('jar.workers', 'workers')} ·{' '}
+                {m.terminals ?? '—'}{' '}
+                {m.terminals === 1
+                  ? t('jar.terminal', 'terminal')
+                  : t('jar.terminals', 'terminals')}{' '}
+                ·{' '}
                 {m.uptime === undefined
                   ? '—'
                   : `${Math.floor(m.uptime / 3600)}h ${Math.floor((m.uptime % 3600) / 60)}m`}{' '}
-                uptime
+                {t('jar.uptime', 'uptime')}
               </span>
               <Button variant="ghost" size="sm" onClick={() => select(active === h.id ? '' : h.id)}>
                 <Activity />
-                {active === h.id ? 'Hide history' : 'Last 7 days'}
+                {active === h.id
+                  ? t('jar.hideHistory', 'Hide history')
+                  : t('jar.last7Days', 'Last 7 days')}
               </Button>
               <Button variant="ghost" size="sm" onClick={() => remove(h)}>
-                Remove
+                {t('jar.remove', 'Remove')}
               </Button>
             </div>
             {active === h.id && (
               <p className="text-muted-foreground text-xs">
-                {points.length} samples{' '}
+                {t('jar.samples', '{{count}} samples', { count: points.length })}{' '}
                 {points.length > 0 &&
-                  `since ${new Date(points[0][0] * 1000).toLocaleString(getIntlLocale())}`}
+                  t('jar.sinceDate', 'since {{date}}', {
+                    date: new Date(points[0][0] * 1000).toLocaleString(locale)
+                  })}
               </p>
             )}
           </section>

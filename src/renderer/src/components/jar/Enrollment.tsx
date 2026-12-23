@@ -1,3 +1,4 @@
+import { useTranslate } from '@/i18n/use-translate'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -9,6 +10,7 @@ export function Enrollment({
   done: () => void
   status: string
 }): React.JSX.Element {
+  const t = useTranslate()
   const [method, setMethod] = useState('key')
   const [key, setKey] = useState('')
   const [fingerprint, verify] = useState('')
@@ -29,6 +31,7 @@ export function Enrollment({
     try {
       const result = await bridge.call({ op: 'install', computer })
       if (result === 'connected') {
+        wait(false)
         done()
         return
       }
@@ -36,29 +39,28 @@ export function Enrollment({
     } catch (e) {
       verify('')
       fail(String(e).split('Error: ').at(-1) || 'Setup failed')
-    } finally {
-      wait(false)
     }
+    wait(false)
   }
   return (
     <form className="space-y-4" onSubmit={(e) => void install(e)}>
       <fieldset disabled={busy} className="space-y-3" onChange={() => verify('')}>
         <label className="block space-y-1">
-          <span>Computer name</span>
-          <Input name="name" required placeholder="Engineering" />
+          <span>{t('jar.computerName', 'Computer name')}</span>
+          <Input name="name" required placeholder={t('jar.engineering', 'Engineering')} />
         </label>
         <div className="flex gap-2">
           <label className="flex-1 space-y-1">
-            <span>SSH hostname or IP</span>
+            <span>{t('jar.sshHostnameOrIp', 'SSH hostname or IP')}</span>
             <Input name="host" required />
           </label>
           <label className="w-24 space-y-1">
-            <span>Port</span>
+            <span>{t('jar.port', 'Port')}</span>
             <Input name="port" defaultValue="22" required type="number" min={1} max={65535} />
           </label>
         </div>
         <label className="block space-y-1">
-          <span>SSH username</span>
+          <span>{t('jar.sshUsername', 'SSH username')}</span>
           <Input name="user" required />
         </label>
         <div className="flex gap-2">
@@ -73,7 +75,7 @@ export function Enrollment({
                 verify('')
               }}
             >
-              {m === 'key' ? 'SSH key' : 'Password'}
+              {m === 'key' ? t('jar.sshKey', 'SSH key') : t('jar.password', 'Password')}
             </Button>
           ))}
         </div>
@@ -88,12 +90,12 @@ export function Enrollment({
                 void bridge.call({ op: 'key' }).then((v) => setKey(v || ''))
               }}
             >
-              Choose key · {key || 'id_ed25519'}
+              {t('jar.chooseKey', 'Choose key · {{file}}', { file: key || 'id_ed25519' })}
             </Button>
             <Input
               name="passphrase"
               type="password"
-              placeholder="Key passphrase if needed"
+              placeholder={t('jar.keyPassphraseIfNeeded', 'Key passphrase if needed')}
               autoComplete="off"
             />
           </>
@@ -101,7 +103,7 @@ export function Enrollment({
           <Input
             type="password"
             name="password"
-            placeholder="SSH password"
+            placeholder={t('jar.sshPassword', 'SSH password')}
             required
             autoComplete="off"
           />
@@ -109,17 +111,22 @@ export function Enrollment({
         <Input
           name="sudo"
           type="password"
-          placeholder="sudo password if required"
+          placeholder={t('jar.sudoPasswordIfRequired', 'sudo password if required')}
           autoComplete="off"
         />
       </fieldset>
       <p className="text-xs text-muted-foreground">
-        Installs Jar Host, tmux and Zsh on Ubuntu. Root connections create a separate jar-worker
-        user. SSH credentials are used for setup only.
+        {t(
+          'jar.installsJarHostTmuxAnd',
+          'Installs Jar Host, tmux and Zsh on Ubuntu. Root connections create a separate jar-worker user. SSH credentials are used for setup only.'
+        )}
       </p>
       {fingerprint && (
         <p className="text-xs break-all">
-          Verify the SSH fingerprint with the host owner before installing.
+          {t(
+            'jar.verifyTheSshFingerprintWith',
+            'Verify the SSH fingerprint with the host owner before installing.'
+          )}
           <br />
           <code>{fingerprint}</code>
         </p>
@@ -127,10 +134,10 @@ export function Enrollment({
       {error && <p className="text-destructive text-sm">{error}</p>}
       <Button disabled={busy} className="w-full">
         {busy
-          ? status || 'Connecting…'
+          ? status || t('jar.connecting', 'Connecting…')
           : fingerprint
-            ? 'Trust fingerprint and install'
-            : 'Check host'}
+            ? t('jar.trustFingerprintAndInstall', 'Trust fingerprint and install')
+            : t('jar.checkHost', 'Check host')}
       </Button>
     </form>
   )

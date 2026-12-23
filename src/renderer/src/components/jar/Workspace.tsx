@@ -1,17 +1,8 @@
+import { Files } from './Files'
+import { useTranslate } from '@/i18n/use-translate'
 import { createNonSecureContextUuid } from '../../../../shared/identifiers/non-secure-context-uuid'
 import { useEffect, useState, useCallback } from 'react'
-import {
-  ArrowUp,
-  Columns2,
-  FileText,
-  Folder,
-  GitBranch,
-  PanelRight,
-  Plus,
-  RefreshCw,
-  SquareTerminal,
-  X
-} from 'lucide-react'
+import { Columns2, FileText, PanelRight, Plus, SquareTerminal, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Console } from './Console'
 import {
@@ -39,6 +30,7 @@ export function Workspace({
   online: boolean
   confirm: (text: string, action: () => void) => void
 }): React.JSX.Element {
+  const t = useTranslate()
   const id = worker.id
   const [tabs, setTabs] = useState<Tab[]>([])
   const [selected, select] = useState(recalled(id))
@@ -52,8 +44,8 @@ export function Workspace({
   const [explorer, toggle] = useState(true)
   const [picking, pick] = useState(false)
   const doc = docs.find((d) => d.path === selected)
-  const first = tabs.find((t) => t.id === selected)
-  const second = tabs.find((t) => t.id === split && split !== selected)
+  const first = tabs.find((tabItem) => tabItem.id === selected)
+  const second = tabs.find((tabItem) => tabItem.id === split && split !== selected)
   const req = useCallback(
     (op: string, more: Record<string, unknown> = {}, data?: Uint8Array): void => {
       send({ op, worker: id, ...more }, data)
@@ -87,11 +79,11 @@ export function Workspace({
         setTabs(m.tabs)
         select((value) => {
           const next =
-            m.tab && m.tabs.some((t) => t.id === m.tab)
+            m.tab && m.tabs.some((tabItem) => tabItem.id === m.tab)
               ? m.tab
               : value.startsWith('/') ||
                   (value === gitKey && drafts.get(id)?.some((d) => d.path === gitKey)) ||
-                  m.tabs.some((t) => t.id === value)
+                  m.tabs.some((tabItem) => tabItem.id === value)
                 ? value
                 : m.tabs[0]?.id || ''
           remember(id, next)
@@ -102,10 +94,9 @@ export function Workspace({
         req('list', { path })
       }
       if (m.op === 'list') {
+        const items: Packet['items'] = bytes.length ? JSON.parse(decoder.decode(bytes)) : m.items
         setEntries(
-          (bytes.length ? (JSON.parse(decoder.decode(bytes)) as Packet['items']) : m.items).sort(
-            (a, b) => Number(b.dir) - Number(a.dir) || a.name.localeCompare(b.name)
-          )
+          [...items].sort((a, b) => Number(b.dir) - Number(a.dir) || a.name.localeCompare(b.name))
         )
         setDir(m.path)
       }
@@ -157,7 +148,7 @@ export function Workspace({
     }
     const bytes = new TextEncoder().encode(doc.text)
     if (bytes.length > 1048576) {
-      report('File exceeds the 1 MiB edit limit.')
+      report(t('jar.limit', 'File exceeds the 1 MiB edit limit.'))
       return
     }
     setDocs((v) => v.map((d) => (d === doc ? { ...d, pending: d.text } : d)))
@@ -171,13 +162,15 @@ export function Workspace({
       }
     }
     if (d.original !== d.text) {
-      confirm(`Discard unsaved changes to ${title(d.path)}?`, action)
+      confirm(
+        t('jar.discardUnsavedChangesToName', 'Discard unsaved changes to {{name}}?', {
+          name: title(d.path)
+        }),
+        action
+      )
     } else {
       action()
     }
-  }
-  function browse(path: string): void {
-    req('list', { path })
   }
   return (
     <div className="flex flex-1 min-h-0">
@@ -185,13 +178,16 @@ export function Workspace({
         <div className="flex items-center gap-1 p-1 border-b">
           <div className="flex flex-1 min-w-0 overflow-auto scrollbar-sleek gap-1">
             {[
-              ...tabs.map((t) => ({
-                id: t.id,
-                label: t.name,
+              ...tabs.map((tabItem) => ({
+                id: tabItem.id,
+                label: tabItem.name,
                 file: false,
                 close: () =>
-                  confirm(`End ${t.name} and its running processes?`, () =>
-                    req('close', { tab: t.id })
+                  confirm(
+                    t('jar.endNameAndItsRunning', 'End {{name}} and its running processes?', {
+                      name: tabItem.name
+                    }),
+                    () => req('close', { tab: tabItem.id })
                   )
               })),
               ...docs.map((d) => ({
@@ -200,34 +196,34 @@ export function Workspace({
                 file: true,
                 close: () => closeFile(d)
               }))
-            ].map((t) => (
+            ].map((tabItem) => (
               <div
-                key={t.id}
+                key={tabItem.id}
                 className={`flex items-center rounded-md shrink-0 ${
-                  selected === t.id ? 'bg-secondary' : ''
+                  selected === tabItem.id ? 'bg-secondary' : ''
                 }`}
               >
                 <Button
                   size="sm"
                   variant="ghost"
                   onClick={() => {
-                    if (picking && !t.file) {
-                      splitWith(t.id)
+                    if (picking && !tabItem.file) {
+                      splitWith(tabItem.id)
                       pick(false)
                     } else {
-                      activate(t.id)
+                      activate(tabItem.id)
                     }
                   }}
                 >
-                  {t.file ? <FileText /> : <SquareTerminal />}
-                  {t.label}
+                  {tabItem.file ? <FileText /> : <SquareTerminal />}
+                  {tabItem.label}
                 </Button>
                 <Button
-                  disabled={!online && !t.file}
+                  disabled={!online && !tabItem.file}
                   variant="ghost"
                   size="icon-xs"
-                  aria-label={`Close ${t.label}`}
-                  onClick={t.close}
+                  aria-label={t('jar.closeLabel', 'Close {{label}}', { label: tabItem.label })}
+                  onClick={tabItem.close}
                 >
                   <X />
                 </Button>
@@ -237,7 +233,7 @@ export function Workspace({
               disabled={!online}
               variant="ghost"
               size="icon-sm"
-              aria-label="New terminal"
+              aria-label={t('jar.newTerminal', 'New terminal')}
               onClick={create}
             >
               <Plus />
@@ -246,7 +242,7 @@ export function Workspace({
           <Button
             size="icon-sm"
             variant="ghost"
-            aria-label="Split terminal"
+            aria-label={t('jar.splitTerminal', 'Split terminal')}
             disabled={!first || tabs.length < 2}
             onClick={() => (second ? splitWith('') : pick(!picking))}
           >
@@ -255,7 +251,7 @@ export function Workspace({
           <Button
             size="icon-sm"
             variant="ghost"
-            aria-label="Toggle files"
+            aria-label={t('jar.toggleFiles', 'Toggle files')}
             onClick={() => toggle(!explorer)}
           >
             <PanelRight />
@@ -263,7 +259,10 @@ export function Workspace({
         </div>
         {picking && (
           <div className="p-2 text-xs text-muted-foreground">
-            Select another terminal tab to show beside this one.
+            {t(
+              'jar.selectAnotherTerminalTabTo',
+              'Select another terminal tab to show beside this one.'
+            )}
           </div>
         )}
         {doc ? (
@@ -285,12 +284,12 @@ export function Workspace({
                   disabled={!online || doc.text === doc.original}
                   onClick={save}
                 >
-                  Save
+                  {t('jar.save', 'Save')}
                 </Button>
               )}
             </div>
             <textarea
-              aria-label="File editor"
+              aria-label={t('jar.fileEditor', 'File editor')}
               className="resize-none flex-1 p-4 font-mono text-sm bg-background outline-none"
               spellCheck={false}
               value={doc.text}
@@ -303,88 +302,36 @@ export function Workspace({
         ) : first ? (
           <div className="flex flex-1 min-h-0 divide-x">
             {[first, second].map(
-              (t) => t && <Console key={t.id} tab={t} worker={worker} online={online} />
+              (tabItem) =>
+                tabItem && (
+                  <Console key={tabItem.id} tab={tabItem} worker={worker} online={online} />
+                )
             )}
           </div>
         ) : (
           <div className="flex-1 flex items-center justify-center">
             <Button variant="outline" disabled={!online} onClick={create}>
               <Plus />
-              Open terminal
+              {t('jar.openTerminal', 'Open terminal')}
             </Button>
           </div>
         )}
       </div>
       {explorer && (
-        <section className="w-64 shrink-0 overflow-auto scrollbar-sleek border-l p-2">
-          <div className="flex items-center gap-1">
-            <strong className="text-sm flex-1 px-2">Files</strong>
-            <Button
-              disabled={!online}
-              variant="ghost"
-              size="icon-sm"
-              aria-label="Git status"
-              onClick={() => req('git', { path: dir })}
-            >
-              <GitBranch />
-            </Button>
-            <Button
-              disabled={!online}
-              variant="ghost"
-              size="icon-sm"
-              aria-label="Refresh"
-              onClick={() => browse(dir)}
-            >
-              <RefreshCw />
-            </Button>
-          </div>
-          <div className="flex items-center gap-1">
-            <Button
-              disabled={!online || dir === '/'}
-              variant="ghost"
-              size="icon-sm"
-              aria-label="Parent folder"
-              onClick={() => browse(dir.slice(0, dir.lastIndexOf('/')) || '/')}
-            >
-              <ArrowUp />
-            </Button>
-            <span className="text-muted-foreground text-xs truncate" title={dir}>
-              {dir}
-            </span>
-          </div>
-          {dir && dir !== worker.folder && (
-            <Button
-              variant="outline"
-              size="xs"
-              className="my-2 w-full"
-              onClick={() => req('folder', { path: dir })}
-            >
-              Use for new terminals
-            </Button>
-          )}
-          {entries.map((e) => (
-            <Button
-              key={e.name}
-              disabled={!online}
-              variant="ghost"
-              size="sm"
-              className="flex w-full justify-start font-normal"
-              onClick={() => {
-                const path = `${dir === '/' ? '' : dir}/${e.name}`
-                if (e.dir) {
-                  browse(path)
-                } else if (docs.some((d) => d.path === path)) {
-                  activate(path)
-                } else {
-                  req('read', { path })
-                }
-              }}
-            >
-              {e.dir ? <Folder /> : <FileText />}
-              <span className="truncate">{e.name}</span>
-            </Button>
-          ))}
-        </section>
+        <Files
+          dir={dir}
+          folder={worker.folder}
+          online={online}
+          entries={entries}
+          req={req}
+          openFile={(path) => {
+            if (docs.some((d) => d.path === path)) {
+              activate(path)
+            } else {
+              req('read', { path })
+            }
+          }}
+        />
       )}
     </div>
   )

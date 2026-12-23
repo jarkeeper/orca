@@ -1,10 +1,13 @@
+import { ComputerList } from './ComputerList'
 import { createNonSecureContextUuid } from '../../../../shared/identifiers/non-secure-context-uuid'
 import { Server, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { send, type State, type Worker, type Project } from './bridge'
 type Modal = { title: string; content: React.ReactNode }
+import type { Translate } from '@/i18n/use-translate'
 export function workerActions(
+  t: Translate,
   state: State | undefined,
   online: boolean,
   collapsed: string[],
@@ -25,7 +28,7 @@ export function workerActions(
       content: (
         <div className="flex justify-end gap-2">
           <Button variant="ghost" onClick={() => show(undefined)}>
-            Cancel
+            {t('jar.cancel', 'Cancel')}
           </Button>
           <Button
             variant="destructive"
@@ -34,7 +37,7 @@ export function workerActions(
               action()
             }}
           >
-            Confirm
+            {t('jar.confirm', 'Confirm')}
           </Button>
         </div>
       )
@@ -66,35 +69,41 @@ export function workerActions(
           }}
         >
           <label className="block space-y-1">
-            <span>Name</span>
+            <span>{t('jar.name', 'Name')}</span>
             <Input
               required
               maxLength={80}
               name="name"
               defaultValue={op === 'rename' ? p?.name : ''}
-              placeholder={worker ? 'Backend Engineer' : 'Engineering'}
+              placeholder={
+                worker
+                  ? t('jar.backendEngineer', 'Backend Engineer')
+                  : t('jar.engineering', 'Engineering')
+              }
             />
           </label>
           {worker && (
             <>
-              <label className="block space-y-2">
-                <span>Computer</span>
-                {state?.hosts.map((h) => (
-                  <span key={h.id} className="flex items-center gap-2 p-2 border rounded-md">
-                    <input
-                      type="radio"
-                      name="host"
-                      value={h.id}
-                      required
-                      disabled={!h.online}
-                      defaultChecked={state.hosts.find((v) => v.online)?.id === h.id}
-                    />
-                    <Server className="size-4" />
-                    {h.name}
-                    {!h.online && ' · Offline'}
-                  </span>
-                ))}
-              </label>
+              <fieldset className="block space-y-2">
+                <legend>{t('jar.computer', 'Computer')}</legend>
+                <ComputerList hosts={state?.hosts ?? []}>
+                  {(h) => (
+                    <label key={h.id} className="flex items-center gap-2 p-2 border rounded-md">
+                      <input
+                        type="radio"
+                        name="host"
+                        value={h.id}
+                        required
+                        disabled={!h.online}
+                        defaultChecked={state?.hosts.find((v) => v.online)?.id === h.id}
+                      />
+                      <Server className="size-4" />
+                      {h.name}
+                      {!h.online && ` · ${t('jar.offline', 'Offline')}`}
+                    </label>
+                  )}
+                </ComputerList>
+              </fieldset>
               <Button
                 type="button"
                 variant="ghost"
@@ -105,13 +114,17 @@ export function workerActions(
                 }}
               >
                 <Plus />
-                Add computer
+                {t('jar.addComputer', 'Add computer')}
               </Button>
             </>
           )}
           <div className="flex justify-end">
             <Button disabled={!online || (worker && !state?.hosts.some((h) => h.online))}>
-              {worker ? 'Create worker' : op === 'project' ? 'Create project' : 'Save'}
+              {worker
+                ? t('jar.createWorker', 'Create worker')
+                : op === 'project'
+                  ? t('jar.createProject', 'Create project')
+                  : t('jar.save', 'Save')}
             </Button>
           </div>
         </form>
@@ -123,17 +136,22 @@ export function workerActions(
       title: p.name,
       content: (
         <div className="flex flex-col gap-2">
-          <Button variant="outline" onClick={() => form('Rename project', 'rename', p)}>
-            Rename project
+          <Button
+            variant="outline"
+            onClick={() => form(t('jar.renameProject', 'Rename project'), 'rename', p)}
+          >
+            {t('jar.renameProject', 'Rename project')}
           </Button>
           <Button
             variant="outline"
             disabled={state?.workers.some((w) => w.project === p.id)}
             onClick={() =>
-              confirm('Delete empty project?', () => send({ op: 'dropProject', project: p.id }))
+              confirm(t('jar.confirmDeleteProject', 'Delete empty project?'), () =>
+                send({ op: 'dropProject', project: p.id })
+              )
             }
           >
-            Delete empty project
+            {t('jar.deleteEmptyProject', 'Delete empty project')}
           </Button>
         </div>
       )
@@ -151,7 +169,9 @@ export function workerActions(
       title: w.name,
       content: (
         <div className="flex flex-col gap-2">
-          <span className="text-xs text-muted-foreground">Move to project</span>
+          <span className="text-xs text-muted-foreground">
+            {t('jar.moveToProject', 'Move to project')}
+          </span>
           {state?.projects
             .filter((p) => p.id !== w.project)
             .map((p) => (
@@ -163,12 +183,16 @@ export function workerActions(
             variant="ghost"
             onClick={() =>
               confirm(
-                `Delete ${w.name} and stop all its terminals? Files will stay on the computer.`,
+                t(
+                  'jar.deleteNameAndStopAll',
+                  'Delete {{name}} and stop all its terminals? Files will stay on the computer.',
+                  { name: w.name }
+                ),
                 () => send({ op: 'destroy', worker: w.id })
               )
             }
           >
-            Delete worker
+            {t('jar.deleteWorker', 'Delete worker')}
           </Button>
         </div>
       )

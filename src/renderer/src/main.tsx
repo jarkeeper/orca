@@ -88,7 +88,7 @@ function RendererRoot(): React.JSX.Element {
           className="titlebar-no-drag fixed bottom-8 right-4 z-50 px-3 py-1 rounded-md border bg-popover text-sm"
           onClick={() => openLegacy(false)}
         >
-          Return to Jar
+          {t('jar.return', 'Return to Jar')}
         </button>
       )}
       <App />

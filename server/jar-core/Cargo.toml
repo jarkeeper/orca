@@ -1,17 +1,17 @@
 [package]
-name="jar-core"
-version="0.3.0"
-edition="2021"
-publish=false
+name = "jar-core"
+version = "0.3.0"
+edition = "2021"
+publish = false
 [dependencies]
-serde_json.workspace=true
-anyhow.workspace=true
-uuid.workspace=true
-jar-protocol.workspace=true
-tokio.workspace=true
-futures-util.workspace=true
-axum={version="0.8",features=["ws"]}
-argon2={version="0.5",features=["std"]}
-rusqlite={version="0.37",features=["bundled","backup"]}
-sha2="0.10"
-p256={version="0.13",features=["ecdsa","pem"]}
+serde_json.workspace = true
+anyhow.workspace = true
+uuid.workspace = true
+jar-protocol.workspace = true
+tokio.workspace = true
+futures-util.workspace = true
+axum = { version = "0.8", features = ["ws"] }
+argon2 = { version = "0.5", features = ["std"] }
+rusqlite = { version = "0.37", features = ["bundled", "backup"] }
+sha2 = "0.10"
+p256 = { version = "0.13", features = ["ecdsa", "pem"] }

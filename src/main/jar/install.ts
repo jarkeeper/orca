@@ -6,7 +6,7 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { app } from 'electron'
 
-export type Computer = {
+type Computer = {
   host: string
   name: string
   key?: string
@@ -17,6 +17,40 @@ export type Computer = {
   passphrase: string
   sudo: string
   fingerprint?: string
+}
+
+export function parseComputer(value: unknown): Computer {
+  if (
+    !value ||
+    typeof value !== 'object' ||
+    !('host' in value) ||
+    typeof value.host !== 'string' ||
+    !('port' in value) ||
+    typeof value.port !== 'number' ||
+    !('name' in value) ||
+    typeof value.name !== 'string' ||
+    !value.name.trim() ||
+    !('user' in value) ||
+    typeof value.user !== 'string' ||
+    !('method' in value) ||
+    (value.method !== 'password' && value.method !== 'key')
+  ) {
+    throw new Error('Invalid computer details.')
+  }
+  return {
+    host: value.host.trim(),
+    user: value.user.trim(),
+    name: value.name.trim(),
+    port: value.port,
+    method: value.method,
+    password: 'password' in value && typeof value.password === 'string' ? value.password : '',
+    sudo: 'sudo' in value && typeof value.sudo === 'string' ? value.sudo : '',
+    passphrase:
+      'passphrase' in value && typeof value.passphrase === 'string' ? value.passphrase : '',
+    fingerprint:
+      'fingerprint' in value && typeof value.fingerprint === 'string' ? value.fingerprint : '',
+    key: 'key' in value && typeof value.key === 'string' ? value.key : ''
+  }
 }
 
 function execute(

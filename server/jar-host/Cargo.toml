@@ -1,16 +1,16 @@
 [package]
-name="jar-host"
-version="0.3.0"
-edition="2021"
-publish=false
+name = "jar-host"
+version = "0.3.0"
+edition = "2021"
+publish = false
 [dependencies]
-serde_json.workspace=true
-anyhow.workspace=true
-uuid.workspace=true
-jar-protocol.workspace=true
-tokio.workspace=true
-futures-util.workspace=true
-tokio-tungstenite={version="0.28",features=["rustls-tls-webpki-roots"]}
-portable-pty="0.9"
-sysinfo="0.37"
-rustls={version="0.23",default-features=false,features=["ring","std","tls12"]}
+serde_json.workspace = true
+anyhow.workspace = true
+uuid.workspace = true
+jar-protocol.workspace = true
+tokio.workspace = true
+futures-util.workspace = true
+tokio-tungstenite = { version = "0.28", features = ["rustls-tls-webpki-roots"] }
+portable-pty = "0.9"
+sysinfo = "0.37"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }

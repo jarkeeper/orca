@@ -6,12 +6,11 @@ import { homedir } from 'node:os'
 import { sign } from 'node:crypto'
 import { WebSocket } from 'ws'
 import { mainWindow } from '../window/app-window-registry'
-import { install, type Computer } from './install'
+import { install, parseComputer } from './install'
 
 type Meta = Record<string, unknown>
 let socket: WebSocket | undefined
 let retry: ReturnType<typeof setTimeout> | undefined
-let heartbeat: ReturnType<typeof setInterval> | undefined
 let generation = 0
 let authenticated = false
 let selectedKey: string | undefined
@@ -34,7 +33,7 @@ async function deviceKey(): Promise<string> {
   try {
     return (await safeStorage.decryptStringAsync(await readFile(path))).result
   } catch (e) {
-    if ((e as NodeJS.ErrnoException).code !== 'ENOENT') {
+    if (!(e instanceof Error) || !('code' in e) || e.code !== 'ENOENT') {
       throw e
     }
   }
@@ -59,7 +58,6 @@ function logout(): void {
   selectedKey = undefined
   generation++
   clearTimeout(retry)
-  clearInterval(heartbeat)
   socket?.terminate()
   socket = undefined
 }
@@ -79,21 +77,18 @@ async function login(password: string): Promise<void> {
     })
     socket = ws
     authenticated = false
-    let last = Date.now()
-    heartbeat = setInterval(() => {
-      if (Date.now() - last > 50000) {
-        ws.terminate()
-      }
-    }, 5000)
-    ws.on('ping', () => {
-      last = Date.now()
-    })
+    const deadline = setTimeout(() => ws.terminate(), 50000)
+    ws.on('ping', () => deadline.refresh())
     ws.on('message', (raw, binary) => {
       if (generation !== session || socket !== ws) {
         return
       }
-      last = Date.now()
-      const data = raw as Buffer
+      deadline.refresh()
+      if (!Buffer.isBuffer(raw)) {
+        ws.terminate()
+        return
+      }
+      const data = raw
       if (!binary) {
         const msg = data.toString()
         if (msg === 'denied') {
@@ -115,7 +110,17 @@ async function login(password: string): Promise<void> {
       if (split === -1) {
         return
       }
-      const meta = JSON.parse(data.subarray(0, split).toString()) as Meta
+      let meta: Meta
+      try {
+        meta = JSON.parse(data.subarray(0, split).toString())
+        if (!meta || typeof meta.op !== 'string') {
+          ws.terminate()
+          return
+        }
+      } catch {
+        ws.terminate()
+        return
+      }
       if (meta.op === 'state') {
         authenticated = true
         attempts = 0
@@ -128,10 +133,10 @@ async function login(password: string): Promise<void> {
     })
     ws.on('error', () => ws.terminate())
     ws.on('close', () => {
+      clearTimeout(deadline)
       if (generation !== session || socket !== ws) {
         return
       }
-      clearInterval(heartbeat)
       authenticated = false
       notify({ op: 'lost' })
       retry = setTimeout(dial, Math.min(30000, 800 * 2 ** attempts++) + Math.random() * 400)
@@ -174,7 +179,7 @@ export function registerJarClient(): void {
         return selectedKey?.split('/').pop()
       }
       case 'install': {
-        const args = m.computer as Computer
+        const args = parseComputer(m.computer)
         return install(
           args,
           () =>

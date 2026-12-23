@@ -1,3 +1,4 @@
+import { useTranslate } from '@/i18n/use-translate'
 import { createNonSecureContextUuid } from '../../../../shared/identifiers/non-secure-context-uuid'
 import { useEffect, useRef, useState } from 'react'
 import { Terminal } from '@xterm/xterm'
@@ -15,6 +16,7 @@ export function Console({
   tab: Tab
   online: boolean
 }): React.JSX.Element {
+  const t = useTranslate()
   const el = useRef<HTMLDivElement>(null)
   const [ended, end] = useState(!tab.running)
   const [epoch, bump] = useState(0)
@@ -101,7 +103,9 @@ export function Console({
       <div ref={el} className="size-full" />
       {(!online || ended || !tab.running) && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-background/90 text-muted-foreground">
-          {online ? 'Terminal ended' : 'Reconnecting to computer…'}
+          {online
+            ? t('jar.terminalEnded', 'Terminal ended')
+            : t('jar.reconnectingToComputer', 'Reconnecting to computer…')}
           {online && (
             <Button
               size="sm"
@@ -117,7 +121,7 @@ export function Console({
                 })
               }}
             >
-              Restart shell
+              {t('jar.restartShell', 'Restart shell')}
             </Button>
           )}
         </div>
