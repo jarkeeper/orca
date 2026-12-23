@@ -503,7 +503,6 @@
 1 src/renderer/src/hooks/app-commands/workspace-shortcut-ipc-bridge.ts:wildcard
 2 src/renderer/src/hooks/composer-state/workspace-target/composer-target-store.ts:wildcard
 1 src/renderer/src/hooks/ipc-events/agent-status/agent-status-ipc-bridge.ts:wildcard
-3 src/renderer/src/hooks/ipc-events/app-lifetime-ipc-bridge.ts:wildcard
 1 src/renderer/src/hooks/ipc-events/bot-deep-link-ipc-bridge.ts:wildcard
 1 src/renderer/src/hooks/ipc-events/browser/browser-request-ipc-bridge.ts:wildcard
 1 src/renderer/src/hooks/ipc-events/direct-ssh/ssh-managed-server-state-effects.ts:wildcard

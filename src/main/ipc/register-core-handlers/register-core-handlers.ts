@@ -1,7 +1,6 @@
 import { registerDesktopReceipts } from '../settings/desktop-cli-receipts'
 import { registerAgentCliAutoUpdate } from '../settings/agent-cli-auto-update'
-import { join } from 'node:path'
-import { startLiteZsh } from '../../pty/shell-startup/lite-zsh'
+
 import { app, ipcMain, type IpcMainInvokeEvent } from 'electron'
 import { MAIN_WINDOW_KEY } from '../../../shared/window-ownership/window-claims'
 import { hasFullTrustWindow, windowOfSender } from '../../window/app-window-registry'
@@ -140,12 +139,6 @@ export async function registerCoreHandlers(
     }
     registerStatsHandlers(stats)
     registerNotificationHandlers(store, runtime)
-    if (process.platform === 'darwin') {
-      await startLiteZsh(
-        app.getPath('userData'),
-        app.isPackaged ? process.resourcesPath : join(app.getAppPath(), '.build')
-      )
-    }
     registerSettingsHandlers(store, agentAwakeService)
     registerAgentCliAutoUpdate(runtime, store)
     registerDesktopReceipts(runtime)

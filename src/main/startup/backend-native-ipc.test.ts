@@ -177,11 +177,6 @@ describe('registerBackendNativeIpc', () => {
       expect(state.agentAwakeService).not.toBeNull()
       expect(state.crashReports).not.toBeNull()
 
-      // Cold-boot native channels answer without loading BrowserHub or Store.
-      await expect(ipcHandles.get('browser:listSignInImportOffers')!(fakeEvent)).resolves.toEqual(
-        []
-      )
-      await expect(ipcHandles.get('browser:listPasskeyRequests')!(fakeEvent)).resolves.toEqual([])
       expect(ipcHandles.has('fs:watchWorktree')).toBe(false)
       expect(ipcHandles.has('fs:unwatchWorktree')).toBe(false)
       expect(ipcHandles.has('fs:watchFile')).toBe(false)

@@ -1,11 +1,20 @@
 import type { PtySpawnOptions } from '../../providers/pty/provider-contract'
-import { execFile } from 'node:child_process'
+import { runProcess } from '@orca/process-host'
 import { access, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
-import { promisify } from 'node:util'
 
-const run = promisify(execFile)
+async function run(
+  program: string,
+  args: string[],
+  options: { cwd?: string; env: NodeJS.ProcessEnv }
+): Promise<void> {
+  const result = await runProcess({ program, args, ...options, timeoutMs: 60000 })
+  if (result.code !== 0 || result.timedOut) {
+    throw new Error('Oh My Zsh setup or update failed')
+  }
+}
+
 let managed: string | undefined
 let root: string
 let archive: string
@@ -112,7 +121,6 @@ export function liteZshAction(action: unknown): Promise<string> {
       const cwd = join(managed, 'oh-my-zsh')
       await run('/bin/zsh', ['-f', join(cwd, 'tools', 'upgrade.sh'), '-v', 'minimal'], {
         cwd,
-        timeout: 60000,
         env: {
           HOME: homedir(),
           PATH: '/usr/bin:/bin:/usr/sbin:/sbin',

@@ -3450,6 +3450,7 @@
       "commandRequired": "Enter a terminal command to save this app."
     },
     "lite": {
+      "ohMyZsh": "Oh My Zsh",
       "general": "General",
       "appearance": "Appearance",
       "terminal": "Terminal",

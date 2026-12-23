@@ -35,12 +35,11 @@ export function LiteZshSettings(): React.JSX.Element | null {
       setStatus(await run(action))
     } catch {
       setStatus('unavailable')
-    } finally {
-      setBusy(false)
     }
+    setBusy(false)
   }
   return (
-    <SettingsGroup title="Oh My Zsh">
+    <SettingsGroup title={t('settings.lite.ohMyZsh', 'Oh My Zsh')}>
       <SettingsRow
         label={
           status === 'personal'

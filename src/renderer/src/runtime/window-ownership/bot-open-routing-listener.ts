@@ -34,7 +34,7 @@ import {
 } from '../../../../shared/execution-host/execution-host'
 import { folderWorkspaceKey } from '../../../../shared/workspace/identity/workspace-scope'
 import { openOwnedHttpLink } from '@/lib/browser/navigation/http-link-routing'
-import { showBrowserOpenFailure } from '@/lib/browser/workspace/workspace-browser-open-failure-toast'
+import { showBlockedHttpLink } from '@/lib/browser/workspace/workspace-browser-open-failure-toast'
 import { selectFolderWorkspaces } from '@/store/workspaces/catalog/workspace-record-fields'
 import { beginLinkOpenRequest } from '@/lib/links/link-open-request'
 import { fetchBotHomeFolders, sayBotItemNotOpened } from '@/lib/bot-link-open'
@@ -132,7 +132,7 @@ export async function applyBotOpenRequest(request: BotOpenRequest): Promise<void
     const failed = () =>
       target.kind === 'file'
         ? showBotItemFileOpenFailedToast(target.path)
-        : showBrowserOpenFailure(null)
+        : showBlockedHttpLink(target.url)
     const isCurrent = beginLinkOpenRequest()
     const ready = await waitForWorkspaceSessionReady()
     const bot = ready && isCurrent() ? await resolveTargetBot(request) : null
@@ -184,8 +184,6 @@ export async function applyBotOpenRequest(request: BotOpenRequest): Promise<void
           host.kind === 'runtime'
             ? { kind: 'runtime', runtimeEnvironmentId: host.environmentId }
             : { kind: 'local' },
-        forceInApp: true,
-        allowRemoteInApp: true,
         linkContext: {
           linkIntent: { workspaceId: worktreeId, hostId, sourceTabId: '' },
           isCurrentRequest: isCurrent

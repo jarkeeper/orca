@@ -1,4 +1,6 @@
-import type { BrowserWindow } from 'electron'
+import { app, type BrowserWindow } from 'electron'
+import { join } from 'node:path'
+import { startLiteZsh } from '../../pty/shell-startup/lite-zsh'
 import { registerCoreHandlers } from '../../ipc/register-core-handlers/register-core-handlers'
 import { attachMainWindowServices } from '../../window/attach-main-window-services'
 import { initTccPromptNotice } from '../../macos-permissions/macos-tcc-prompt-notice'
@@ -67,6 +69,12 @@ async function installMainWindowCoreServices(
     !orcaAccount
   ) {
     throw new Error('Main window services must be initialized before attaching')
+  }
+  if (process.platform === 'darwin') {
+    await startLiteZsh(
+      app.getPath('userData'),
+      app.isPackaged ? process.resourcesPath : join(app.getAppPath(), '.build')
+    )
   }
   await registerCoreHandlers(
     store,

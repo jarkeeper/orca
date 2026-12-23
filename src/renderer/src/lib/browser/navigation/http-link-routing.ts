@@ -150,6 +150,16 @@ function executeHttpLink(
     return 'none'
   }
   const state = storeAccessor?.()
+  const requestedHost = opts.linkContext?.linkIntent?.hostId
+  if (
+    requestedHost &&
+    worktreeId &&
+    state?.activeWorktreeId === worktreeId &&
+    state.activeWorkspaceExecutionHostId &&
+    state.activeWorkspaceExecutionHostId !== requestedHost
+  ) {
+    return 'none'
+  }
   const localhostRoute = state ? localhostLabelRouteForHttpLink(url, state, sourceOwner) : null
   if (localhostRoute) {
     void openLabeledLocalhostLink(url, localhostRoute, (labeledUrl) => {

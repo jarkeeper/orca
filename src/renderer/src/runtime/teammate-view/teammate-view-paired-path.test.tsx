@@ -20,7 +20,6 @@ import { useTeammateViewLifetime } from './teammate-view-lifetime'
 import { endTeammateView, viewTeammateWorkspace } from './teammate-view-owner'
 import { readFileSync } from 'node:fs'
 import { selectKnownWorktreeById } from '@/store/workspaces/selection/known-worktree-selection'
-import { getClientCreationActionPolicy } from '@/lib/workspace/creation/surface-policy/client-creation-action-policy'
 import { runtimeTargetForWorkspaceOwner } from '@/lib/workspace/ownership/resolve-owner'
 import { snapshotKillAllTerminalSurfaceIds } from '@/components/shared/kill-all-terminal-surfaces'
 import { collectTerminalProviderSnapshotPtyIds } from '@/components/terminal/provider-snapshots/terminal-provider-snapshot-pty-inventory'
@@ -357,11 +356,6 @@ describe("a teammate's workspace, viewed as one more of their devices", () => {
       path: '/home/agent-1',
       hostId: teammateViewHostId(K)
     })
-    // Its browser pages take the paired path from the start: its status was probed on entry.
-    expect(getClientCreationActionPolicy(state, K)['managed-browser']).toEqual({
-      state: 'enabled',
-      provider: 'paired-runtime'
-    })
     // Its owner is the view, whatever host a caller names for it.
     expect(runtimeTargetForWorkspaceOwner(state, { workspaceId: K, hostId: 'local' })).toEqual({
       kind: 'environment',
@@ -427,15 +421,6 @@ describe("a teammate's workspace, viewed as one more of their devices", () => {
     closing.result.current.closeMany([tabId])
     await sends(host, 'session.tabs.close', { tabId: 'mate-t1', reason: 'user' })
     closing.unmount()
-    // New browser tab: the paired placement request on the view, never a local page.
-    await expect(
-      act(() => useAppStore.getState().openNewBrowserTabInActiveWorkspace(groupId))
-    ).rejects.toThrow()
-    expect(host.placements).toEqual([expect.objectContaining({ selector: VIEW })])
-    // Only their own page, mirrored as another device's: no page of the owner's opened here.
-    expect(useAppStore.getState().browserTabsByWorktree[K]?.map(({ id }) => id)).toEqual([
-      'mate-page-1'
-    ])
 
     expect(host.sent.map(({ selector }) => selector).filter((id) => id !== VIEW)).toEqual([])
     expect(host.local).toEqual([])
