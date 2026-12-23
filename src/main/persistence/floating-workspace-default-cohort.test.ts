@@ -110,18 +110,17 @@ describe('floating workspace default cohort', () => {
     expect(created.settings.floatingTerminalEnabled).toBe(false)
   })
 
-  it('keeps existing profiles in Settings with their saved choice', async () => {
+  it('prevents legacy defaults from re-enabling the floating terminal in Lite', async () => {
     writeDataFile(
       legacyProfile({ floatingTerminalDefaultedForAllUsers: true, floatingTerminalEnabled: false })
     )
     expect(await loadedCohort()).toEqual([true, false])
     rmSync(testState.dir, { recursive: true, force: true })
     writeDataFile(legacyProfile({ floatingTerminalDefaultedForAllUsers: true }))
-    expect(await loadedCohort()).toEqual([true, true])
+    expect(await loadedCohort()).toEqual([true, false])
     rmSync(testState.dir, { recursive: true, force: true })
-    // Unstamped existing profiles keep the old one-shot flip to on.
     writeDataFile(legacyProfile({ theme: 'dark', floatingTerminalEnabled: false }))
-    expect(await loadedCohort()).toEqual([true, true])
+    expect(await loadedCohort()).toEqual([true, false])
   })
 
   it('treats a never-loaded telemetry-only profile as new', async () => {
@@ -207,10 +206,10 @@ describe('floating workspace default cohort', () => {
     expect((await loadedCohort())[0]).toBe(true)
   })
 
-  it('keeps an unstamped existing profile on after an offline defaults spread', async () => {
+  it('keeps an unstamped profile off after an offline defaults spread', async () => {
     writeDataFile(legacyProfile({ theme: 'dark' }))
     updateAgentHookSettingsFromProfileState(offlineLocation(), true)
-    expect(await loadedCohort()).toEqual([true, true])
+    expect(await loadedCohort()).toEqual([true, false])
   })
 
   it('seeds a provably empty SQLite authority', () => {

@@ -49,19 +49,19 @@ afterEach(() => {
 })
 
 describe('bot-team-policy', () => {
-  it('defaults to allowed when no policy or unset flag is present', () => {
+  it('keeps bots disabled in Lite even when team policy permits them', () => {
     expect(botsBlockedByTeam()).toBe(false)
-    expect(areHostBotsEnabled({ botsEnabled: true })).toBe(true)
+    expect(areHostBotsEnabled({ botsEnabled: true })).toBe(false)
     expect(() => assertTeamAllowsBots()).not.toThrow()
-    expect(() => assertHostBotsEnabled({ botsEnabled: true })).not.toThrow()
+    expect(() => assertHostBotsEnabled({ botsEnabled: true })).toThrow(BotsDisabledError)
 
     setTeamBotsFlag(undefined)
     expect(botsBlockedByTeam()).toBe(false)
-    expect(areHostBotsEnabled({ botsEnabled: true })).toBe(true)
+    expect(areHostBotsEnabled({ botsEnabled: true })).toBe(false)
 
     setTeamBotsFlag(true)
     expect(botsBlockedByTeam()).toBe(false)
-    expect(areHostBotsEnabled({ botsEnabled: true })).toBe(true)
+    expect(areHostBotsEnabled({ botsEnabled: true })).toBe(false)
   })
 
   it('blocks bots when desktop.bots is false in governing team policy', () => {

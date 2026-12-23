@@ -50,11 +50,9 @@
       "general": "General",
       "plugins": "Plugins",
       "agents": "Agentes",
-      "chatVoice": "Chat y voz",
       "bots": "Bots",
       "orchestration": "Orquestación",
       "automations": "Automatizaciones",
-      "browserComputerUse": "Navegador y control del equipo",
       "skillsMcp": "Habilidades y MCP",
       "remoteHosts": "Hosts remotos",
       "mobile": "Móvil",
@@ -67,7 +65,9 @@
       "notifications": "Notificaciones",
       "keyboardShortcuts": "Atajos de teclado",
       "privacySecurity": "Privacidad y seguridad",
-      "usageAccounts": "Uso y cuentas"
+      "usageAccounts": "Uso y cuentas",
+      "chat": "Chat",
+      "browser": "Navegador"
     },
     "chat": {
       "permissionsAgentsLink": "Configuración → Agentes",
@@ -1174,7 +1174,6 @@
       "pageTitle": "Bots > {{name}}",
       "fileSaveFailed": "No se pudo guardar el archivo",
       "title": "Bots",
-      "description": "Tu compañero de IA con nombre, memoria y automatizaciones.",
       "slackConnected": "Conectado",
       "enable": "Activar bots",
       "enableDescription": "Muestra bots locales y remotos y permite que los locales reciban mensajes y ejecuten automatizaciones. Desactivarlo oculta los bots, pero conserva archivos, memoria y chats.",
@@ -1201,7 +1200,6 @@
       },
       "noGitHubBots": "Aún no hay bots en GitHub",
       "connectorPeopleCount": "{{count}} con acceso",
-      "whoCanAsk": "Quién puede preguntar a {{bot}}",
       "addConnector": "Agregar un conector",
       "connectorRequests": "{{count}} solicitudes",
       "connectorRequests_one": "{{count}} solicitud",
@@ -2432,8 +2430,6 @@
   "menu": {
     "checkForUpdates": "Buscar actualizaciones...",
     "settings": "Ajustes",
-    "exploreOrca": "Explorar Orca",
-    "gettingStarted": "Primeros pasos con Orca",
     "reportCrash": "Informar fallo...",
     "file": "Archivo",
     "exit": "Salir",
@@ -2561,14 +2557,10 @@
   },
   "auto": {
     "App": {
-      "221a95ba38": "Vuelve a intentar la configuración inicial o ciérrala y continúa en la aplicación.",
-      "f02d37278a": "La configuración inicial tuvo un error.",
       "acd66311dc": "Si todavía necesitas diagnóstico después de reintentarlo, usa el menú Ayuda.",
       "722d03aa62": "La ventana de informe de fallos tuvo un error.",
       "8a023cea1f": "Vuelve a intentarlo para recargar los controles de la barra de estado.",
       "2e8ff36f94": "La barra de estado tuvo un error.",
-      "7cbfbf622f": "Vuelve a intentarlo, o cierra y vuelve a abrir el espacio de trabajo flotante.",
-      "1b3024bcd6": "El espacio de trabajo flotante tuvo un error.",
       "8d1e160ed1": "Vuelve a intentarlo o cambia de pestaña para recargar la barra lateral.",
       "ed6b168d00": "La barra lateral derecha tuvo un error.",
       "03a14f6b5b": "Vuelve a intentarlo con la página o navega a otra sección de Orca.",
@@ -8438,7 +8430,6 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Reiniciar Orca",
-          "29c56f30ee": "Buscar actualizaciones",
           "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
           "5f83d86d92": "Changelog",
@@ -8450,7 +8441,6 @@
           "4e8f5710d3": "No se pudo reiniciar Orca.",
           "5161eef55d": "Reiniciando Orca...",
           "f8a2c91d4e": "Milestones",
-          "b7e4d2a19c": "Onboarding",
           "c4f8e1b72a": "X"
         },
         "SidebarToolbar": {
@@ -10140,9 +10130,6 @@
           "515baa0f5c": "Grabación de pantalla"
         },
         "ExperimentalPane": {
-          "ca2219fe5e": "Muestra una mascota abajo a la derecha. Usa el menú de mascota de la barra de estado para cambiarla, subir una imagen u ocultarla.",
-          "dd6f0a1d45": "Mascota",
-          "0e89a574ae": "Mascota animada flotante en la esquina inferior derecha.",
           "agentHibernation": {
             "copy": "Detiene los terminales de agentes inactivos en segundo plano tras un intervalo. Reábrelos para reanudar sesiones compatibles. Los agentes iniciados por Orca conservan sus opciones de inicio. Los demás pueden usar los valores predeterminados actuales. Experimental.",
             "description": "Detiene los terminales de agentes inactivos en segundo plano tras un intervalo. Reábrelos para reanudar sesiones compatibles.",
@@ -26809,7 +26796,6 @@
         "deleted": "Se eliminó esta bóveda de contraseñas.",
         "encryptionUnavailable": "El cifrado del sistema operativo no está disponible.",
         "saveFailed": "No se pudieron guardar las contraseñas: {{detail}}",
-        "storageNotReady": "El almacenamiento seguro no está listo.",
         "unreadable": "Existen contraseñas guardadas, pero no se pudieron leer.",
         "unsealable": "Existen contraseñas guardadas, pero no se pudieron descifrar en este dispositivo."
       }

@@ -1210,8 +1210,6 @@
   "menu": {
     "checkForUpdates": "Verificar Atualizações...",
     "settings": "Configurações",
-    "exploreOrca": "Explorar o Orca",
-    "gettingStarted": "Primeiros Passos com o Orca",
     "reportCrash": "Relatar Falha...",
     "file": "Arquivo",
     "exit": "Sair",
@@ -1779,7 +1777,6 @@
         "deleted": "Este cofre de senhas foi excluído.",
         "encryptionUnavailable": "A criptografia do sistema operacional está indisponível.",
         "saveFailed": "Não foi possível salvar as senhas: {{detail}}",
-        "storageNotReady": "O armazenamento seguro não está pronto.",
         "unreadable": "Existem senhas salvas, mas não foi possível lê-las.",
         "unsealable": "Existem senhas salvas, mas não foi possível descriptografá-las neste dispositivo."
       }
@@ -2136,11 +2133,9 @@
       "general": "Geral",
       "plugins": "Plugins",
       "agents": "Agentes",
-      "chatVoice": "Chat e voz",
       "bots": "Bots",
       "orchestration": "Orquestração",
       "automations": "Automações",
-      "browserComputerUse": "Navegador e uso do computador",
       "skillsMcp": "Skills e MCP",
       "remoteHosts": "Hosts remotos",
       "mobile": "Celular",
@@ -2153,7 +2148,9 @@
       "notifications": "Notificações",
       "keyboardShortcuts": "Atalhos de teclado",
       "privacySecurity": "Privacidade e segurança",
-      "usageAccounts": "Uso e contas"
+      "usageAccounts": "Uso e contas",
+      "chat": "Chat",
+      "browser": "Navegador"
     },
     "appearance": {
       "language": {
@@ -3631,7 +3628,6 @@
       "pageTitle": "Bots > {{name}}",
       "fileSaveFailed": "Não foi possível salvar o arquivo",
       "title": "Bots",
-      "description": "Seu colega de equipe de IA, com nome, memória e automações.",
       "slackConnected": "Conectado",
       "enable": "Ativar bots",
       "enableDescription": "Mostre bots locais e remotos e permita que bots locais recebam mensagens e executem automações. Desativar oculta os bots, mas mantém arquivos, memória e chats.",
@@ -3657,7 +3653,6 @@
       },
       "noGitHubBots": "Nenhum bot no GitHub ainda",
       "connectorPeopleCount": "{{count}} com acesso",
-      "whoCanAsk": "Quem pode perguntar ao {{bot}}",
       "addConnector": "Adicionar um conector",
       "connectorRequests": "{{count}} solicitações",
       "connectorRequests_one": "{{count}} solicitação",
@@ -4517,14 +4512,10 @@
   },
   "auto": {
     "App": {
-      "221a95ba38": "Tente novamente a introdução ou feche-a e continue no aplicativo.",
-      "f02d37278a": "A introdução encontrou um erro.",
       "acd66311dc": "Use o menu Ajuda após tentar novamente se ainda precisar de diagnósticos.",
       "722d03aa62": "A caixa de diálogo de relatório de falha encontrou um erro.",
       "8a023cea1f": "Tente novamente a barra de status para remontar seus controles.",
       "2e8ff36f94": "A barra de status encontrou um erro.",
-      "7cbfbf622f": "Tente novamente o espaço de trabalho flutuante ou feche e reabra-o.",
-      "1b3024bcd6": "O espaço de trabalho flutuante encontrou um erro.",
       "8d1e160ed1": "Tente novamente a barra lateral ou alterne de aba para recarregar esta área.",
       "ed6b168d00": "A barra lateral direita encontrou um erro.",
       "03a14f6b5b": "Tente novamente a página ou navegue para outra área do Orca.",
@@ -8984,9 +8975,6 @@
             "title": "Suspender agentes ociosos",
             "toggleLabel": "Alternar suspensão do agente"
           },
-          "ca2219fe5e": "Mostre um mascote no canto inferior direito. Use o menu do mascote na barra de status para trocá-lo, enviar uma imagem ou ocultá-lo.",
-          "dd6f0a1d45": "Bichinho",
-          "0e89a574ae": "Bichinho animado flutuante no canto inferior direito.",
           "nativeChat": {
             "resumeTitle": "Retomar agentes em execução ao reiniciar",
             "resumeCopy": "Retome os chats interrompidos ao reiniciar o Orca. Ao reiniciar este computador, reabra também os agentes de terminal compatíveis e peça aos que estavam trabalhando que continuem.",
@@ -15652,7 +15640,6 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Reiniciar o Orca",
-          "29c56f30ee": "Verificar Atualizações",
           "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
           "5f83d86d92": "Changelog",
@@ -15664,7 +15651,6 @@
           "4e8f5710d3": "Não foi possível reiniciar o Orca.",
           "5161eef55d": "Reiniciando o Orca…",
           "f8a2c91d4e": "Marcos",
-          "b7e4d2a19c": "Integração",
           "c4f8e1b72a": "X"
         },
         "AddRepoRemoteStep": {

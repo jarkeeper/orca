@@ -715,7 +715,6 @@
         "deleted": "Bu parola kasası silindi.",
         "encryptionUnavailable": "İşletim sistemi destekli şifreleme kullanılamıyor.",
         "saveFailed": "Parolalar kaydedilemedi: {{detail}}",
-        "storageNotReady": "Güvenli depolama hazır değil.",
         "unreadable": "Kayıtlı parolalar mevcut ancak okunamadı.",
         "unsealable": "Kayıtlı parolalar mevcut ancak bu cihazda şifresi çözülemedi."
       }
@@ -1128,11 +1127,9 @@
       "general": "Genel",
       "plugins": "Eklentiler",
       "agents": "Ajanlar",
-      "chatVoice": "Sohbet ve ses",
       "bots": "Botlar",
       "orchestration": "Orkestrasyon",
       "automations": "Otomasyonlar",
-      "browserComputerUse": "Tarayıcı ve bilgisayar kontrolü",
       "skillsMcp": "Beceriler ve MCP",
       "remoteHosts": "Uzak ana makineler",
       "mobile": "Mobil",
@@ -1145,7 +1142,9 @@
       "notifications": "Bildirimler",
       "keyboardShortcuts": "Klavye kısayolları",
       "privacySecurity": "Gizlilik ve güvenlik",
-      "usageAccounts": "Kullanım ve hesaplar"
+      "usageAccounts": "Kullanım ve hesaplar",
+      "chat": "Sohbet",
+      "browser": "Tarayıcı"
     },
     "chat": {
       "permissionsAgentsLink": "Ayarlar → Ajanlar",
@@ -2481,7 +2480,6 @@
       "pageTitle": "Botlar > {{name}}",
       "fileSaveFailed": "Dosya kaydedilemedi",
       "title": "Botlar",
-      "description": "Adı, hafızası ve otomasyonları olan yapay zekâ ekip arkadaşınız.",
       "slackConnected": "Bağlandı",
       "enable": "Botları etkinleştir",
       "enableDescription": "Yerel ve uzak botları gösterin; yerel botların mesaj almasına ve otomasyon çalıştırmasına izin verin. Kapatmak botları gizler, dosyaları, hafızayı ve sohbetleri korur.",
@@ -2508,7 +2506,6 @@
       },
       "noGitHubBots": "GitHub’da henüz bot yok",
       "connectorPeopleCount": "{{count}} kişinin erişimi var",
-      "whoCanAsk": "{{bot}} botuna kim soru sorabilir?",
       "addConnector": "Bağlayıcı ekle",
       "connectorRequests": "{{count}} istek",
       "connectorRequests_one": "{{count}} istek",
@@ -3457,8 +3454,6 @@
   "menu": {
     "checkForUpdates": "Güncellemeleri Kontrol Et...",
     "settings": "Ayarlar",
-    "exploreOrca": "Orca'yı Keşfet",
-    "gettingStarted": "Orca ile Başlarken",
     "reportCrash": "Çökme Bildir...",
     "file": "Dosya",
     "exit": "Çıkış",
@@ -3585,14 +3580,10 @@
   },
   "auto": {
     "App": {
-      "221a95ba38": "Başlangıç rehberini yeniden deneyin veya kapatıp uygulamada devam edin.",
-      "f02d37278a": "Başlangıç rehberinde bir hatayla karşılaşıldı.",
       "acd66311dc": "Yeniden denedikten sonra hâlâ tanılamaya ihtiyacınız varsa Yardım menüsünü kullanın.",
       "722d03aa62": "Çökme raporu penceresi bir hatayla karşılaştı.",
       "8a023cea1f": "Denetimlerini yeniden bağlamak için durum çubuğunu yeniden deneyin.",
       "2e8ff36f94": "Durum çubuğu bir hatayla karşılaştı.",
-      "7cbfbf622f": "Yüzen çalışma alanını yeniden deneyin veya kapatıp yeniden açın.",
-      "1b3024bcd6": "Yüzen çalışma alanı bir hatayla karşılaştı.",
       "8d1e160ed1": "Kenar çubuğunu yeniden deneyin veya bu yüzeyi yeniden yüklemek için sekme değiştirin.",
       "ed6b168d00": "Sağ kenar çubuğu bir hatayla karşılaştı.",
       "03a14f6b5b": "Sayfayı yeniden deneyin veya başka bir Orca yüzeyine geçin.",
@@ -9346,7 +9337,6 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Orca'yı Yeniden Başlat",
-          "29c56f30ee": "Güncellemeleri Kontrol Et",
           "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
           "5f83d86d92": "Değişiklik Günlüğü",
@@ -9358,7 +9348,6 @@
           "4e8f5710d3": "Orca yeniden başlatılamadı.",
           "5161eef55d": "Orca yeniden başlatılıyor…",
           "f8a2c91d4e": "Dönüm noktaları",
-          "b7e4d2a19c": "Başlangıç",
           "c4f8e1b72a": "X"
         },
         "SidebarToolbar": {
@@ -11025,9 +11014,6 @@
             "title": "Boştaki ajanları uyut",
             "toggleLabel": "Ajan uykusunu aç/kapat"
           },
-          "ca2219fe5e": "Sağ altta bir evcil hayvan gösterin. Değiştirmek, görsel yüklemek veya gizlemek için durum çubuğundaki evcil hayvan menüsünü kullanın.",
-          "dd6f0a1d45": "Evcil Hayvan",
-          "0e89a574ae": "Sağ alt köşede yüzen animasyonlu evcil hayvan.",
           "nativeChat": {
             "resumeTitle": "Yeniden başlatmada çalışan ajanları sürdür",
             "resumeCopy": "Orca yeniden başladığında kesintiye uğrayan sohbetleri sürdür. Bu bilgisayar yeniden başladığında desteklenen terminal ajanlarını da yeniden aç ve çalışmakta olanlardan devam etmelerini iste.",

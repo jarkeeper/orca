@@ -22,7 +22,7 @@ import { RuntimeClientError } from './runtime/connection/types'
 import { cliErrorExitCode } from './output/cli-exit-code'
 import { printHelp } from './discovery/help'
 import type { RuntimeClient } from './runtime/client'
-import { COMMAND_SPECS } from './specs'
+import { LITE_COMMAND_SPECS as COMMAND_SPECS } from './specs/lite'
 import { resolveOrchestrationCliExecutable } from './orchestration/recovery/orchestration-recovery-command'
 import { refuseConflictingSessionCallerFlags } from './orchestration/identity/session-caller-flags'
 import {

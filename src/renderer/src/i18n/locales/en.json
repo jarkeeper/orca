@@ -730,7 +730,6 @@
         "deleted": "This password vault was deleted.",
         "encryptionUnavailable": "OS-backed encryption is unavailable.",
         "saveFailed": "Could not save passwords: {{detail}}",
-        "storageNotReady": "Secure storage is not ready.",
         "unreadable": "Saved passwords exist but could not be read.",
         "unsealable": "Saved passwords exist but could not be decrypted on this device."
       }
@@ -2194,7 +2193,6 @@
       "pageTitle": "Bots > {{name}}",
       "fileSaveFailed": "Couldn't save the file",
       "title": "Bots",
-      "description": "Your AI teammate with a name, memory and automations.",
       "slackConnected": "Connected",
       "permissionDefaultShort": "Default",
       "permissionDefaultTooltip": "From Settings → Agents",
@@ -2233,7 +2231,6 @@
       },
       "noGitHubBots": "No bots on GitHub yet",
       "connectorPeopleCount": "{{count}} with access",
-      "whoCanAsk": "Who can ask {{bot}}",
       "addConnector": "Add a connector",
       "connectorRequests": "{{count}} requests",
       "connectorRequests_one": "{{count}} request",
@@ -3470,11 +3467,9 @@
       "general": "General",
       "plugins": "Plugins",
       "agents": "Agents",
-      "chatVoice": "Chat & voice",
       "bots": "Bots",
       "orchestration": "Orchestration",
       "automations": "Automations",
-      "browserComputerUse": "Browser & computer use",
       "skillsMcp": "Skills & MCP",
       "remoteHosts": "Remote hosts",
       "mobile": "Mobile",
@@ -3487,7 +3482,9 @@
       "notifications": "Notifications",
       "keyboardShortcuts": "Keyboard shortcuts",
       "privacySecurity": "Privacy & security",
-      "usageAccounts": "Usage & accounts"
+      "usageAccounts": "Usage & accounts",
+      "chat": "Chat",
+      "browser": "Browser"
     },
     "openIn": {
       "labelRequired": "Enter a menu label to save this app.",
@@ -3497,8 +3494,6 @@
   "menu": {
     "checkForUpdates": "Check for Updates...",
     "settings": "Settings",
-    "exploreOrca": "Explore Orca",
-    "gettingStarted": "Getting Started with Orca",
     "reportCrash": "Report Crash...",
     "file": "File",
     "exit": "Exit",
@@ -3625,14 +3620,10 @@
   },
   "auto": {
     "App": {
-      "221a95ba38": "Retry onboarding or close it and continue in the app.",
-      "f02d37278a": "Onboarding hit an error.",
       "acd66311dc": "Use the Help menu after retrying if you still need diagnostics.",
       "722d03aa62": "The crash report dialog hit an error.",
       "8a023cea1f": "Retry the status bar to remount its controls.",
       "2e8ff36f94": "The status bar hit an error.",
-      "7cbfbf622f": "Retry the floating workspace or close and reopen it.",
-      "1b3024bcd6": "The floating workspace hit an error.",
       "8d1e160ed1": "Retry the sidebar or switch tabs to reload this surface.",
       "ed6b168d00": "The right sidebar hit an error.",
       "03a14f6b5b": "Retry the page or navigate to another Orca surface.",
@@ -9411,7 +9402,6 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Restart Orca",
-          "29c56f30ee": "Check for Updates",
           "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
           "5f83d86d92": "Changelog",
@@ -9423,7 +9413,6 @@
           "4e8f5710d3": "Couldn't restart Orca.",
           "5161eef55d": "Restarting Orca…",
           "f8a2c91d4e": "Milestones",
-          "b7e4d2a19c": "Onboarding",
           "c4f8e1b72a": "X"
         },
         "SidebarToolbar": {
@@ -11084,9 +11073,6 @@
             "title": "Put idle agents to sleep",
             "toggleLabel": "Toggle agent sleep"
           },
-          "ca2219fe5e": "Show a pet in the bottom right. Use the status bar pet menu to change it, upload an image or hide it.",
-          "dd6f0a1d45": "Pet",
-          "0e89a574ae": "Floating animated pet in the bottom-right corner.",
           "nativeChat": {
             "resumeTitle": "Resume running agents on restart",
             "resumeCopy": "Continue interrupted chats when Orca restarts. After this computer reboots, also reopen supported terminal agents and ask those that were working to continue.",

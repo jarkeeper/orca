@@ -50,11 +50,9 @@
       "general": "通用",
       "plugins": "插件",
       "agents": "智能体",
-      "chatVoice": "聊天与语音",
       "bots": "机器人",
       "orchestration": "编排",
       "automations": "自动化",
-      "browserComputerUse": "浏览器与电脑操控",
       "skillsMcp": "技能与 MCP",
       "remoteHosts": "远程主机",
       "mobile": "移动端",
@@ -67,7 +65,9 @@
       "notifications": "通知",
       "keyboardShortcuts": "键盘快捷键",
       "privacySecurity": "隐私与安全",
-      "usageAccounts": "用量与账户"
+      "usageAccounts": "用量与账户",
+      "chat": "聊天",
+      "browser": "浏览器"
     },
     "chat": {
       "permissionsAgentsLink": "设置 → 智能体",
@@ -1395,7 +1395,6 @@
       "pageTitle": "Bots > {{name}}",
       "fileSaveFailed": "无法保存文件",
       "title": "Bots",
-      "description": "你的 AI 队友，拥有名字、记忆和自动化",
       "slackConnected": "已连接",
       "enable": "启用 bots",
       "enableDescription": "显示本地和远程 bots，并允许本地 bots 接收消息和运行自动化。关闭后隐藏 bots，但保留文件、记忆和聊天。",
@@ -1422,7 +1421,6 @@
       },
       "noGitHubBots": "GitHub 上还没有 bots",
       "connectorPeopleCount": "{{count}} 人有访问权限",
-      "whoCanAsk": "谁可以向 {{bot}} 提问",
       "addConnector": "添加连接器",
       "connectorRequests": "{{count}} 个请求",
       "connectorRequests_one": "{{count}} 个请求",
@@ -2379,8 +2377,6 @@
   "menu": {
     "checkForUpdates": "检查更新...",
     "settings": "设置",
-    "exploreOrca": "探索 Orca",
-    "gettingStarted": "Orca 入门",
     "reportCrash": "报告崩溃...",
     "file": "文件",
     "exit": "退出",
@@ -2507,14 +2503,10 @@
   },
   "auto": {
     "App": {
-      "221a95ba38": "重试入门引导，或关闭后继续使用应用",
-      "f02d37278a": "入门引导遇到错误",
       "acd66311dc": "如果你仍需要诊断，请在重试后使用“帮助”菜单",
       "722d03aa62": "崩溃报告对话框出现错误",
       "8a023cea1f": "重试状态栏以重新挂载其控件",
       "2e8ff36f94": "状态栏出现错误",
-      "7cbfbf622f": "重试浮动工作区或关闭并重新打开它",
-      "1b3024bcd6": "浮动工作区遇到错误",
       "8d1e160ed1": "重试侧边栏或切换标签页以重新加载此面板",
       "ed6b168d00": "右侧边栏出现错误",
       "03a14f6b5b": "重试此页面，或导航到其他 Orca 界面",
@@ -8218,7 +8210,6 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "重启 Orca",
-          "29c56f30ee": "检查更新",
           "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
           "5f83d86d92": "变更日志",
@@ -8230,7 +8221,6 @@
           "4e8f5710d3": "无法重新启动 Orca",
           "5161eef55d": "正在重启 Orca…",
           "f8a2c91d4e": "里程碑",
-          "b7e4d2a19c": "入门引导",
           "c4f8e1b72a": "X"
         },
         "SidebarToolbar": {
@@ -9905,9 +9895,6 @@
           "515baa0f5c": "屏幕录制"
         },
         "ExperimentalPane": {
-          "ca2219fe5e": "在右下角显示宠物。可通过状态栏宠物菜单更换、上传图片或隐藏。",
-          "dd6f0a1d45": "宠物",
-          "0e89a574ae": "右下角漂浮的动画宠物",
           "agentHibernation": {
             "copy": "在空闲一段时间后停止后台智能体终端。重新打开可恢复受支持的会话。Orca 启动的智能体保留启动选项，其他智能体可能使用当前默认值。实验性功能。",
             "description": "在空闲一段时间后停止后台智能体终端。重新打开可恢复受支持的会话。",
@@ -26066,7 +26053,6 @@
         "deleted": "此密码库已删除。",
         "encryptionUnavailable": "系统级加密不可用。",
         "saveFailed": "无法保存密码：{{detail}}",
-        "storageNotReady": "安全存储尚未就绪。",
         "unreadable": "存在已保存的密码，但无法读取。",
         "unsealable": "存在已保存的密码，但无法在此设备上解密。"
       }

@@ -343,7 +343,6 @@
         "deleted": "Ce coffre-fort de mots de passe a été supprimé.",
         "encryptionUnavailable": "Le chiffrement natif du système est indisponible.",
         "saveFailed": "Impossible d'enregistrer les mots de passe : {{detail}}",
-        "storageNotReady": "Le stockage sécurisé n'est pas prêt.",
         "unreadable": "Des mots de passe enregistrés existent mais n'ont pas pu être lus.",
         "unsealable": "Des mots de passe enregistrés existent mais n'ont pas pu être déchiffrés sur cet appareil."
       }
@@ -706,11 +705,9 @@
       "general": "Général",
       "plugins": "Plugins",
       "agents": "Agents",
-      "chatVoice": "Chat et voix",
       "bots": "Bots",
       "orchestration": "Orchestration",
       "automations": "Automatisations",
-      "browserComputerUse": "Navigateur et contrôle de l’ordinateur",
       "skillsMcp": "Compétences et MCP",
       "remoteHosts": "Hôtes distants",
       "mobile": "Mobile",
@@ -723,7 +720,9 @@
       "notifications": "Notifications",
       "keyboardShortcuts": "Raccourcis clavier",
       "privacySecurity": "Confidentialité et sécurité",
-      "usageAccounts": "Utilisation et comptes"
+      "usageAccounts": "Utilisation et comptes",
+      "chat": "Chat",
+      "browser": "Navigateur"
     },
     "chat": {
       "permissionsAgentsLink": "Paramètres → Agents",
@@ -1973,7 +1972,6 @@
       "pageTitle": "Bots > {{name}}",
       "fileSaveFailed": "Impossible d'enregistrer le fichier",
       "title": "Bots",
-      "description": "Votre coéquipier IA avec un nom, une mémoire et des automatisations.",
       "slackConnected": "Connecté",
       "enable": "Activer les bots",
       "enableDescription": "Affichez les bots locaux et distants et autorisez les bots locaux à recevoir des messages et à exécuter des automatisations. Désactiver masque les bots mais conserve fichiers, mémoire et chats.",
@@ -2000,7 +1998,6 @@
       },
       "noGitHubBots": "Aucun bot sur GitHub pour l'instant",
       "connectorPeopleCount": "{{count}} avec accès",
-      "whoCanAsk": "Qui peut solliciter {{bot}}",
       "addConnector": "Ajouter un connecteur",
       "connectorRequests": "{{count}} demandes",
       "connectorRequests_one": "{{count}} demande",
@@ -3088,8 +3085,6 @@
   "menu": {
     "checkForUpdates": "Rechercher les mises à jour...",
     "settings": "Paramètres",
-    "exploreOrca": "Découvrir Orca",
-    "gettingStarted": "Premiers pas avec Orca",
     "reportCrash": "Signaler un plantage...",
     "file": "Fichier",
     "exit": "Quitter",
@@ -3217,14 +3212,10 @@
   },
   "auto": {
     "App": {
-      "221a95ba38": "Relancez l'onboarding, ou fermez-le et continuez dans l'app.",
-      "f02d37278a": "Une erreur est survenue dans l'onboarding.",
       "acd66311dc": "Utilisez le menu Aide après avoir réessayé si vous avez toujours besoin d'un diagnostic.",
       "722d03aa62": "La boîte de dialogue de rapport de plantage a rencontré une erreur.",
       "8a023cea1f": "Réessayez la barre d'état pour remonter ses contrôles.",
       "2e8ff36f94": "La barre d'état a rencontré une erreur.",
-      "7cbfbf622f": "Réessayez l'espace de travail flottant, ou fermez-le et rouvrez-le.",
-      "1b3024bcd6": "L'espace de travail flottant a rencontré une erreur.",
       "8d1e160ed1": "Réessayez la barre latérale ou changez d'onglet pour recharger cette vue.",
       "ed6b168d00": "La barre latérale droite a rencontré une erreur.",
       "03a14f6b5b": "Réessayez la page ou naviguez vers une autre vue Orca.",
@@ -9109,7 +9100,6 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Redémarrer Orca",
-          "29c56f30ee": "Rechercher des mises à jour",
           "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
           "5f83d86d92": "Journal des modifications",
@@ -9121,7 +9111,6 @@
           "4e8f5710d3": "Impossible de redémarrer Orca.",
           "5161eef55d": "Redémarrage d'Orca…",
           "f8a2c91d4e": "Jalons",
-          "b7e4d2a19c": "Prise en main",
           "c4f8e1b72a": "X"
         },
         "SidebarToolbar": {
@@ -10805,9 +10794,6 @@
             "title": "Mettre les agents inactifs en veille",
             "toggleLabel": "Activer la mise en veille des agents"
           },
-          "ca2219fe5e": "Affichez un compagnon en bas à droite. Utilisez son menu dans la barre d’état pour le changer, importer une image ou le masquer.",
-          "dd6f0a1d45": "Compagnon",
-          "0e89a574ae": "Compagnon animé flottant dans le coin inférieur droit.",
           "nativeChat": {
             "shellEnvNamesLabel": "Variables à transmettre depuis votre shell",
             "shellEnvNamePlaceholder": "Nom de la variable",

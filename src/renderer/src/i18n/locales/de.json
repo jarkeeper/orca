@@ -715,7 +715,6 @@
         "deleted": "Dieser Passwort-Tresor wurde gelöscht.",
         "encryptionUnavailable": "Betriebssystemgestützte Verschlüsselung ist nicht verfügbar.",
         "saveFailed": "Passwörter konnten nicht gespeichert werden: {{detail}}",
-        "storageNotReady": "Der sichere Speicher ist nicht bereit.",
         "unreadable": "Gespeicherte Passwörter sind vorhanden, konnten aber nicht gelesen werden.",
         "unsealable": "Gespeicherte Passwörter sind vorhanden, konnten aber auf diesem Gerät nicht entschlüsselt werden."
       }
@@ -1128,11 +1127,9 @@
       "general": "Allgemein",
       "plugins": "Plugins",
       "agents": "Agenten",
-      "chatVoice": "Chat und Sprache",
       "bots": "Bots",
       "orchestration": "Orchestrierung",
       "automations": "Automatisierungen",
-      "browserComputerUse": "Browser und Computersteuerung",
       "skillsMcp": "Skills und MCP",
       "remoteHosts": "Remote-Hosts",
       "mobile": "Mobilgeräte",
@@ -1145,7 +1142,9 @@
       "notifications": "Benachrichtigungen",
       "keyboardShortcuts": "Tastenkürzel",
       "privacySecurity": "Datenschutz und Sicherheit",
-      "usageAccounts": "Nutzung und Konten"
+      "usageAccounts": "Nutzung und Konten",
+      "chat": "Chat",
+      "browser": "Browser"
     },
     "chat": {
       "permissionsAgentsLink": "Einstellungen → Agenten",
@@ -2395,7 +2394,6 @@
       "pageTitle": "Bots > {{name}}",
       "fileSaveFailed": "Die Datei konnte nicht gespeichert werden",
       "title": "Bots",
-      "description": "Dein KI-Teammitglied mit Namen, Gedächtnis und Automatisierungen.",
       "slackConnected": "Verbunden",
       "enable": "Bots aktivieren",
       "enableDescription": "Lokale und entfernte Bots anzeigen und lokalen Bots erlauben, Nachrichten zu empfangen und Automatisierungen auszuführen. Beim Deaktivieren werden Bots ausgeblendet; Dateien, Gedächtnis und Chats bleiben erhalten.",
@@ -2422,7 +2420,6 @@
       },
       "noGitHubBots": "Noch keine Bots auf GitHub",
       "connectorPeopleCount": "{{count}} mit Zugriff",
-      "whoCanAsk": "Wer {{bot}} fragen darf",
       "addConnector": "Konnektor hinzufügen",
       "connectorRequests": "{{count}} Anfragen",
       "connectorRequests_one": "{{count}} Anfrage",
@@ -3457,8 +3454,6 @@
   "menu": {
     "checkForUpdates": "Nach Updates suchen…",
     "settings": "Einstellungen",
-    "exploreOrca": "Orca erkunden",
-    "gettingStarted": "Erste Schritte mit Orca",
     "reportCrash": "Absturz melden…",
     "file": "Datei",
     "exit": "Beenden",
@@ -3585,14 +3580,10 @@
   },
   "auto": {
     "App": {
-      "221a95ba38": "Die Einführung erneut versuchen oder schließen und in der App fortfahren.",
-      "f02d37278a": "In der Einführung ist ein Fehler aufgetreten.",
       "acd66311dc": "Falls nach dem erneuten Versuch weiterhin Diagnosedaten benötigt werden, das Hilfemenü verwenden.",
       "722d03aa62": "Im Dialog für Absturzberichte ist ein Fehler aufgetreten.",
       "8a023cea1f": "Die Statusleiste erneut laden, um ihre Bedienelemente neu einzubinden.",
       "2e8ff36f94": "In der Statusleiste ist ein Fehler aufgetreten.",
-      "7cbfbf622f": "Den schwebenden Arbeitsbereich erneut laden oder schließen und wieder öffnen.",
-      "1b3024bcd6": "Im schwebenden Arbeitsbereich ist ein Fehler aufgetreten.",
       "8d1e160ed1": "Die Seitenleiste erneut laden oder den Tab wechseln, um diese Ansicht neu zu laden.",
       "ed6b168d00": "In der rechten Seitenleiste ist ein Fehler aufgetreten.",
       "03a14f6b5b": "Die Seite erneut laden oder einen anderen Bereich von Orca öffnen.",
@@ -9348,7 +9339,6 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Orca neu starten",
-          "29c56f30ee": "Nach Updates suchen",
           "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
           "5f83d86d92": "Änderungsprotokoll",
@@ -9360,7 +9350,6 @@
           "4e8f5710d3": "Orca konnte nicht neu gestartet werden.",
           "5161eef55d": "Orca wird neu gestartet…",
           "f8a2c91d4e": "Meilensteine",
-          "b7e4d2a19c": "Einstieg",
           "c4f8e1b72a": "X"
         },
         "SidebarToolbar": {
@@ -11019,9 +11008,6 @@
             "title": "Inaktive Agenten in den Ruhezustand versetzen",
             "toggleLabel": "Agenten-Ruhezustand umschalten"
           },
-          "ca2219fe5e": "Ein Haustier unten rechts anzeigen. Im Haustiermenü der Statusleiste ändern, ein Bild hochladen oder es ausblenden.",
-          "dd6f0a1d45": "Haustier",
-          "0e89a574ae": "Schwebendes animiertes Haustier unten rechts.",
           "nativeChat": {
             "resumeTitle": "Laufende Agenten nach Neustart fortsetzen",
             "resumeCopy": "Unterbrochene Chats beim Neustart von Orca fortsetzen. Nach einem Neustart dieses Computers auch unterstützte Terminal-Agenten wieder öffnen und zuvor arbeitende Agenten zum Fortfahren auffordern.",

@@ -716,7 +716,6 @@
         "deleted": "此密碼保險庫已刪除。",
         "encryptionUnavailable": "無法使用作業系統支援的加密功能。",
         "saveFailed": "無法儲存密碼：{{detail}}",
-        "storageNotReady": "安全儲存空間尚未就緒。",
         "unreadable": "有已儲存的密碼，但無法讀取。",
         "unsealable": "有已儲存的密碼，但無法在此裝置上解密。"
       }
@@ -1141,11 +1140,9 @@
       "general": "一般",
       "plugins": "外掛",
       "agents": "代理程式",
-      "chatVoice": "聊天與語音",
       "bots": "Bots",
       "orchestration": "編排",
       "automations": "自動化",
-      "browserComputerUse": "瀏覽器與電腦操控",
       "skillsMcp": "技能與 MCP",
       "remoteHosts": "遠端主機",
       "mobile": "行動裝置",
@@ -1158,7 +1155,9 @@
       "notifications": "通知",
       "keyboardShortcuts": "鍵盤快速鍵",
       "privacySecurity": "隱私權與安全性",
-      "usageAccounts": "用量與帳戶"
+      "usageAccounts": "用量與帳戶",
+      "chat": "聊天",
+      "browser": "瀏覽器"
     },
     "chat": {
       "permissionsAgentsLink": "設定 → 代理程式",
@@ -2082,7 +2081,6 @@
       "pageTitle": "Bots > {{name}}",
       "fileSaveFailed": "無法儲存檔案",
       "title": "Bots",
-      "description": "你的 AI 隊友，有名字、有記憶，也有自動化。",
       "slackConnected": "已連線",
       "enable": "啟用 Bots",
       "enableDescription": "顯示本機與遠端 bots，並讓本機 bots 接收訊息及執行自動化。關閉後會隱藏 bots，但保留檔案、記憶與聊天。",
@@ -2321,7 +2319,6 @@
         "noSkillsMatch": "沒有相符的技能",
         "showLess": "收合"
       },
-      "whoCanAsk": "誰可以向 {{bot}} 提問",
       "addConnector": "新增連接器",
       "connectorRequests": "{{count}} 個請求",
       "connectorRequests_other": "{{count}} 個請求",
@@ -3474,8 +3471,6 @@
   "menu": {
     "checkForUpdates": "檢查更新...",
     "settings": "設定",
-    "exploreOrca": "探索 Orca",
-    "gettingStarted": "Orca 入門",
     "reportCrash": "傳送當機報告...",
     "file": "檔案",
     "exit": "結束",
@@ -3602,14 +3597,10 @@
   },
   "auto": {
     "App": {
-      "221a95ba38": "重試入門引導，或關閉後繼續使用應用程式。",
-      "f02d37278a": "入門引導遇到錯誤。",
       "acd66311dc": "如果你仍需要診斷，請在重試後使用「說明」選單。",
       "722d03aa62": "當機報告對話方塊出現錯誤。",
       "8a023cea1f": "重試狀態列以重新掛載其控制項。",
       "2e8ff36f94": "狀態列出現錯誤。",
-      "7cbfbf622f": "重試浮動工作區或關閉並重新開啟它。",
-      "1b3024bcd6": "浮動工作區遇到錯誤。",
       "8d1e160ed1": "重試側邊欄或切換分頁以重新載入此面板。",
       "ed6b168d00": "右側邊欄出現錯誤。",
       "03a14f6b5b": "重試此頁面，或導覽到其他 Orca 介面。",
@@ -9386,7 +9377,6 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "重新啟動 Orca",
-          "29c56f30ee": "檢查更新",
           "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
           "5f83d86d92": "變更日誌",
@@ -9398,7 +9388,6 @@
           "4e8f5710d3": "無法重新啟動 Orca。",
           "5161eef55d": "正在重新啟動 Orca…",
           "f8a2c91d4e": "里程碑",
-          "b7e4d2a19c": "入門引導",
           "c4f8e1b72a": "X"
         },
         "SidebarToolbar": {
@@ -11057,9 +11046,6 @@
             "title": "讓閒置代理程式進入休眠",
             "toggleLabel": "切換代理程式休眠"
           },
-          "ca2219fe5e": "在右下角顯示寵物。可從狀態列寵物選單更換、上傳圖片或隱藏。",
-          "dd6f0a1d45": "寵物",
-          "0e89a574ae": "右下角漂浮的動畫寵物。",
           "nativeChat": {
             "resumeTitle": "重新啟動後恢復執行中的代理程式",
             "resumeCopy": "Orca 重新啟動時會恢復中斷的聊天。這部電腦重新啟動後，也會重新開啟支援的終端機代理程式，並要求當時正在工作的代理程式繼續執行任務。",

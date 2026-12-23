@@ -1,5 +1,5 @@
 import type { CommandHandler } from '../dispatch/dispatch'
-import { COMMAND_SPECS } from '../specs/index'
+import { LITE_COMMAND_SPECS as COMMAND_SPECS } from '../specs/lite'
 import { buildAgentContext, formatAgentContextSummary } from './agent-context'
 
 export const INTROSPECTION_HANDLERS: Record<string, CommandHandler> = {

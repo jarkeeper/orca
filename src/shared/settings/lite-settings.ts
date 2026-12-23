@@ -21,8 +21,8 @@ export function filterLiteSettingsUpdate(
   updates: Partial<GlobalSettings>
 ): Partial<GlobalSettings> {
   const allowed = { ...updates }
-  for (const key of Object.keys(liteSettings) as (keyof GlobalSettings)[]) {
-    delete allowed[key]
+  for (const key of Object.keys(liteSettings)) {
+    Reflect.deleteProperty(allowed, key)
   }
   if (allowed.voice) {
     allowed.voice = { ...allowed.voice, enabled: false }

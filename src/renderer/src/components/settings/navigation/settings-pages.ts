@@ -66,7 +66,7 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
   {
     id: 'chat-voice',
     group: 'agents',
-    titleKey: 'settings.pages.liteChat',
+    titleKey: 'settings.pages.chat',
     titleDefault: 'Chat',
     members: ['chat', 'voice']
   },
@@ -87,7 +87,7 @@ export const SETTINGS_PAGES: readonly SettingsPageDefinition[] = [
   {
     id: 'browser-computer-use',
     group: 'agents',
-    titleKey: 'settings.pages.liteBrowser',
+    titleKey: 'settings.pages.browser',
     titleDefault: 'Browser',
     members: ['browser', 'computer-use']
   },
