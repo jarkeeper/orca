@@ -1,3 +1,4 @@
+import { registerJarClient } from './jar/client'
 import { app, clipboard, dialog, ipcMain } from 'electron'
 import { isRoutedOrcaDeepLink } from './startup/open-routing/orca-deep-link-url'
 import { createMacAppActivationHandler } from './window/activation/macos-app-activation'
@@ -91,6 +92,9 @@ if (process.platform === 'linux') {
 }
 
 setMainWindowOpener(openMainWindow)
+if (process.platform === 'darwin') {
+  registerJarClient()
+}
 setBackgroundWindowOpener(() => requestDesktopActivation([BACKGROUND_OPEN_ARG]))
 ipcMain.handle('ui:consumePendingOpenMobilePairing', (e) =>
   consumePendingOpenMobilePairing(e.sender.id)

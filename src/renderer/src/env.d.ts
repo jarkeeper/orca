@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 
+import type { JarBridge } from './components/jar/bridge'
 import type { PaneManager } from '@/lib/pane-manager/pane-manager'
 import type { OnboardingFeatureSetupDeps } from '@/components/onboarding/onboarding-feature-setup'
 import type { editor, languages } from 'monaco-editor'
@@ -148,6 +149,7 @@ declare global {
     | undefined
   // oxlint-disable-next-line typescript-eslint/consistent-type-definitions -- declaration merging requires interface
   interface Window {
+    jar?: JarBridge
     __paneManagers?: Map<string, PaneManager>
     __onboardingFeatureSetupDeps?: OnboardingFeatureSetupDeps
     __terminalParkingDebug?: {

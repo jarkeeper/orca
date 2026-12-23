@@ -1,0 +1,17 @@
+[Unit]
+Description=Jar Core
+After=network.target
+[Service]
+User=jar-core
+WorkingDirectory=/var/lib/jar-core
+ExecStart=/usr/local/bin/jar-core
+Restart=on-failure
+RestartSec=3
+UMask=0077
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+NoNewPrivileges=true
+ReadWritePaths=/var/lib/jar-core
+[Install]
+WantedBy=multi-user.target

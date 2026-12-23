@@ -3,6 +3,7 @@ const {
   existsSync,
   lstatSync,
   readdirSync,
+  renameSync,
   readFileSync,
   rmSync,
   writeFileSync
@@ -193,6 +194,32 @@ const extraMetadata = buildElectronBuilderExtraMetadata({
 // Separate dev-channel repos: 24 hourly tags/day would evict stable/RC from the ten-entry release feed; isolate adhoc from hourly subscribers too.
 const devChannelRepo = isHourlyChannel ? 'orca-hourly' : isAdhocChannel ? 'orca-adhoc' : null
 const lite = process.platform === 'darwin' && !isWindowsBuild
+// Electron resolves its helpers from CFBundleName, which also identifies the existing Keychain.
+const liteBundleName = 'Orca Lite'
+function alignMacHelperNames(resourcesDir, productName) {
+  const frameworks = join(resourcesDir, '..', 'Frameworks')
+  for (const entry of readdirSync(frameworks, { withFileTypes: true })) {
+    if (
+      !entry.isDirectory() ||
+      !entry.name.startsWith(`${productName} Helper`) ||
+      !entry.name.endsWith('.app')
+    ) {
+      continue
+    }
+    const current = entry.name.slice(0, -4)
+    const expected = `${liteBundleName}${current.slice(productName.length)}`
+    const contents = join(frameworks, entry.name, 'Contents')
+    renameSync(join(contents, 'MacOS', current), join(contents, 'MacOS', expected))
+    execFileSync('/usr/bin/plutil', [
+      '-replace',
+      'CFBundleExecutable',
+      '-string',
+      expected,
+      join(contents, 'Info.plist')
+    ])
+    renameSync(join(frameworks, entry.name), join(frameworks, `${expected}.app`))
+  }
+}
 const appId = lite ? 'com.jarkeeper.orcalite' : 'com.stablyai.orca'
 const featureWallResources = {
   from: 'resources/onboarding/feature-wall',
@@ -344,9 +371,9 @@ const ORCA_MAC_TEAM_ID = '6CX3WHS9HZ'
 /** @type {import('electron-builder').Configuration} */
 module.exports = {
   appId,
-  productName: lite ? 'Orca Lite' : 'Orca',
+  productName: lite ? 'Jar' : 'Orca',
   protocols: lite
-    ? [{ name: 'Orca Lite', schemes: ['orca-lite'] }]
+    ? [{ name: 'Jar', schemes: ['orca-lite'] }]
     : [{ name: 'Orca', schemes: ['orca'] }],
   releaseInfo: createUpdateManifestReleaseInfo(),
   toolsets: { appimage: '1.0.3' },
@@ -375,6 +402,8 @@ module.exports = {
     '!config{,/**/*}',
     // Cloud services deploy separately; their sources are not desktop runtime resources.
     '!cloud{,/**/*}',
+    '!server{,/**/*}',
+    '!deploy{,/**/*}',
     // Release archives and other build staging are not runtime resources.
     '!.build{,/**/*}',
     // Worktree-local build, typecheck, test, and lint caches are development inputs.
@@ -649,6 +678,9 @@ module.exports = {
         join(context.appOutDir, `${context.packager.appInfo.productFilename}.app`),
         context.packager.appInfo.productFilename
       )
+      if (lite) {
+        alignMacHelperNames(resourcesDir, context.packager.appInfo.productFilename)
+      }
       // Before signing, so the signature seals the rewritten executable.
       giveMacExecutableUniqueUuid(
         join(
@@ -1022,13 +1054,17 @@ module.exports = {
       '/Contents/MacOS/orca-(notification-status|keyboard-layout|process-footprint|socket-owner|provider-exec|process-query)$',
       ...macTerminalHostSignIgnore
     ],
-    extendInfo: macUsageDescriptions,
+    extendInfo: {
+      ...macUsageDescriptions,
+      ...(lite ? { CFBundleName: liteBundleName, CFBundleDisplayName: 'Jar' } : {})
+    },
     // Local macOS builds need no release credentials; hardening/notarization stay on explicit release paths.
     hardenedRuntime: isMacRelease,
     // Dev notarization preserves TCC identifier/team identity across cdhash changes; unticketed hourly updates otherwise lose folder grants with EPERM and no prompt.
     notarize: isMacRelease,
     extraResources: [
       ...commonExtraResources,
+      { from: 'server/target/jar-hosts', to: 'jar-hosts' },
       { from: '.build/oh-my-zsh.tar.gz', to: 'oh-my-zsh.tar.gz' },
       worktreeCowCloneExtraResource,
       ...createPlatformRustHelperResources('darwin'),

@@ -258,3 +258,27 @@ if (process.platform === 'darwin') {
     on: (channel, listener) => ipcRenderer.on(channel, (_event, payload) => listener(payload))
   })
 }
+
+if (
+  process.platform === 'darwin' &&
+  process.contextIsolated &&
+  typeof location !== 'undefined' &&
+  location.protocol === 'file:' &&
+  location.pathname.endsWith('/index.html') &&
+  process.isMainFrame
+) {
+  contextBridge.exposeInMainWorld('jar', {
+    call: (meta: unknown, bytes?: Uint8Array) => ipcRenderer.invoke('jar:call', meta, bytes),
+    listen: (callback: (meta: unknown, bytes?: Uint8Array) => void) => {
+      const handler = (
+        _event: Electron.IpcRendererEvent,
+        meta: unknown,
+        bytes?: Uint8Array
+      ): void => callback(meta, bytes)
+      ipcRenderer.on('jar:event', handler)
+      return () => {
+        ipcRenderer.off('jar:event', handler)
+      }
+    }
+  })
+}

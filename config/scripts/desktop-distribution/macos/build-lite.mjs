@@ -5,13 +5,13 @@ import { join, resolve } from 'node:path'
 import { buildMacLocalElectronBuilderArgs, getLocalBuildIdentity } from './build-mac-local.mjs'
 
 if (process.platform !== 'darwin' || process.arch !== 'arm64') {
-  throw new Error('Orca Lite requires an Apple Silicon Mac to package.')
+  throw new Error('Jar requires an Apple Silicon Mac to package.')
 }
 
-const version = '0.2.2'
+const version = '0.3.0'
 const output = resolve('dist/lite')
-const app = join(output, 'mac-arm64', 'Orca Lite.app')
-const filename = `Orca-Lite-${version}-arm64.dmg`
+const app = join(output, 'mac-arm64', 'Jar.app')
+const filename = `Jar-${version}-arm64.dmg`
 const dmg = join(output, filename)
 const run = (command, args, env = process.env) =>
   execFileSync(command, args, { stdio: 'inherit', env })
@@ -32,19 +32,9 @@ run('codesign', ['--force', '--deep', '--sign', '-', app])
 run('codesign', ['--verify', '--deep', '--strict', app])
 const stage = mkdtempSync(join(output, 'image-'))
 try {
-  run('ditto', [app, join(stage, 'Orca Lite.app')])
+  run('ditto', [app, join(stage, 'Jar.app')])
   symlinkSync('/Applications', join(stage, 'Applications'))
-  run('hdiutil', [
-    'create',
-    '-ov',
-    '-volname',
-    'Orca Lite',
-    '-format',
-    'ULFO',
-    '-srcfolder',
-    stage,
-    dmg
-  ])
+  run('hdiutil', ['create', '-ov', '-volname', 'Jar', '-format', 'ULFO', '-srcfolder', stage, dmg])
 } finally {
   rmSync(stage, { recursive: true, force: true })
 }

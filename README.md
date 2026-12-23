@@ -1,24 +1,24 @@
-# <img src="resources/icon.png" width="40" alt="" /> Orca Lite
+# <img src="resources/icon.png" width="40" alt="" /> Jar
 
-Orca Lite is an Apple Silicon Mac app for running coding agents in parallel. Open a folder or Git repository, split terminals, and review changes in the file explorer. Use Chat and Tasks alongside your terminals, or connect to an existing machine over SSH.
+Jar 0.3.0 is the new name for Orca Lite on Apple Silicon. Group remote workers by project, reconnect to persistent tmux terminals and monitor CPU, memory and disk usage. See the [setup and operations guide](deploy/jar/README.md) for pairing, enrollment and Linux build prerequisites.
 
-[Download v0.2.2 for Apple Silicon](https://github.com/jarkeeper/orca/releases/download/lite-v0.2.2/Orca-Lite-0.2.2-arm64.dmg) · [SHA-256 checksums](https://github.com/jarkeeper/orca/releases/download/lite-v0.2.2/SHA256SUMS.txt) · [Release notes](https://github.com/jarkeeper/orca/releases/tag/lite-v0.2.2)
+[Download Jar 0.3.0](https://github.com/jarkeeper/orca/releases/download/lite-v0.3.0/Jar-0.3.0-arm64.dmg) · [SHA-256 checksum](https://github.com/jarkeeper/orca/releases/download/lite-v0.3.0/SHA256SUMS.txt) · [Previous Orca Lite release](https://github.com/jarkeeper/orca/releases/tag/lite-v0.2.2)
 
 ## Install on macOS
 
 1. Save the disk image and checksum file in the same folder. In Terminal, switch to that folder and run `shasum -a 256 -c SHA256SUMS.txt`. Continue only if the result says `OK`.
-2. Quit any running copy of Orca Lite. Open the disk image and drag **Orca Lite** into **Applications**. Replace the previous Lite app if prompted.
-3. Open Orca Lite from Applications. This build is ad hoc signed and has no Apple notarization. If macOS blocks it, review [Apple’s guidance on opening downloaded apps](https://support.apple.com/en-us/102445) before deciding whether to proceed.
+2. Quit Orca Lite and Jar. Open the disk image and drag **Jar** into **Applications**. The apps share a profile. Back up important work before upgrading.
+3. Open Jar from Applications. This build is ad hoc signed and has no Apple notarization. If macOS blocks it, review [Apple’s guidance on opening downloaded apps](https://support.apple.com/en-us/102445) before deciding whether to proceed.
 
-Install Lite updates manually. Lite uses a separate profile from upstream Orca. Back up important work before upgrading.
+Remote workers require a paired Mac and an authorized account. The installer includes no credentials. Choose **Local workspaces** for the existing Orca Lite tools without signing in. Install updates manually.
 
-## Monitor agents
+## Monitor local agents
 
 Choose **Home** on the left rail for live agent status and local CPU and memory usage. **Usage** shows activity and provider statistics. Choose **Workspaces** to return to your terminals.
 
 On macOS, Lite checks for CLI updates at startup and hourly. It updates supported, user-owned standalone installations of Claude Code, Codex and OpenCode between sessions. Custom commands, managed packages and installations requiring administrator access stay manual. Use **Settings → Agents** to turn off CLI updates.
 
-## Start a workspace
+## Start a local workspace
 
 - Choose **Add project**, select a folder or repository, and open a terminal. Run an agent CLI you have already installed and authenticated, such as `codex` or `claude`.
 - Use **Settings → Agents** for agent accounts, Chat, MCP servers, and notifications. **Projects & Git** holds Tasks and integrations.

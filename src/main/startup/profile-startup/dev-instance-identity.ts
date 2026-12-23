@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import path from 'node:path'
 import type { AppIdentity } from '../../../shared/app-lifecycle/identity/app-identity'
 
-const BASE_APP_NAME = process.platform === 'darwin' ? 'Orca Lite' : 'Orca'
+const BASE_APP_NAME = process.platform === 'darwin' ? 'Jar' : 'Orca'
 const BASE_APP_USER_MODEL_ID =
   process.platform === 'darwin' ? 'com.jarkeeper.orcalite' : 'com.stablyai.orca'
 const MAX_LABEL_LENGTH = 80

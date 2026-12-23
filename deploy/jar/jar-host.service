@@ -1,0 +1,16 @@
+[Unit]
+Description=Jar Host
+After=network.target
+
+[Service]
+WorkingDirectory=%h/.local/share/jar-host
+ExecStart=%h/.local/bin/jar-host
+Environment=SHELL=/usr/bin/zsh
+Restart=always
+RestartSec=5
+UMask=0077
+# The independent tmux server must outlive the tunnel process.
+KillMode=process
+
+[Install]
+WantedBy=default.target
