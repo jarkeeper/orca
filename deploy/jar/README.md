@@ -37,8 +37,12 @@ its access to Core. The operator can stop the remaining user service with
   private `/var/lib/jar-core` directory owned by `jar-core`.
 - Core reads the Argon2id hash in `owner` and the paired P-256 public key
   in `device`. The `jar-core hash` command reads a password from standard
-  input. Keep the Mac’s private key outside source control. Jar imports it
-  from `~/.config/jar-admin/client.key` into encrypted profile storage.
+  input. Keep the Mac’s private key outside source control. Existing encrypted profiles
+  still require Keychain access. For a newly paired Mac, Jar reads the
+  provisioned P-256 key from `~/.config/jar-admin/client.key` in place.
+  Keep the directory private (mode 700) and the key owner-only (mode 600).
+  Both must belong to the signed-in Mac user. Keep this file in place
+  across upgrades. Jar never installs a pairing key from the disk image.
   Restart Core after changing credentials to disconnect existing clients.
 - Keep the DNS record proxied. Allow the published Cloudflare ranges on
   ports 80 and 443 and a trusted admin address on port 22. Review these

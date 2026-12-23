@@ -1,7 +1,7 @@
 import { app, dialog, ipcMain } from 'electron'
 import { guardedSafeStorage as safeStorage } from '../host/safe-storage-availability'
-import { readFile, writeFile, unlink } from 'node:fs/promises'
 import { join } from 'node:path'
+import { loadPairingKey } from './pairing-key'
 import { homedir } from 'node:os'
 import { sign } from 'node:crypto'
 import { WebSocket } from 'ws'
@@ -24,35 +24,6 @@ function send(m: Meta, b?: Uint8Array): void {
   }
   socket.send(Buffer.concat([Buffer.from(`${JSON.stringify(m)}\n`), b || Buffer.alloc(0)]))
 }
-async function deviceKey(): Promise<string> {
-  const path = join(app.getPath('userData'), 'jar-device.key')
-  const bootstrap = join(homedir(), '.config/jar-admin/client.key')
-  if (!(await safeStorage.isAsyncEncryptionAvailable())) {
-    throw new Error('Unlock your Mac Keychain first.')
-  }
-  try {
-    return (await safeStorage.decryptStringAsync(await readFile(path))).result
-  } catch (e) {
-    if (!(e instanceof Error) || !('code' in e) || e.code !== 'ENOENT') {
-      throw e
-    }
-  }
-  const pem = await readFile(bootstrap, 'utf8').catch(() => {
-    throw new Error('This Mac needs a Jar pairing key.')
-  })
-  const encrypted = await safeStorage.encryptStringAsync(pem)
-  if ((await safeStorage.decryptStringAsync(encrypted)).result !== pem) {
-    throw new Error('Could not verify the Jar pairing key.')
-  }
-  await writeFile(path, encrypted, { flag: 'wx', mode: 0o600 })
-  if (
-    !app.commandLine.hasSwitch('use-mock-keychain') &&
-    !app.commandLine.hasSwitch('user-data-dir')
-  ) {
-    await unlink(bootstrap)
-  }
-  return pem
-}
 function logout(): void {
   authenticated = false
   selectedKey = undefined
@@ -64,7 +35,9 @@ function logout(): void {
 async function login(password: string): Promise<void> {
   logout()
   const session = generation
-  const key = await deviceKey()
+  const key = await loadPairingKey(app.getPath('userData'), homedir(), (cipher) =>
+    safeStorage.decryptStringAsync(cipher)
+  )
   let attempts = 0
   function dial(): void {
     if (generation !== session) {

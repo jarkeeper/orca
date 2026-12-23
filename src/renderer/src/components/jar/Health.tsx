@@ -1,5 +1,4 @@
-import { useTranslate } from '@/i18n/use-translate'
-import { useIntlLocale } from '@/i18n/use-translate'
+import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
 import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
 import { useEffect, useState } from 'react'
 import { Activity, Plus, Server } from 'lucide-react'

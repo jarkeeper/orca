@@ -1,8 +1,8 @@
 # <img src="resources/icon.png" width="40" alt="" /> Jar
 
-Jar 0.3.0 is the new name for Orca Lite on Apple Silicon. Group remote workers by project, reconnect to persistent tmux terminals and monitor CPU, memory and disk usage. See the [setup and operations guide](deploy/jar/README.md) for pairing, enrollment and Linux build prerequisites.
+Jar 0.3.1 is the new name for Orca Lite on Apple Silicon. Group remote workers by project, reconnect to persistent tmux terminals and monitor CPU, memory and disk usage. See the [setup and operations guide](deploy/jar/README.md) for pairing, enrollment and Linux build prerequisites.
 
-[Download Jar 0.3.0](https://github.com/jarkeeper/orca/releases/download/lite-v0.3.0/Jar-0.3.0-arm64.dmg) · [SHA-256 checksum](https://github.com/jarkeeper/orca/releases/download/lite-v0.3.0/SHA256SUMS.txt) · [Previous Orca Lite release](https://github.com/jarkeeper/orca/releases/tag/lite-v0.2.2)
+[Download Jar 0.3.1](https://github.com/jarkeeper/orca/releases/download/lite-v0.3.1/Jar-0.3.1-arm64.dmg) · [SHA-256 checksum](https://github.com/jarkeeper/orca/releases/download/lite-v0.3.1/SHA256SUMS.txt) · [Previous Orca Lite release](https://github.com/jarkeeper/orca/releases/tag/lite-v0.2.2)
 
 ## Install on macOS
 
