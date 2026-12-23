@@ -22,7 +22,7 @@ import { RuntimeClientError } from './runtime/connection/types'
 import { cliErrorExitCode } from './output/cli-exit-code'
 import { printHelp } from './discovery/help'
 import type { RuntimeClient } from './runtime/client'
-import { LITE_COMMAND_SPECS as COMMAND_SPECS } from './specs/lite'
+import { LITE_COMMAND_SPECS } from './specs/lite'
 import { resolveOrchestrationCliExecutable } from './orchestration/recovery/orchestration-recovery-command'
 import { refuseConflictingSessionCallerFlags } from './orchestration/identity/session-caller-flags'
 import {
@@ -40,8 +40,6 @@ import {
   useInlineEnvironmentStoreForCli
 } from '../shared/remote-runtime/host-store/runtime-environment-store-execution'
 
-const COMMAND_PATHS = COMMAND_SPECS.flatMap((spec) => specPaths(spec))
-
 // Defer the runtime graph until after help and validation; await it to keep ctx.client synchronous.
 async function loadRuntimeClientClass(): Promise<typeof RuntimeClient> {
   return (await import('./runtime/client.js')).RuntimeClient
@@ -50,7 +48,8 @@ async function loadRuntimeClientClass(): Promise<typeof RuntimeClient> {
 export async function runCliMain(
   argv: string[],
   cwd: string,
-  configureExecutable?: (commandPath: readonly string[]) => void
+  configureExecutable?: (commandPath: readonly string[]) => void,
+  commandSpecs = LITE_COMMAND_SPECS
 ): Promise<void> {
   // Why: version audits use the bundled launcher; Electron intercepts direct binary version flags.
   if (argv.length === 1 && (argv[0] === '--version' || argv[0] === '-v')) {
@@ -70,7 +69,7 @@ export async function runCliMain(
   }
   if (argv[0] === 'claude-teams') {
     if (argv.length === 2 && (argv[1] === '--help' || argv[1] === '-h')) {
-      printHelp(COMMAND_SPECS, ['claude-teams'])
+      printHelp(commandSpecs, ['claude-teams'])
       return
     }
     await runClaudeTeams(argv.slice(1), cwd)
@@ -79,32 +78,33 @@ export async function runCliMain(
   // Why: tools that use orca as BROWSER run it with the URL as the only argument (#21956).
   const commandArgv =
     argv.length === 1 && /^https?:\/\//i.test(argv[0]) ? ['open-url', '--url', argv[0]] : argv
+  const commandPaths = commandSpecs.flatMap((spec) => specPaths(spec))
   const parsed = normalizeCommandPositionals(
-    COMMAND_SPECS,
-    parseArgs(commandArgv, COMMAND_PATHS, COMMAND_SPECS)
+    commandSpecs,
+    parseArgs(commandArgv, commandPaths, commandSpecs)
   )
   const helpPath = resolveHelpPath(parsed)
   if (helpPath !== null) {
-    printHelp(COMMAND_SPECS, helpPath)
+    printHelp(commandSpecs, helpPath)
     if (
       helpPath.length > 0 &&
-      !findCommandSpec(COMMAND_SPECS, helpPath) &&
-      !isCommandGroup(COMMAND_SPECS, helpPath)
+      !findCommandSpec(commandSpecs, helpPath) &&
+      !isCommandGroup(commandSpecs, helpPath)
     ) {
       process.exitCode = 1
     }
     return
   }
   if (parsed.commandPath.length === 0) {
-    printHelp(COMMAND_SPECS, [])
+    printHelp(commandSpecs, [])
     return
   }
   if (
     parsed.flags.size === 0 &&
-    !findCommandSpec(COMMAND_SPECS, parsed.commandPath) &&
-    isCommandGroup(COMMAND_SPECS, parsed.commandPath)
+    !findCommandSpec(commandSpecs, parsed.commandPath) &&
+    isCommandGroup(commandSpecs, parsed.commandPath)
   ) {
-    printHelp(COMMAND_SPECS, parsed.commandPath)
+    printHelp(commandSpecs, parsed.commandPath)
     return
   }
   const json = parsed.flags.has('json')
@@ -112,7 +112,7 @@ export async function runCliMain(
 
   try {
     // Report invalid commands before runtime lookup can mask them with connection errors.
-    validateCommandAndFlags(COMMAND_SPECS, parsed)
+    validateCommandAndFlags(commandSpecs, parsed)
     if (isInertAntigravityMcpConnect(parsed.commandPath, parsed.flags, process.env)) {
       const { serveNoTools } = await import('../main/mcp-servers/agent-files/mcp-connect-bridge.js')
       await serveNoTools(readOrcaCliVersion() ?? '0.0.0')
@@ -120,7 +120,7 @@ export async function runCliMain(
       return
     }
     configureExecutable?.(parsed.commandPath)
-    const commandSpec = findCommandSpec(COMMAND_SPECS, parsed.commandPath)
+    const commandSpec = findCommandSpec(commandSpecs, parsed.commandPath)
     // A local client only: the token names a session on this host.
     await adoptSessionToolCaller(process.env, async (token) =>
       tradeSessionToolToken(

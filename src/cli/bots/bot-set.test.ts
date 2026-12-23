@@ -14,6 +14,7 @@ import { getRuntimeMetadataPath } from '../../shared/remote-runtime/bootstrap/ru
 import { OrchestrationRequestEvidence } from '../orchestration/identity/orchestration-compatibility-envelope'
 import { resolveRuntimeMethodTimeoutMs } from '../runtime/connection/runtime-request-timeout'
 import { runCliMain } from '../cli-main'
+import { COMMAND_SPECS } from '../specs'
 
 it('sends atomic setupEdit for agent/model/effort, handles resets and older-host refusal, and preserves state on refusal', async () => {
   const profile = await mkdtemp(join(tmpdir(), 'orca-bot-set-'))
@@ -94,7 +95,9 @@ it('sends atomic setupEdit for agent/model/effort, handles resets and older-host
       process.exitCode = undefined
       await runCliMain(
         ['bot', 'set', '--bot', bot.name, '--environment', 'local', '--json', ...args],
-        profile
+        profile,
+        undefined,
+        COMMAND_SPECS
       )
       return JSON.parse(output.mock.lastCall![0])
     }
@@ -119,7 +122,9 @@ it('sends atomic setupEdit for agent/model/effort, handles resets and older-host
     process.exitCode = undefined
     await runCliMain(
       ['bot', 'set', '--bot', bot.name, '--environment', 'local', '--agent', 'claude'],
-      profile
+      profile,
+      undefined,
+      COMMAND_SPECS
     )
     expect(output.mock.lastCall![0]).toBe(
       "Updated Fixture bot's default for future chats and automations to claude with the default model. On hosts that sync bot settings to open chats, chats using its defaults switch on their next turn."
