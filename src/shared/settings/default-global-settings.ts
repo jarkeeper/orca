@@ -1,3 +1,4 @@
+import { liteSettings } from './lite-settings'
 import type { GlobalSettings } from './global-settings-types'
 import { DEFAULT_EXPERIMENTAL_SETTINGS } from './default-experimental-settings'
 import { DEFAULT_LINK_OPENING_SETTINGS } from './default-link-opening-settings'
@@ -299,7 +300,8 @@ export function buildDefaultSettings(args: {
     // Why: keep agent/model maps empty so first use follows the default agent's model, not a frozen stale choice.
     commitMessageAi: sourceControlAiSettings.getDefaultCommitMessageAiSettings(),
     sourceControlAi: sourceControlAiSettings.getDefaultSourceControlAiSettings(),
-    voice: args.voice,
-    voiceDictationModeDefaultedToAuto: true
+    voice: { ...args.voice, enabled: false },
+    voiceDictationModeDefaultedToAuto: true,
+    ...liteSettings
   }
 }

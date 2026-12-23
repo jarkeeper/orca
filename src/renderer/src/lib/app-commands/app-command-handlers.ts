@@ -22,9 +22,7 @@ import { isWorkspaceBoardAvailable } from '../../../../shared/settings/workspace
 import { readRuntimeStatuses } from '@/store/slices/runtime-status/views/runtime-status-owner'
 import type { usePluginCommands } from '@/store/plugins/catalog/plugin-contribution-catalog'
 import { isGitRepoKind } from '../../../../shared/repository/repo-kind'
-import { openPluginsFromShortcut } from '@/components/app-rail/open-plugins-shortcut'
 import { resolveActiveTabRenameTarget } from './active-tab-rename-target'
-import { createPluginsSettingsShortcutHandler } from './plugin-settings-shortcut-handler'
 import type {
   KeybindingActionId,
   KeybindingContext,
@@ -275,12 +273,6 @@ export function createAppCommandHandlers(
         }
         return claim('view.tasks', () => store.openTaskPage())
       }
-    ],
-    [
-      'view.plugins',
-      createPluginsSettingsShortcutHandler(input?.target, () =>
-        claim('view.plugins', openPluginsFromShortcut)
-      )
     ],
     [
       'sidebar.right.toggle',

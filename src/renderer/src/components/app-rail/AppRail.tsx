@@ -1,5 +1,5 @@
 import { appStoreActions } from '@/store/actions'
-import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import {
   Blocks,
   BookOpen,
@@ -14,7 +14,6 @@ import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
 import { useHelpMenuController } from '@/components/sidebar/chrome/help-menu-controller'
-import { useSetupGuideProgressSnapshot } from '@/components/setup-guide/setup-guide-progress-snapshot'
 import { nextAppRailFocusIndex } from './app-rail-roving-focus'
 import { WORKSPACE_LIST_REGION_ID, selectAppRailAutoHide } from './app-rail-layout'
 import { AppRailFrame } from './AppRailFrame'
@@ -54,7 +53,6 @@ import {
   type AppRailDestinationId
 } from './app-rail-destinations'
 import { getTitlebarSidebarToggle } from '@/app-shell/chrome/titlebar-sidebar-toggle-ref'
-import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 
 /** Icon-only app navigation below the left titlebar; one tab stop, arrow keys move within it. */
 export function AppRail({
@@ -78,17 +76,6 @@ export function AppRail({
   const shownDestinationsKey = useAppStore(selectShownRailDestinationsKey)
   const currentDestination = useAppStore(selectCurrentRailDestination)
   const listRegionPresent = useWorkspaceListRegionPresent()
-  const setupProgress = useSetupGuideProgressSnapshot()
-  // The account menu's Milestones row and ring read the app-wide setup reading; the rail runs no setup checks itself.
-  const milestones = useMemo(
-    () =>
-      setupProgress?.ready && setupProgress.done < setupProgress.total
-        ? { done: setupProgress.done, total: setupProgress.total }
-        : null,
-    [setupProgress]
-  )
-  // Milestones sits at the top of the account menu, so Help's own list leaves it out; the menu has its own groups, so
-  // Help's rows come grouped. The rail owns the controller so its feedback dialog outlives the account menu closing.
   const help = useHelpMenuController(null, 'grouped')
 
   const toolbarRef = useRef<HTMLDivElement | null>(null)
@@ -277,7 +264,7 @@ export function AppRail({
   }
   const shownDestinationSet = new Set<AppRailDestinationId>(shownDestinations)
   const customizeRows: AppRailCustomizeRow[] = APP_RAIL_DESTINATION_IDS.filter(
-    (id) => (id !== 'plugins' || !isWebClientLocation()) && (id !== 'skills' || skillsPageAvailable)
+    (id) => id !== 'plugins' && (id !== 'skills' || skillsPageAvailable)
   ).map((id) => ({
     id,
     label: destinationLabel(id),
@@ -426,7 +413,7 @@ export function AppRail({
           ) : null}
           <AppRailAccountMenu
             help={help}
-            milestones={milestones}
+            milestones={null}
             settingsActive={settingsActive}
             onOpenSettings={openSettings}
             tabStop={tabStopItem === 'account'}

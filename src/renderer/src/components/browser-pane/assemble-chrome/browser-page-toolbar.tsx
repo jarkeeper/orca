@@ -9,7 +9,6 @@ import { useAppStoreFields } from '@/store/use-app-store-keys'
 import type { BrowserReloadTrigger } from '../navigate/browser-reload-action'
 import BrowserAddressBar from './address-bar/BrowserAddressBar'
 import { BrowserChromeToolbar } from './toolbar/browser-chrome-toolbar'
-import { BrowserPasswordSaveButton } from '../passwords/BrowserPasswordSaveButton'
 import { BrowserReloadControl } from './toolbar/browser-reload-control'
 import { BrowserToolbarMenu } from './toolbar/BrowserToolbarMenu'
 import {
@@ -193,7 +192,6 @@ export function BrowserPageToolbar({
           leadingIcon={<SshEgressIndicator worktreeId={worktreeId} />}
           trailing={
             <>
-              <BrowserPasswordSaveButton browserPageId={browserPageId} isActive={isActive} />
               <BrowserPageStateChips
                 browserPageId={browserPageId}
                 siteDisplaySource={siteDisplaySource}

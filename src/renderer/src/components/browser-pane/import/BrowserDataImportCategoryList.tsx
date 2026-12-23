@@ -57,8 +57,9 @@ export function BrowserDataImportCategoryList({
         const blockedByBrowser = Boolean(
           !blockedByRemote && hasSource && chromiumOnly && !supportsChromium
         )
-        const disabled = importing || !hasSource || blockedByRemote || blockedByBrowser
-        const checked = effectiveSelection[category]
+        const disabled =
+          chromiumOnly || importing || !hasSource || blockedByRemote || blockedByBrowser
+        const checked = !chromiumOnly && effectiveSelection[category]
         const switchId = `${idPrefix}-${category}`
         const isRunningRow = importing && activeCategories[category]
         const showCookiesSummary = category === 'cookies' && hasCookiesDetail && cookiesSummary

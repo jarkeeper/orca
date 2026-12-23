@@ -77,10 +77,6 @@ const {
   assertMobileWebBundleBuilt
 } = require('./scripts/desktop-distribution/runtime-verification/verify-packaged-mobile-web-bundle.cjs')
 const {
-  verifyPackagedPluginResources,
-  verifyPackagedPluginTypings
-} = require('./scripts/desktop-distribution/runtime-verification/verify-packaged-plugin-resources.cjs')
-const {
   assertPackagedServeSelectionEntry,
   assertPackagedWebClient
 } = require('./scripts/desktop-distribution/runtime-verification/verify-packaged-serve-payload.cjs')
@@ -196,7 +192,8 @@ const extraMetadata = buildElectronBuilderExtraMetadata({
 })
 // Separate dev-channel repos: 24 hourly tags/day would evict stable/RC from the ten-entry release feed; isolate adhoc from hourly subscribers too.
 const devChannelRepo = isHourlyChannel ? 'orca-hourly' : isAdhocChannel ? 'orca-adhoc' : null
-const appId = 'com.stablyai.orca'
+const lite = process.platform === 'darwin' && !isWindowsBuild
+const appId = lite ? 'com.jarkeeper.orcalite' : 'com.stablyai.orca'
 const featureWallResources = {
   from: 'resources/onboarding/feature-wall',
   to: 'onboarding/feature-wall'
@@ -221,17 +218,6 @@ const browserRelayResource = {
   from: 'out/relay/wsl',
   to: 'relay/wsl',
   filter: [WSL_BROWSER_NETWORK_RELAY_BUNDLE_NAME, WSL_BROWSER_NETWORK_RELAY_VERSION_FILE]
-}
-// Bootstrap verifies/publishes immutable plugin bytes from ordinary directories.
-const bundledPluginResources = {
-  from: 'resources/plugins/launch',
-  to: 'plugins/launch'
-}
-// electron-builder always drops `*.d.ts` from app files, so `orca plugin types` reads these copies.
-const pluginAuthorTypingsResources = {
-  from: 'resources/plugins',
-  to: 'plugins',
-  filter: ['declarative/*.d.ts', 'types/*.d.ts']
 }
 // Packaged main/CLI/SSH/speech paths lack pnpm links; copy runtime closure so bare requires cannot fall through to checkout dependencies.
 // Ship the vendored 166KB emoji dataset used by worktree naming at the same runtime require path.
@@ -273,8 +259,6 @@ const commonExtraResources = [
   orcadTemplateExtraResource,
   orcadTemplateNodeModulesExtraResource,
   ...bundledRipgrepExtraResources,
-  bundledPluginResources,
-  pluginAuthorTypingsResources,
   skillFreshnessResources,
   ...agentBrowserSkillResources,
   nativeChatVisualsResource,
@@ -360,8 +344,10 @@ const ORCA_MAC_TEAM_ID = '6CX3WHS9HZ'
 /** @type {import('electron-builder').Configuration} */
 module.exports = {
   appId,
-  productName: 'Orca',
-  protocols: [{ name: 'Orca', schemes: ['orca'] }],
+  productName: lite ? 'Orca Lite' : 'Orca',
+  protocols: lite
+    ? [{ name: 'Orca Lite', schemes: ['orca-lite'] }]
+    : [{ name: 'Orca', schemes: ['orca'] }],
   releaseInfo: createUpdateManifestReleaseInfo(),
   toolsets: { appimage: '1.0.3' },
   // Temporary while on SignPath quota: omit the INTEGRITY/ELECTRONASAR resource from Orca.exe
@@ -399,7 +385,6 @@ module.exports = {
     '!native{,/**/*}',
     '!skills{,/**/*}',
     '!tests{,/**/*}',
-    // Examples have no runtime consumer and include adversarial hostile-panel; ship only resources/plugins/launch.
     '!examples{,/**/*}',
     // Exclude gitignored local screenshot evidence defensively so packaging cannot pick up stray captures.
     '!pr-evidence{,/**/*}',
@@ -436,8 +421,8 @@ module.exports = {
     '!resources/onboarding/feature-wall/**',
     '!resources/skills/**',
     '!resources/native-chat-visuals/**',
-    // extraResources already ships plugin bytes; exclude source duplicates.
-    '!resources/plugins/launch/**',
+    '!resources/plugins/**',
+    '!out/main/{plugin-host-entry,computer-sidecar}.js',
     // extraResources/afterPack copy pruned runtime deps to resources/node_modules; exclude node_modules from app.asar so CI does not duplicate unpruned deps.
     '!node_modules{,/**/*}',
     // CLI shim belongs beside resources/bin/orca.exe; unpacking source creates a second .cmd without its executable (#7351).
@@ -803,8 +788,6 @@ module.exports = {
       )
     }
     // Validate real electron-builder output so broken extraResources mappings fail before shipping.
-    verifyPackagedPluginResources(resourcesDir)
-    verifyPackagedPluginTypings(resourcesDir)
     assertPackagedWebClient(resourcesDir)
     assertPackagedServeSelectionEntry(resourcesDir)
     finalizePackagedRipgrep(resourcesDir)
@@ -880,7 +863,6 @@ module.exports = {
       await signMacStandaloneHelper(packagedTerminalHostBin, 'orca terminal host', context.packager)
       // Strip unreachable foreign CPU slices from host-macOS fat binaries before signing.
       thinMacFatResourceBinaries(resourcesDir, macSliceArch(context.arch, 'macOS binary thinning'))
-      await signMacComputerUseHelper(join(resourcesDir, 'Orca Computer Use.app'), context.packager)
       const menuBarApp = join(resourcesDir, 'Orca Menu Bar.app')
       if (!existsSync(join(menuBarApp, 'Contents', 'MacOS', 'orca-menu-bar'))) {
         throw new Error('Missing Orca Menu Bar helper app')
@@ -1034,7 +1016,6 @@ module.exports = {
       // afterPack signs this permission-free nested app before sealing the outer bundle.
       '/Contents/Resources/Orca Menu Bar\\.app(?:/|$)',
       // afterPack signs these with their own entitlements; osx-sign would replace them with entitlementsInherit (#27320).
-      '/Contents/Resources/Orca Computer Use\\.app(?:/|$)',
       '/Contents/MacOS/orca-(notification-status|keyboard-layout|process-footprint|socket-owner|provider-exec|process-query)$',
       ...macTerminalHostSignIgnore
     ],
@@ -1058,14 +1039,9 @@ module.exports = {
         to: 'agent-browser-darwin-${arch}'
       },
       {
-        from: 'native/computer-use-macos/.build/release/Orca Computer Use.app',
-        to: 'Orca Computer Use.app'
-      },
-      {
         from: 'native/menu-bar-macos/.build/release/Orca Menu Bar.app',
         to: 'Orca Menu Bar.app'
-      },
-      featureWallResources
+      }
     ],
     // macOS 26 UNUserNotificationCenter aborts helpers launched from Resources; execute from Contents/MacOS (#7929).
     extraFiles: [
@@ -1275,33 +1251,6 @@ function stripGroupWorldWritePermissions(rootDir) {
   }
 }
 
-async function signMacComputerUseHelper(helperAppPath, packager) {
-  if (!existsSync(helperAppPath)) {
-    if (isMacRelease) {
-      throw new Error(`Missing Orca Computer Use helper app at ${helperAppPath}`)
-    }
-    return
-  }
-  const codeSigningInfo =
-    isMacRelease && process.env.CSC_LINK && packager?.codeSigningInfo?.value
-      ? await packager.codeSigningInfo.value
-      : null
-  const identity =
-    process.env.ORCA_COMPUTER_MACOS_SIGN_IDENTITY ??
-    process.env.CSC_NAME ??
-    findInstalledMacSigningIdentity(codeSigningInfo?.keychainFile) ??
-    (isMacRelease ? null : '-')
-  if (!identity) {
-    throw new Error('Missing signing identity for Orca Computer Use helper app')
-  }
-  // Why: TCC grants attach to this nested app's code identity. Sign it before
-  // the outer Orca.app is sealed so production builds preserve that identity.
-  execFileSync('codesign', codesignArgs(identity, helperAppPath), { stdio: 'inherit' })
-  execFileSync('codesign', ['--verify', '--deep', '--strict', helperAppPath], {
-    stdio: 'inherit'
-  })
-}
-
 // electron-builder `Arch` enum: x64=1, arm64=3. A universal (4) slice has no single arch.
 function macSliceArch(archEnum, purpose) {
   const arch = { 1: 'x64', 3: 'arm64' }[archEnum]
@@ -1365,21 +1314,6 @@ async function signMacStandaloneHelper(helperPath, helperName, packager, entitle
   args.push(helperPath)
   execFileSync('codesign', args, { stdio: 'inherit' })
   execFileSync('codesign', ['--verify', '--strict', helperPath], { stdio: 'inherit' })
-}
-
-function codesignArgs(identity, targetPath) {
-  const args = ['--force', '--deep', '--sign', identity]
-  if (isMacRelease) {
-    args.push(
-      '--options',
-      'runtime',
-      '--timestamp',
-      '--entitlements',
-      resolve(__dirname, '../resources/build/entitlements.computer-use.mac.plist')
-    )
-  }
-  args.push(targetPath)
-  return args
 }
 
 function findInstalledMacSigningIdentity(keychainFile) {

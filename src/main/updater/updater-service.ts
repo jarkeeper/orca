@@ -64,11 +64,11 @@ export function installRemoteServerUpdate(
 }
 
 export function checkForUpdates(): void {
-  updater.checkForUpdates()
+  // Lite is distributed through manual GitHub downloads.
 }
 
-export function checkForUpdatesFromMenu(options?: UpdateCheckOptions): void {
-  updater.checkForUpdatesFromMenu(options)
+export function checkForUpdatesFromMenu(_options?: UpdateCheckOptions): void {
+  // Lite is distributed through manual GitHub downloads.
 }
 
 export function applyAutomaticUpdatesSetting(): void {
@@ -76,7 +76,7 @@ export function applyAutomaticUpdatesSetting(): void {
 }
 
 export function downloadUpdate(): void {
-  updater.downloadUpdate()
+  // Lite is distributed through manual GitHub downloads.
 }
 
 export function quitAndInstall(): QuitAndInstallAdmission {
@@ -112,10 +112,10 @@ export async function showLinuxPackage(): Promise<void> {
 }
 
 export async function listAvailableReleaseBuilds(
-  channel: ReleaseChannel,
-  options?: ReleaseBuildListOptions
+  _channel: ReleaseChannel,
+  _options?: ReleaseBuildListOptions
 ): Promise<ReleaseBuild[]> {
-  return updater.listAvailableReleaseBuilds(channel, options)
+  return []
 }
 
 export function dismissNudge(): void {
@@ -127,8 +127,8 @@ export function dismissAvailableUpdate(): void {
 }
 
 export function setupAutoUpdater(
-  mainWindow: BrowserWindow | null,
-  opts?: UpdaterSetupOptions
+  _mainWindow: BrowserWindow | null,
+  _opts?: UpdaterSetupOptions
 ): void {
-  updater.setupAutoUpdater(mainWindow, opts)
+  // Lite is distributed through manual GitHub downloads.
 }

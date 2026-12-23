@@ -14,7 +14,6 @@ import {
 import { HiddenExperimentalGroup } from './HiddenExperimentalGroup'
 import { NumberField } from '../form-controls/SettingsFormControls'
 import { useTranslate } from '@/i18n/use-translate'
-import { AgentDashboardExperimentalSetting } from '../../dashboard/settings/AgentDashboardExperimentalSetting'
 import { EphemeralVmsExperimentalSetting } from '../virtual-machines/recipes/EphemeralVmsExperimentalSetting'
 import { BunAotRuntimeExperimentalSetting } from './BunAotRuntimeExperimentalSetting'
 import { ActivityCenterExperimentalSetting } from '../../activity/settings/ActivityCenterExperimentalSetting'
@@ -51,15 +50,10 @@ export function ExperimentalPane({
   settings,
   updateSettings,
   hostScope = LOCAL_SETTINGS_HOST_SCOPE,
-  hiddenExperimentalUnlocked = false,
-  optInOnlyExperimentRows
+  hiddenExperimentalUnlocked = false
 }: ExperimentalPaneProps): React.JSX.Element {
   const t = useTranslate()
   const searchQuery = useAppStoreKey('settingsSearchQuery')
-  const showPet = matchesSettingsSearch(searchQuery, [getExperimentalSearchEntry().pet])
-  const showAgentDashboard =
-    optInOnlyExperimentRows.agentDashboard &&
-    matchesSettingsSearch(searchQuery, [getExperimentalSearchEntry().agentDashboard])
   const showAgentHibernation = matchesSettingsSearch(searchQuery, [
     getExperimentalSearchEntry().agentHibernation
   ])
@@ -111,42 +105,6 @@ export function ExperimentalPane({
   return (
     <div className="space-y-10">
       <SettingsGroup>
-        {showAgentDashboard ? (
-          <AgentDashboardExperimentalSetting settings={settings} updateSettings={updateSettings} />
-        ) : null}
-
-        {showPet ? (
-          <SearchableSetting
-            title={t('auto.components.settings.ExperimentalPane.dd6f0a1d45', 'Pet')}
-            description={t(
-              'auto.components.settings.ExperimentalPane.0e89a574ae',
-              'Floating animated pet in the bottom-right corner.'
-            )}
-            keywords={getExperimentalSearchEntry().pet.keywords}
-            className="space-y-3 py-3"
-            id="experimental-pet"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div className="min-w-0 shrink space-y-1.5">
-                <Label>{t('auto.components.settings.ExperimentalPane.dd6f0a1d45', 'Pet')}</Label>
-                <p className="text-xs text-muted-foreground">
-                  {t(
-                    'auto.components.settings.ExperimentalPane.ca2219fe5e',
-                    'Show a pet in the bottom right. Use the status bar pet menu to change it, upload an image or hide it.'
-                  )}
-                </p>
-              </div>
-              <Switch
-                aria-label={t('auto.components.settings.ExperimentalPane.dd6f0a1d45', 'Pet')}
-                checked={settings.experimentalPet}
-                onCheckedChange={(checked) => {
-                  updateSettings({ experimentalPet: checked })
-                }}
-              />
-            </div>
-          </SearchableSetting>
-        ) : null}
-
         {showAgentHibernation ? (
           <SearchableSetting
             title={t(

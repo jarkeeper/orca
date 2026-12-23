@@ -1,6 +1,6 @@
 import { readFileSync, rmSync } from 'node:fs'
 import type { BrowserPasswordEntrySummary } from '../../shared/browser/passwords/browser-passwords-types'
-import { getSecretStore, hasSecretStore } from '../../shared/secure-storage/secret-store'
+import { getSecretStore } from '../../shared/secure-storage/secret-store'
 import { writeSecureFile } from '../../shared/secure-storage/secure-file'
 import { translateMain } from '../i18n/main-i18n'
 
@@ -69,19 +69,8 @@ export function browserPasswordVaultDeleted(): BrowserPasswordStoreFailure {
   )
 }
 
-/** Null when sealing is real; otherwise the reason, with the protection gap verbatim for Settings. */
-export function browserPasswordProtectionFailure(): BrowserPasswordStoreFailure | null {
-  if (!hasSecretStore()) {
-    return browserPasswordsUnavailable(
-      translateMain('browser.passwords.vault.storageNotReady', 'Secure storage is not ready.')
-    )
-  }
-  const store = getSecretStore()
-  if (!store.isEncryptionAvailable()) {
-    return browserPasswordsUnavailable(encryptionUnavailableMessage())
-  }
-  const gap = store.describeProtectionGap()
-  return gap === null ? null : browserPasswordsUnavailable(gap)
+export function browserPasswordProtectionFailure(): BrowserPasswordStoreFailure {
+  return browserPasswordsUnavailable('Password storage is unavailable in Orca Lite.')
 }
 
 /** Whose value a ciphertext is. Sealed with it, so a value copied under another entry won't open. */

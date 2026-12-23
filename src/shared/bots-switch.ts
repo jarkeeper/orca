@@ -1,10 +1,8 @@
-// Settings › Bots › Enable bots: on unless turned off, so a profile saved before the setting has bots.
 import type { GlobalSettings } from './settings/global-settings-types'
 
 export const BOTS_DISABLED_CODE = 'bots_disabled'
 
-export const BOTS_DISABLED_MESSAGE =
-  'Bots are turned off in Settings › Bots. Turn on Enable bots there to create or use a bot.'
+export const BOTS_DISABLED_MESSAGE = 'Bots are unavailable in Orca Lite.'
 
 export class BotsDisabledError extends Error {
   readonly code = BOTS_DISABLED_CODE
@@ -16,7 +14,7 @@ export class BotsDisabledError extends Error {
 }
 
 export function isBotsEnabled(
-  settings: Pick<GlobalSettings, 'botsEnabled'> | null | undefined
+  _settings: Pick<GlobalSettings, 'botsEnabled'> | null | undefined
 ): boolean {
-  return settings?.botsEnabled !== false
+  return false
 }

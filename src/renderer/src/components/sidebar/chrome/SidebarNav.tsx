@@ -9,7 +9,6 @@ import { useMobileSidebarOnboardingBadge } from './mobile-sidebar-onboarding-bad
 import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { SetupGuideSidebarEntry } from '../../setup-guide/SetupGuideSidebarEntry'
 import { HideSidebarMenu, SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME } from './sidebar-nav-controls'
 import { WorktreeJumpPalette } from '@/components/worktree-jump/worktree-jump-palette-preload'
 import { useTranslate } from '@/i18n/use-translate'
@@ -182,7 +181,6 @@ const SidebarNav = React.memo(function SidebarNav({
       </div>
       {projectScoped ? null : (
         <>
-          <SetupGuideSidebarEntry />
           {appRailVisible ? null : (
             <React.Suspense fallback={null}>
               <LazySidebarTaskNavButton />

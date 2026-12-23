@@ -31,10 +31,6 @@ import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { BrowserSessionCookiesSection } from './profiles/BrowserSessionCookiesSection'
 import { cancelBrowserSessionCookieScrollFrames } from './profiles/browser-session-cookie-scroll-frames'
 import { BrowserNewProfileDialog } from './profiles/BrowserNewProfileDialog'
-import { BrowserExtensionsSection } from './extensions/BrowserExtensionsSection'
-import { getBrowserExtensionsSearchEntry } from './extensions/browser-extensions-search'
-import { BrowserPasswordsSection } from './passwords/BrowserPasswordsSection'
-import { getBrowserPasswordsSearchEntry } from './passwords/browser-passwords-copy'
 import {
   createBrowserHomePageDraftState,
   resolveBrowserHomePageDraftState
@@ -43,13 +39,11 @@ import { buildSidebarHostOptions } from '../../sidebar/worktree-list/controls/si
 import { getHostDisplayLabelOverrides } from '../../../../../shared/execution-host/host-setting-overrides'
 import {
   getSettingsFocusedExecutionHostId,
-  LOCAL_EXECUTION_HOST_ID,
   type ExecutionHostId
 } from '../../../../../shared/execution-host/execution-host'
 import { isMacUserAgent } from '@/app-shell/platform/user-agent-platform'
 import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { useTranslate } from '@/i18n/use-translate'
-import { translateBrowserSessionProfileLabel } from '@/lib/browser/profiles/browser-session-profile-label'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import {
   browserSessionHostOption,
@@ -133,7 +127,6 @@ export function BrowserPane({
   const showProfileScope = matchesSettingsSearch(searchQuery, [browserSearchEntries[12]])
   const showLinkRoutingBackground = matchesSettingsSearch(searchQuery, [browserSearchEntries[13]])
   const showLinkPlacement = matchesSettingsSearch(searchQuery, [browserSearchEntries[14]])
-  const showPasswords = matchesSettingsSearch(searchQuery, [getBrowserPasswordsSearchEntry(t)])
   // Browser tabs run in this desktop app; the web client has none to free.
   const showMemorySaver =
     !isWebClientLocation() &&
@@ -189,11 +182,6 @@ export function BrowserPane({
   const activeBrowserSessionProfileId =
     useAppStore((s) => getDefaultBrowserProfileForHost(s, selectedBrowserSessionHostId)) ??
     'default'
-  const activeBrowserSessionProfileLabel = translateBrowserSessionProfileLabel(
-    browserSessionProfiles.find((profile) => profile.id === activeBrowserSessionProfileId)?.label,
-    activeBrowserSessionProfileId,
-    t
-  )
   useEffect(() => {
     const requestedHostId = browserSessionHostIdOverride ?? settingsFocusedHostId
     if (selectedBrowserSessionHostId !== requestedHostId) {
@@ -242,14 +230,6 @@ export function BrowserPane({
       })
     })
   }
-
-  const showPasswordsSection =
-    showPasswords &&
-    !isWebClientLocation() &&
-    selectedBrowserSessionHostId === LOCAL_EXECUTION_HOST_ID
-  const showExtensions =
-    matchesSettingsSearch(searchQuery, [getBrowserExtensionsSearchEntry()]) &&
-    selectedBrowserSessionHostId === LOCAL_EXECUTION_HOST_ID
 
   return (
     <div ref={setBrowserPaneRootNode} className="space-y-10">
@@ -366,7 +346,7 @@ export function BrowserPane({
         </SettingsGroup>
       ) : null}
 
-      {showCookies || showPasswordsSection || showExtensions ? (
+      {showCookies ? (
         <SettingsGroup>
           {showCookies ? (
             <BrowserSessionCookiesSection
@@ -387,26 +367,6 @@ export function BrowserPane({
                   browserSuggestSignInImport: settings.browserSuggestSignInImport === false
                 })
               }
-            />
-          ) : null}
-
-          {/* The vault lives on this computer only, so it follows the local host's profiles. */}
-          {showPasswordsSection ? (
-            <BrowserPasswordsSection
-              browserProfileId={activeBrowserSessionProfileId}
-              profileLabel={activeBrowserSessionProfileLabel}
-              settings={settings}
-              updateSettings={updateSettings}
-            />
-          ) : null}
-
-          {/* Why local only: release 1 runs extensions in this computer's browser profiles. */}
-          {showExtensions ? (
-            <BrowserExtensionsSection
-              profileId={activeBrowserSessionProfileId}
-              profileLabel={activeBrowserSessionProfileLabel}
-              settings={settings}
-              updateSettings={updateSettings}
             />
           ) : null}
         </SettingsGroup>

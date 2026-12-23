@@ -26,6 +26,12 @@ export function prefixRpcMethodGroup(
   }
 }
 
+function removedMethod(name: string): boolean {
+  return /^(?:bots?|artifacts|computer|emulator|plugins?|speech|voice|dictation|slack|telegram|lark)\./.test(
+    name
+  )
+}
+
 export class LazyRpcMethodLoader {
   readonly registry: Map<string, RpcMethod | RpcStreamingMethod>
   private readonly inflight = new Map<LazyRpcMethodGroup, Promise<void>>()
@@ -34,7 +40,11 @@ export class LazyRpcMethodLoader {
     methods: readonly RpcAnyMethodDeclaration[],
     private readonly groups: readonly LazyRpcMethodGroup[]
   ) {
-    this.registry = new Map(buildRegistry(withoutMethodsThisHostDoesNotServe(methods)))
+    this.registry = new Map(
+      buildRegistry(
+        withoutMethodsThisHostDoesNotServe(methods.filter((method) => !removedMethod(method.name)))
+      )
+    )
   }
 
   /** The registered method after loading its lazy group; null when no group or registry has it. */
@@ -45,7 +55,7 @@ export class LazyRpcMethodLoader {
 
   /** Returns a load promise if an unregistered method belongs to a lazy group, else null. */
   ensureMethodLoaded(methodName: string): Promise<void> | null {
-    if (this.registry.has(methodName) || this.groups.length === 0) {
+    if (removedMethod(methodName) || this.registry.has(methodName) || this.groups.length === 0) {
       return null
     }
     const group = this.groups.find((entry) => entry.matches(methodName))
@@ -61,6 +71,9 @@ export class LazyRpcMethodLoader {
       .then((methods) => {
         const built = buildRegistry(withoutMethodsThisHostDoesNotServe(methods))
         for (const [name, method] of built) {
+          if (removedMethod(name)) {
+            continue
+          }
           if (this.registry.has(name)) {
             throw new Error(`duplicate_rpc_method:${name}`)
           }

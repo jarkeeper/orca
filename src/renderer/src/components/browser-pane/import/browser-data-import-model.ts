@@ -47,7 +47,7 @@ export const BROWSER_IMPORT_CATEGORY_ORDER: readonly BrowserImportCategory[] = [
 ]
 
 export const DEFAULT_BROWSER_IMPORT_SELECTION: BrowserDataImportSelection = {
-  passwords: true,
+  passwords: false,
   cookies: true,
   history: true,
   extensions: false
@@ -138,7 +138,7 @@ export function defaultBrowserImportSourceOption(
 
 export function effectiveImportCategories(
   selection: BrowserDataImportSelection,
-  browserFamily: string | null,
+  _browserFamily: string | null,
   cookiesOnlyRemote = false
 ): BrowserDataImportSelection {
   if (cookiesOnlyRemote) {
@@ -149,12 +149,11 @@ export function effectiveImportCategories(
       extensions: false
     }
   }
-  const supportsChromium = browserFamily ? supportsChromiumOnlyCategories(browserFamily) : false
   return {
-    passwords: supportsChromium && selection.passwords,
+    passwords: false,
     cookies: selection.cookies,
     history: selection.history,
-    extensions: supportsChromium && selection.extensions
+    extensions: false
   }
 }
 

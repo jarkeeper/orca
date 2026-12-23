@@ -1,24 +1,14 @@
 import { ModalBoundary, OverlayBoundary } from './root-surfaces/app-root-surface-boundaries'
 import { LazyBackgroundService } from './LazyBackgroundService'
-import { OnboardingLanguageLoading } from '../components/onboarding/OnboardingLanguageLoading'
-import { useLanguageReadiness } from '../i18n/language-readiness'
 import { memo, Suspense } from 'react'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
-import { createPortal } from 'react-dom'
 import { useTranslate } from '@/i18n/use-translate'
-import { RecoverableRenderErrorBoundary } from '../components/error-boundaries/RecoverableRenderErrorBoundary'
 import { CrashReportDialog } from '../components/crash-report/CrashReportDialog'
 import { MarkdownTemplatePicker } from '../components/editor/markdown/documents/MarkdownTemplatePicker'
 import RecentTabSwitcher from '../components/tab-bar/recent-switcher/RecentTabSwitcher'
 import { SkillFreshnessUpdateDialogHost } from '../components/skills/freshness/SkillFreshnessUpdateDialogHost'
-import {
-  SecondaryStarNagRunObserver,
-  StarNagAgentValueMomentObserver
-} from '../components/star-nag/StarNagAgentValueMomentObserver'
 import { McpStaleTerminalsStartupOffer } from '../components/settings/mcp-servers/McpStaleTerminalsStartupOffer'
 import { LanguagePackDiscoveryHost } from '../components/languages/LanguagePackDiscoveryHost'
-import { PluginInstallTrustDialogHost } from '../components/plugins/dialogs/PluginInstallTrustDialogHost'
-import { TelemetryFirstLaunchSurface } from '../components/onboarding/telemetry/TelemetryFirstLaunchSurface'
 import { ZoomOverlay } from './chrome/ZoomOverlay'
 import { HistorySwipeIndicator } from './chrome/HistorySwipeIndicator'
 import { WslMoveDialogHost } from '../components/wsl-move/WslMoveDialog'
@@ -26,12 +16,7 @@ import { AgentCliUpdateFailedDialogHost } from '../components/agent-cli-update/A
 import { AgentHookNotices } from '../components/agent-hooks/AgentHookNotices'
 import { OrcaYamlTrustDialogHost } from '../components/sidebar/workspace-creation/hook-trust/OrcaYamlTrustDialogHost'
 import { MacosUpdateRequirementHost } from '../components/macos-update-requirement/MacosUpdateRequirementHost'
-import { shouldRenderPetOverlay } from '../components/pet/pet-overlay-visibility'
-import {
-  isSecondaryAppWindow,
-  isSingleWorkspaceWindow
-} from '@/lib/workspace/ownership/window-ownership-client'
-import { useAppStore } from '../store/index'
+import { isSingleWorkspaceWindow } from '@/lib/workspace/ownership/window-ownership-client'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { shouldMountUpdateCardForStatus } from './root-surfaces/update-notification-visibility'
 import { useLazyModalMounts } from './root-surfaces/use-lazy-modal-mounts'
@@ -41,34 +26,23 @@ import { NewWorkspaceComposerModal } from '@/components/new-workspace/composer/n
 import { WorkspaceDialogLoading } from './root-surfaces/WorkspaceDialogLoading'
 import { useWorkspaceDialogPreloads } from './root-surfaces/use-workspace-dialog-preloads'
 import { AiVaultSessionHistoryDialog } from '../components/right-sidebar/ai-vault/session-list/agent-session-history-dialog-preload'
-import { usePrefetchAvatarCapability } from '../components/bots/avatar-generation-capability-store'
 import { useLocalAgentCliUpdateCheck } from '../components/agent-cli-update/use-local-agent-cli-update-check'
-import * as surfaceSettings from './root-surfaces/app-root-surface-settings'
 import type { FloatingWorkspacePanelState } from '../components/floating-terminal/workspace/use-floating-workspace-panel'
 import type { OnboardingGate } from './startup/use-onboarding-and-feature-tips'
 
 import {
   AddProjectFromFolderDialog,
   AddRepoDialog,
-  ContextualTourOverlay,
   DeleteOldOrcaChatsDialog,
   DeleteWorktreeDialog,
   DiagramViewerModal,
-  DictationController,
-  FeatureTipsModal,
-  FeatureWallModal,
-  FloatingTerminalPanel,
   NativeChatAccountUsageDialog,
   NodeDistMirrorDialog,
   NonGitFolderDialog,
-  OnboardingFlow,
-  PetOverlay,
   PreservedBranchBatchReviewModal,
   ProjectAddedDialog,
   QuickOpen,
   RemoteServerUpdateDialog,
-  SetupGuideModal,
-  SetupGuideTelemetryObserver,
   SshPassphraseDialog,
   StatusBar,
   WorkspaceCleanupDialog
@@ -94,26 +68,16 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
   onboardingGate: OnboardingGate
 }): React.JSX.Element {
   const t = useTranslate()
-  const languageReady = useLanguageReadiness((state) => state.ready)
   const { mountedLazyModalIds, shouldMountAddRepoDialog } = useLazyModalMounts()
-  usePrefetchAvatarCapability()
   useLocalAgentCliUpdateCheck()
   const activeView = useAppStoreKey('activeView')
   const activeModal = useAppStoreKey('activeModal')
-  // Subscribe only to consumed settings so unrelated preferences cannot rerender every overlay.
-  const shouldMountDictation = useAppStore(
-    (s) => surfaceSettings.selectAppRootSurfaceVoiceEnabled(s) || s.dictationState !== 'idle'
-  )
-  const petEnabled = useAppStore(surfaceSettings.selectAppRootSurfacePetEnabled)
-  const telemetryOptedIn = useAppStore(surfaceSettings.selectAppRootSurfaceTelemetryOptedIn)
   const statusBarVisible = useAppStoreKey('statusBarVisible')
   const persistedUIReady = useAppStoreKey('persistedUIReady')
   useWorkspaceDialogPreloads(persistedUIReady)
-  const petVisible = useAppStoreKey('petVisible')
   const shouldMountUpdateCard = useAppStoreKey('updateStatus', (updateStatus) =>
     shouldMountUpdateCardForStatus(updateStatus)
   )
-  const activeContextualTourId = useAppStoreKey('activeContextualTourId')
   const hasSshCredentialRequest = useAppStoreKey(
     'sshCredentialQueue',
     (sshCredentialQueue) => sshCredentialQueue.length > 0
@@ -122,25 +86,6 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
 
   return (
     <>
-      {floatingWorkspace.shouldMountPanel ? (
-        <Suspense fallback={null}>
-          <OverlayBoundary
-            boundaryId="overlay.floating-workspace"
-            resetKey={floatingWorkspace.open}
-            title={t('auto.App.1b3024bcd6', 'The floating workspace hit an error.')}
-            description={t(
-              'auto.App.7cbfbf622f',
-              'Retry the floating workspace or close and reopen it.'
-            )}
-          >
-            <FloatingTerminalPanel
-              open={floatingWorkspace.open}
-              onOpenChange={floatingWorkspace.setOpenWithFocus}
-              tourInteractionSnapshot={floatingWorkspace.tourInteractionSnapshotRef.current}
-            />
-          </OverlayBoundary>
-        </Suspense>
-      ) : null}
       {statusBarVisible && !isSingleWorkspaceWindow() ? (
         <Suspense fallback={<div className="h-6 min-h-[24px] shrink-0 bg-shell-frame" />}>
           <OverlayBoundary
@@ -230,21 +175,6 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
             <QuickOpen />
           </ModalBoundary>
         ) : null}
-        {mountedLazyModalIds.has('setup-guide') ? (
-          <ModalBoundary boundaryId="modal.setup-guide" resetKey={activeModal === 'setup-guide'}>
-            <SetupGuideModal />
-          </ModalBoundary>
-        ) : null}
-        {mountedLazyModalIds.has('feature-wall') ? (
-          <ModalBoundary boundaryId="modal.feature-wall" resetKey={activeModal === 'feature-wall'}>
-            <FeatureWallModal />
-          </ModalBoundary>
-        ) : null}
-        {mountedLazyModalIds.has('feature-tips') ? (
-          <ModalBoundary boundaryId="modal.feature-tips" resetKey={activeModal === 'feature-tips'}>
-            <FeatureTipsModal />
-          </ModalBoundary>
-        ) : null}
       </Suspense>
       {mountedLazyModalIds.has('worktree-palette') ? (
         <ModalBoundary
@@ -255,24 +185,6 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
             <WorktreeJumpPalette />
           </Suspense>
         </ModalBoundary>
-      ) : null}
-      {persistedUIReady && !isSecondaryAppWindow() && (
-        <Suspense fallback={null}>
-          <SetupGuideTelemetryObserver />
-        </Suspense>
-      )}
-      {activeContextualTourId !== null && (
-        <Suspense fallback={null}>
-          <ContextualTourOverlay />
-        </Suspense>
-      )}
-      {/* Wait for UI hydration so default visibility cannot flash a saved-hidden pet. */}
-      {shouldRenderPetOverlay({ persistedUIReady, petEnabled, petVisible }) ? (
-        <Suspense fallback={null}>
-          <OverlayBoundary boundaryId="overlay.pet" resetKey={petVisible}>
-            <PetOverlay />
-          </OverlayBoundary>
-        </Suspense>
       ) : null}
       <MacosUpdateRequirementHost />
       <AppNotificationCards
@@ -291,20 +203,10 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
         </LazyBackgroundService>
         <McpStaleTerminalsStartupOffer />
       </OverlayBoundary>
-      {isSecondaryAppWindow() ? (
-        <SecondaryStarNagRunObserver />
-      ) : (
-        <StarNagAgentValueMomentObserver />
-      )}
       <LanguagePackDiscoveryHost
         onboardingKnown={onboardingGate.onboarding !== null}
         onboardingVisible={onboardingGate.shouldRender}
       />
-      <PluginInstallTrustDialogHost />
-      {/* Mount once per session; the internal gate selects pre-telemetry users (telemetry-plan.md §First-launch experience). */}
-      <OverlayBoundary boundaryId="overlay.telemetry-first-launch" resetKey={telemetryOptedIn}>
-        <TelemetryFirstLaunchSurface />
-      </OverlayBoundary>
       <OverlayBoundary boundaryId="overlay.zoom" resetKey={activeView}>
         <ZoomOverlay />
       </OverlayBoundary>
@@ -351,39 +253,6 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
       >
         <CrashReportDialog />
       </ModalBoundary>
-      {onboardingGate.onboarding && onboardingGate.shouldRender
-        ? createPortal(
-            <Suspense fallback={null}>
-              <RecoverableRenderErrorBoundary
-                boundaryId="modal.onboarding"
-                surface="modal"
-                className="fixed inset-0 z-40 bg-background"
-                title={t('auto.App.f02d37278a', 'Onboarding hit an error.')}
-                description={t(
-                  'auto.App.221a95ba38',
-                  'Retry onboarding or close it and continue in the app.'
-                )}
-              >
-                {languageReady ? (
-                  <OnboardingFlow
-                    onboarding={onboardingGate.onboarding}
-                    onOnboardingChange={onboardingGate.setOnboarding}
-                  />
-                ) : (
-                  <OnboardingLanguageLoading />
-                )}
-              </RecoverableRenderErrorBoundary>
-            </Suspense>,
-            document.body
-          )
-        : null}
-      {shouldMountDictation && (
-        <Suspense fallback={null}>
-          <OverlayBoundary boundaryId="overlay.dictation" resetKey={activeView}>
-            <DictationController />
-          </OverlayBoundary>
-        </Suspense>
-      )}
       <OverlayBoundary boundaryId="overlay.recent-tab-switcher" resetKey={activeView}>
         <RecentTabSwitcher />
       </OverlayBoundary>

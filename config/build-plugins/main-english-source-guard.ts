@@ -123,6 +123,11 @@ export function createMainEnglishSourceGuardPlugin(): Plugin {
       if (error || !active) {
         return
       }
+      // Only the plugin language-pack registry consumes this main-process asset.
+      if (!this.getModuleInfo(REGISTRY_PATH)) {
+        active = false
+        return
+      }
       assetModuleId = checkMainEnglishSourceGraph({
         moduleIds: this.getModuleIds(),
         moduleInfo: (id) => this.getModuleInfo(id)

@@ -11,7 +11,6 @@ import {
   useBrowserChromeToolFold
 } from './use-browser-chrome-tool-fold'
 import {
-  BrowserAnnotateToolButton,
   BrowserAnnotateToolMenuItems,
   type BrowserChromeElementTools,
   type BrowserChromeMarkupTool,
@@ -25,7 +24,6 @@ const BASE_FOLD_STAGES: readonly BrowserChromeFoldStage[] = [
   'reload',
   'back'
 ]
-const EXTENSION_FOLD_STAGES: readonly BrowserChromeFoldStage[] = ['extensions', ...BASE_FOLD_STAGES]
 
 export type BrowserChromeOverflowMenuProps = {
   triggerRef: React.RefObject<HTMLButtonElement | null>
@@ -49,8 +47,6 @@ export function BrowserChromeToolbar({
   reloadLabel,
   reloadShowsStop = false,
   includeReloadInOverflow = true,
-  extensionActions,
-  elementTools,
   markup,
   notes,
   shareControl,
@@ -84,10 +80,7 @@ export function BrowserChromeToolbar({
   const t = useTranslate()
   const rowRef = useRef<HTMLDivElement>(null)
   const overflowTriggerRef = useRef<HTMLButtonElement>(null)
-  const folded = useBrowserChromeToolFold(
-    rowRef,
-    extensionActions == null ? BASE_FOLD_STAGES : EXTENSION_FOLD_STAGES
-  )
+  const folded = useBrowserChromeToolFold(rowRef, BASE_FOLD_STAGES)
   const backFolded = folded.has('back')
   const forwardFolded = folded.has('forward')
   const reloadFolded = folded.has('reload')
@@ -148,30 +141,14 @@ export function BrowserChromeToolbar({
     >
       {shareControl}
       {!annotateFolded ? (
-        elementTools ? (
-          <BrowserAnnotateToolButton
-            tools={elementTools}
-            markup={markup}
-            notes={notes}
-            showTourAnchors={showTourAnchors}
-          />
-        ) : (
-          <MarkupDrawButton
-            onClick={markup.onToggle}
-            disabled={markup.disabled}
-            active={markup.active}
-            surfaceActive={markup.canShowDiscoveryHint}
-          />
-        )
+        <MarkupDrawButton
+          onClick={markup.onToggle}
+          disabled={markup.disabled}
+          active={markup.active}
+          surfaceActive={markup.canShowDiscoveryHint}
+        />
       ) : null}
-      <span
-        className="flex shrink-0 items-center"
-        // Keep the browsing tour's annotate step anchored to ⋯ when the annotate button itself is folded.
-        {...(showTourAnchors && annotateFolded && elementTools
-          ? { 'data-contextual-tour-target': 'browser-annotation-control' }
-          : {})}
-      >
-        {extensionActions?.(folded.has('extensions'), overflowTriggerRef)}
+      <span className="flex shrink-0 items-center">
         {overflowMenu({
           triggerRef: overflowTriggerRef,
           deferUntilClose,
@@ -179,7 +156,7 @@ export function BrowserChromeToolbar({
           navigationItems,
           annotateToolItems: (
             <BrowserAnnotateToolMenuItems
-              tools={elementTools}
+              tools={null}
               markup={markup}
               notes={notes}
               includeAnnotate={annotateFolded}
