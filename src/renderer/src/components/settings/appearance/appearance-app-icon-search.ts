@@ -11,6 +11,7 @@ export const getAppIconEntries = createLocalizedCatalog((): SettingsSearchEntry[
       'Appears in the Dock and window switcher.'
     ),
     keywords: [
+      'jar',
       ...translateSearchKeyword(
         'auto.components.settings.appearance.search.2cfb3420c0',
         'app icon'

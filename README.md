@@ -1,8 +1,8 @@
-# Orca Lite
+# <img src="resources/icon.png" width="40" alt="" /> Orca Lite
 
 Orca Lite is an Apple Silicon Mac app for running coding agents in parallel. Open a folder or Git repository, split terminals, and review changes in the file explorer. Use Chat and Tasks alongside your terminals, or connect to an existing machine over SSH.
 
-[Download v0.2.1 for Apple Silicon](https://github.com/jarkeeper/orca/releases/download/lite-v0.2.1/Orca-Lite-0.2.1-arm64.dmg) · [SHA-256 checksums](https://github.com/jarkeeper/orca/releases/download/lite-v0.2.1/SHA256SUMS.txt) · [Release notes](https://github.com/jarkeeper/orca/releases/tag/lite-v0.2.1)
+[Download v0.2.2 for Apple Silicon](https://github.com/jarkeeper/orca/releases/download/lite-v0.2.2/Orca-Lite-0.2.2-arm64.dmg) · [SHA-256 checksums](https://github.com/jarkeeper/orca/releases/download/lite-v0.2.2/SHA256SUMS.txt) · [Release notes](https://github.com/jarkeeper/orca/releases/tag/lite-v0.2.2)
 
 ## Install on macOS
 

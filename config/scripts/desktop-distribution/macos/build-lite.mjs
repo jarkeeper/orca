@@ -8,7 +8,7 @@ if (process.platform !== 'darwin' || process.arch !== 'arm64') {
   throw new Error('Orca Lite requires an Apple Silicon Mac to package.')
 }
 
-const version = '0.2.1'
+const version = '0.2.2'
 const output = resolve('dist/lite')
 const app = join(output, 'mac-arm64', 'Orca Lite.app')
 const filename = `Orca-Lite-${version}-arm64.dmg`
