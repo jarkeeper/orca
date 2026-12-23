@@ -11,12 +11,13 @@ export const getAppIconEntries = createLocalizedCatalog((): SettingsSearchEntry[
       'Appears in the Dock and window switcher.'
     ),
     keywords: [
-      'jar',
       ...translateSearchKeyword(
         'auto.components.settings.appearance.search.2cfb3420c0',
         'app icon'
       ),
-      ...translateSearchKeyword('auto.components.settings.appearance.search.1f2880a9d5', 'orca'),
+      ...translateSearchKeyword('auto.components.settings.appearance.search.1f2880a9d5', 'orca', {
+        aliases: ['jar']
+      }),
       ...translateSearchKeyword('auto.components.settings.appearance.search.d18b54ca90', 'dock'),
       ...translateSearchKeyword('auto.components.settings.appearance.search.e5bc35d59e', 'window'),
       ...translateSearchKeyword(

@@ -16,7 +16,11 @@ export function LandingBrand(): React.JSX.Element {
   const t = useTranslate()
   return (
     <>
-      <img src={logo} alt="" className="size-24 @max-xs:size-14" />
+      <img
+        src={logo}
+        alt={t('auto.components.Landing.520304a067', 'Orca logo')}
+        className="size-24 @max-xs:size-14"
+      />
       <h1 className="text-4xl @max-xs:text-xl font-bold text-foreground tracking-tight">
         {t('auto.components.Landing.6ca6ff404e', 'ORCA')}
       </h1>

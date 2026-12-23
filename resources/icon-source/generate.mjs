@@ -36,6 +36,12 @@ function separateLid(image, gapCenter, transparent) {
   const row = Math.floor(image.height * gapCenter)
   const start = row * image.width * 4
   for (let i = start; i < start + image.width * 4; i += 4) {
+    if (image.width === 16) {
+      // At 16px the lid spans two fractional rows. Keep its coverage above the gap.
+      const above = i - image.width * 4
+      const value = Math.min(255, image.data[above] + image.data[i])
+      image.data.fill(value, above, above + 3)
+    }
     image.data.fill(0, i, i + (transparent ? 4 : 3))
   }
 }
