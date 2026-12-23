@@ -97,10 +97,18 @@ export async function isAgentCliAutoUpdateEligible({
 
   const home = homedir()
   const { program, realPath, env, unwritableDirectory } = cli
+  const versionPath = join(home, '.local/share/claude/versions', installedVersion)
+  const bundlePrefix = join(dirname(versionPath), 'bundles', `${installedVersion}@`)
+  const bundle =
+    process.platform === 'darwin' &&
+    realPath.startsWith(bundlePrefix) &&
+    /^[a-f0-9]+[.][a-f0-9]+[/]claude[.]app[/]Contents[/]MacOS[/]claude$/.test(
+      realPath.slice(bundlePrefix.length)
+    )
   if (
     unwritableDirectory ||
     program !== join(home, '.local/bin/claude') ||
-    realPath !== join(home, '.local/share/claude/versions', installedVersion) ||
+    (realPath !== versionPath && !bundle) ||
     env.HOME !== home ||
     env.CLAUDE_CONFIG_DIR ||
     disablesUpdates(userEnv) ||
@@ -112,7 +120,8 @@ export async function isAgentCliAutoUpdateEligible({
   try {
     if (
       (await realpath(dirname(program))) !== dirname(program) ||
-      resolve(dirname(program), await readlink(program)) !== realPath ||
+      resolve(dirname(program), await readlink(program)) !== versionPath ||
+      (bundle && resolve(dirname(versionPath), await readlink(versionPath)) !== realPath) ||
       (await realpath(program)) !== realPath
     ) {
       return false

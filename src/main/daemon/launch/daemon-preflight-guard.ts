@@ -38,6 +38,9 @@ export function resolvePreflightRequiredNonce(
     : undefined
 }
 
+export const UNCONFIRMED_DAEMON_STOP =
+  'Daemon replacement aborted: the existing daemon could not be confirmed stopped'
+
 export function throwPreflightPreserveError(params: {
   error: unknown
   unprovenOwners?: readonly (DaemonPidOwner | null | undefined)[]
@@ -64,7 +67,7 @@ export function throwPreflightPreserveError(params: {
     throw params.ownershipError(
       params.blocked
         ? 'Daemon replacement aborted: a restart blocked adoption of the existing daemon'
-        : 'Daemon replacement aborted: the existing daemon could not be confirmed stopped'
+        : UNCONFIRMED_DAEMON_STOP
     )
   }
   throw params.error

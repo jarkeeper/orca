@@ -3,7 +3,6 @@ import { Kanban } from 'lucide-react'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
-import { ScrollToCurrentWorkspaceToolbarButton } from '../worktree-list/navigation/ScrollToCurrentWorkspaceToolbarButton'
 import { SidebarSettingsHelpMenu } from './SidebarSettingsHelpMenu'
 import { selectAppRailVisible } from '@/components/app-rail/app-rail-layout'
 import { useTranslate } from '@/i18n/use-translate'
@@ -43,7 +42,6 @@ const SidebarToolbar = React.memo(function SidebarToolbar({
           <SidebarSettingsHelpMenu projectScoped={projectScoped} />
         </div>
         <div className="flex items-center gap-1">
-          <ScrollToCurrentWorkspaceToolbarButton />
           {/* Unmounted for new profiles, so its one-time "moved" hint never runs either. */}
           {workspaceBoardAvailable && !projectScoped ? (
             <WorkspaceBoardToolbarButton {...boardProps} />

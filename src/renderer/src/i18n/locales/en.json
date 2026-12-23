@@ -36074,5 +36074,24 @@
     "noticeSettingsLink": "Settings › Agents",
     "turnOff": "Turn off",
     "gotIt": "Got it"
+  },
+  "liteHome": {
+    "working": "Working",
+    "attention": "Needs input",
+    "done": "Done",
+    "idle": "Idle",
+    "cpu": "CPU",
+    "memory": "Memory",
+    "terminals": "Terminals",
+    "agents": "Agents across workspaces",
+    "empty": "No agents running",
+    "agent": "Agent",
+    "status": "Status",
+    "local": "Orca on this computer",
+    "back": "Back",
+    "title": "Home",
+    "overview": "Overview",
+    "usage": "Usage",
+    "start": "Start an agent in a terminal or Chat to see its activity here."
   }
 }

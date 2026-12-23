@@ -1,3 +1,4 @@
+import { UNCONFIRMED_DAEMON_STOP } from './daemon-preflight-guard'
 import type { DaemonReplaceReason } from '../../../shared/telemetry/daemon-lifecycle-telemetry'
 import {
   sameEndpointIdentity,
@@ -247,9 +248,7 @@ export async function recoverUnresponsivePreflightIncumbent(params: {
         params.onIncumbentReplaced?.(killOutcome.observedLiveOwner, { unprovenLiveOwner: true })
       }
       params.signal?.throwIfAborted()
-      throw ownershipError(
-        'Daemon replacement aborted: the existing daemon could not be confirmed stopped'
-      )
+      throw ownershipError(UNCONFIRMED_DAEMON_STOP)
     }
   }
   if (!killOutcome.killed && attributedReason) {

@@ -5,7 +5,7 @@ import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useRemoteServerUpdates } from '@/runtime/hosts/updates/use-remote-server-updates'
 import { useShallow } from '@/store/shallow'
 import { wslHostsAvailable } from '@/runtime/hosts/wsl/use-wsl-hosts-enabled'
-import { useAgentCliUpdateGroups } from '@/components/agent-cli-update/use-agent-cli-update-groups'
+
 import {
   localNativeChatRestartStore,
   useLocalRestartOffersEnabled,
@@ -26,7 +26,6 @@ import {
   type ResumeHostSummary
 } from './attention-summary'
 import {
-  agentCliUpdatesFact,
   appUpdateNotice,
   serverUpdatesNotice,
   skillUpdateNotice,
@@ -134,7 +133,6 @@ export function useStatusBarAttention(): StatusBarAttention {
     useShallow((state) => pendingWslRuntimeUpdateHostIds(state, wslHostsAvailable()))
   )
   const skillRun = useLatestSkillUpdateRun()
-  const cliGroups = useAgentCliUpdateGroups()
 
   const hosts = useMemo(() => {
     const all: AttentionHost[] = []
@@ -174,10 +172,5 @@ export function useStatusBarAttention(): StatusBarAttention {
       ].filter((notice): notice is AttentionUpdateNotice => notice !== null),
     [updateStatus, serverUpdates, serversRunning, wslPendingHostIds, skillRun, t]
   )
-  const cliFact = useMemo(
-    () => agentCliUpdatesFact(cliGroups.flatMap((group) => group.rows)),
-    [cliGroups]
-  )
-
-  return { hosts, notices, cliGroups, cliFact }
+  return { hosts, notices, cliGroups: [], cliFact: null }
 }

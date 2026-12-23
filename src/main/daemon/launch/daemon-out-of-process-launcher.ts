@@ -19,7 +19,7 @@ import * as macFork from '../executable-host/macos/macos-daemon-fork-reason'
 import { launchMacDaemonFromStableBundle } from '../executable-host/macos/macos-daemon-launchd'
 import { DAEMON_RECOVERY_BUDGET_MS } from './daemon-recovery-budget'
 import { getDaemonPidPath, type DaemonLauncher, type DaemonProcessHandle } from './daemon-spawner'
-import { type DaemonLaunchPolicy, prepareDaemonReplacement } from './daemon-replacement-preflight'
+import { type DaemonLaunchPolicy, runPreflight } from './daemon-retirement-recovery'
 export type { DaemonLaunchPolicy }
 import { createSameProtocolHandoverAttempt } from './daemon-live-handover'
 import { resolveDaemonFdClosingExec } from './daemon-fd-closing-exec'
@@ -223,7 +223,7 @@ export function createOutOfProcessLauncher(
                 }
               })
         signal?.throwIfAborted()
-        const preservedHandle = await prepareDaemonReplacement({
+        const preservedHandle = await runPreflight(pidPath, {
           runtimeDir,
           socketPath,
           tokenPath,

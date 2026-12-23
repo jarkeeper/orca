@@ -66,6 +66,9 @@ export function isRailDestinationShown(
   s: Pick<AppState, 'settings'> & Partial<Pick<AppState, 'appRailPreview'>>,
   id: AppRailDestinationId
 ): boolean {
+  if (id === 'automations' || id === 'artifacts' || id === 'plugins') {
+    return false
+  }
   if (id === 'skills' && !s.settings?.skillsPageAvailable) {
     return false
   }

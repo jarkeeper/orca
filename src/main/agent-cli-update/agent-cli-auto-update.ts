@@ -1,3 +1,4 @@
+import { shouldAutoUpdateLiteClis } from '../../shared/settings/lite-settings'
 import { createAgentCliSchedule } from './agent-cli-schedule'
 import { ReceiptHistory } from './agent-cli-receipt-history'
 import { agentCliAutoUpdateOffer, cachedTarget } from './agent-cli-auto-update-offer'
@@ -33,7 +34,7 @@ type Fence = ReturnType<typeof captureAgentCliPolicy>
 
 export function createAgentCliAutoUpdate(
   store: Pick<RuntimeStore, 'getSettings' | 'onSettingsChanged'>,
-  busy: () => boolean,
+  busy: (agent?: string) => boolean,
   notify: (state: AgentCliAutoUpdateState) => void
 ) {
   let controller: AbortController | undefined
@@ -48,7 +49,27 @@ export function createAgentCliAutoUpdate(
     effectiveAgentCliUpdateMode(store.getSettings(), getActiveAgentCliPolicy()) === 'auto' &&
     allowed(fence)
   const queued = () => (started ? undefined : controller)
-  const schedule = createAgentCliSchedule(store, automatic, busy, evaluate, queued, notify, recover)
+  const schedule = createAgentCliSchedule(
+    store,
+    automatic,
+    busy,
+    evaluate,
+    queued,
+    notify,
+    recover,
+    async (fence, signal) => {
+      if (!shouldAutoUpdateLiteClis()) {
+        return
+      }
+      const { updateStandaloneClis } = await import('./standalone-cli-updates')
+      const settings = store.getSettings()
+      await updateStandaloneClis(
+        settings,
+        signal,
+        (agent) => automatic(fence) && settings === store.getSettings() && !busy(agent)
+      )
+    }
+  )
 
   async function autoPlan(fence = captureAgentCliPolicy()) {
     const valid = () => !disposed && automatic(fence) && !busy()

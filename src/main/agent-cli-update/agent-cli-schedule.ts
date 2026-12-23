@@ -15,14 +15,17 @@ export function createAgentCliSchedule(
   evaluate: (fence: Fence) => Promise<unknown>,
   queued: () => AbortController | undefined,
   notify: (state: AgentCliAutoUpdateState) => void,
-  start: () => Promise<void>
+  start: () => Promise<void>,
+  standalone?: (fence: Fence, signal: AbortSignal) => Promise<void>
 ) {
   let current = captureAgentCliPolicy()
+  let checking: AbortController | undefined
   let timer: NodeJS.Timeout | undefined
   let stop: (() => void) | undefined | null
   function cancel() {
     clearTimeout(timer)
     timer = undefined
+    checking?.abort()
     queued()?.abort()
   }
   const unsubscribe = onTeamCapabilitiesInvalidated(() => {
@@ -51,7 +54,13 @@ export function createAgentCliSchedule(
       const due = timer
       const fence = captureAgentCliPolicy()
       try {
-        if (automatic(fence) && !busy()) {
+        if (automatic(fence) && standalone) {
+          checking = new AbortController()
+          await standalone(fence, checking.signal).catch((error) =>
+            console.warn('[agent-cli-update] Standalone check failed', error)
+          )
+        }
+        if (due === timer && automatic(fence) && !busy()) {
           if (!cachedTarget()) {
             const releases = await import('./agent-cli-latest-release')
             if (automatic(fence)) {

@@ -2,7 +2,7 @@ import { Minimize2 } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { TOGGLE_TERMINAL_PANE_EXPAND_EVENT } from '@/constants/terminal'
-import { ActivityTitlebarControls } from '../../components/activity/ActivityTitlebarControls'
+
 import { useAppStore } from '../../store/index'
 import { RightSidebarToggle } from './RightSidebarToggle'
 import { selectActiveTerminalChromeState } from './active-terminal-chrome-selector'
@@ -25,9 +25,7 @@ export function TitlebarMainStrip({ layout }: { layout: AppChromeLayout }): Reac
 
   return (
     <>
-      {layout.activeView === 'activity' ? (
-        <ActivityTitlebarControls />
-      ) : layout.creationLayoutActive ? null : (
+      {layout.creationLayoutActive ? null : (
         <div
           id="titlebar-tabs"
           className={`flex flex-1 min-w-0 self-stretch${!layout.workspaceChromeActive ? ' invisible pointer-events-none' : ''}`}

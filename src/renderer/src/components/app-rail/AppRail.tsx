@@ -1,31 +1,16 @@
 import { appStoreActions } from '@/store/actions'
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react'
-import {
-  Blocks,
-  BookOpen,
-  CalendarClock,
-  Files,
-  Layers,
-  List,
-  PanelLeftDashed,
-  Smartphone
-} from 'lucide-react'
+import { BookOpen, House, Settings, Layers, List, PanelLeftDashed, Smartphone } from 'lucide-react'
 import { useAppStore } from '@/store/index'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { useTranslate } from '@/i18n/use-translate'
-import { useHelpMenuController } from '@/components/sidebar/chrome/help-menu-controller'
+
 import { nextAppRailFocusIndex } from './app-rail-roving-focus'
 import { WORKSPACE_LIST_REGION_ID, selectAppRailAutoHide } from './app-rail-layout'
 import { AppRailFrame } from './AppRailFrame'
 import { trackAppRailAutoHideToggled } from './app-rail-telemetry'
 import { activateListRailItem, navigateFromRail } from './app-rail-navigation'
-import {
-  decodeRailListState,
-  selectRailListState,
-  selectRevealCurrentShown
-} from './app-rail-list-state'
-import { ActivityRailButton } from './ActivityRailButton'
-import { RevealCurrentRailButton } from './RevealCurrentRailButton'
+import { decodeRailListState, selectRailListState } from './app-rail-list-state'
 import { WorkspaceBoardRailButton } from './WorkspaceBoardRailButton'
 import { isWorkspaceBoardAvailable } from '../../../../shared/settings/workspace-board-availability'
 import {
@@ -39,7 +24,7 @@ import {
 } from './AppRailButton'
 import { AppRailMoreMenu, useAppRailSlotCapacity } from './AppRailMoreMenu'
 import { AppRailCustomizeMenu, type AppRailCustomizeRow } from './AppRailCustomizeMenu'
-import { AppRailAccountMenu } from './AppRailAccountMenu'
+
 import { partitionAppRail } from './app-rail-overflow'
 import { railItemOwningFocus } from './app-rail-focus-ownership'
 import { useWorkspaceListRegionPresent } from './workspace-list-region-presence'
@@ -64,8 +49,10 @@ export function AppRail({
 }): React.JSX.Element {
   const t = useTranslate()
   const railListState = useAppStore(selectRailListState)
-  const { workspacesActive, activityActive, listShowsWorkspaces, activityInbox } =
-    decodeRailListState(railListState)
+  const { workspacesActive, listShowsWorkspaces } = decodeRailListState(railListState)
+  const homeActive = useAppStoreKey('activeView', (view) => view === 'activity')
+  const homeLabel = t('liteHome.title', 'Home')
+  const settingsLabel = t('auto.components.sidebar.SidebarSettingsHelpMenu.a428c25998', 'Settings')
   const settingsActive = useAppStoreKey('activeView', (activeView) => activeView === 'settings')
   const skillsPageAvailable = useAppStoreKey(
     'settings',
@@ -76,7 +63,6 @@ export function AppRail({
   const shownDestinationsKey = useAppStore(selectShownRailDestinationsKey)
   const currentDestination = useAppStore(selectCurrentRailDestination)
   const listRegionPresent = useWorkspaceListRegionPresent()
-  const help = useHelpMenuController(null, 'grouped')
 
   const toolbarRef = useRef<HTMLDivElement | null>(null)
   const [toolbar, setToolbar] = useState<HTMLDivElement | null>(null)
@@ -95,18 +81,12 @@ export function AppRail({
   useLayoutEffect(
     () =>
       useAppStore.subscribe((state, prev) => {
-        // Leaving or entering Workspaces adds or frees Reveal current's slot, which can swap More and Customize
-        // (e.g. picking a folded page from More), so it is sampled like a Customize change.
         const shownChanged =
           (state.settings !== prev.settings || state.appRailPreview !== prev.appRailPreview) &&
           selectShownRailDestinationsKey(state) !== selectShownRailDestinationsKey(prev)
-        // Opening or closing the list (Mod+B) on Workspaces adds or frees that slot too. Elsewhere the list toggle moves
-        // nothing on the rail, so it is not sampled (an unconsumed sample could later pull focus back to the rail).
         if (
           toolbarRef.current &&
-          (shownChanged ||
-            selectRevealCurrentShown(state) !== selectRevealCurrentShown(prev) ||
-            selectRailListState(state) !== selectRailListState(prev))
+          (shownChanged || selectRailListState(state) !== selectRailListState(prev))
         ) {
           // A second change before the commit must not drop the owner the first one sampled.
           transitionOwnerRef.current =
@@ -117,13 +97,8 @@ export function AppRail({
   )
   // Hidden destinations are left out before partitioning; hidden is never folded.
   const shownDestinations = shownRailDestinationsFromKey(shownDestinationsKey)
-  // Reveal current sits above the account button only while the Workspaces list is in front (its rows are what it
-  // scrolls to). Like Activity, it never folds, so each takes one slot before partitioning.
-  const revealCurrentShown = workspacesActive && listVisible
-  // The board is a drawer off the Workspaces list, so its toggle shows under the same condition.
-  const workspaceBoardShown = revealCurrentShown && workspaceBoardAvailable
-  const fixedExtraSlots =
-    (activityInbox ? 1 : 0) + (revealCurrentShown ? 1 : 0) + (workspaceBoardShown ? 1 : 0)
+  const workspaceBoardShown = workspacesActive && listVisible && workspaceBoardAvailable
+  const fixedExtraSlots = 1 + (workspaceBoardShown ? 1 : 0)
   const partition = partitionAppRail(
     shownDestinations.length,
     Math.max(0, capacity - fixedExtraSlots)
@@ -133,26 +108,25 @@ export function AppRail({
   const destinationActive = (id: AppRailDestinationId): boolean => id === currentDestination
 
   const renderedItems: AppRailItemId[] = [
+    'home',
     'workspaces',
-    ...(activityInbox ? (['activity'] as const) : []),
     ...railDestinations,
     partition.more ? 'more' : 'customize',
-    ...(revealCurrentShown ? (['revealCurrent'] as const) : []),
     ...(workspaceBoardShown ? (['workspaceBoard'] as const) : []),
-    'account'
+    'settings'
   ]
   const shownCurrentDestination =
     currentDestination && shownDestinations.includes(currentDestination) ? currentDestination : null
-  const activeItem: AppRailItemId | null = workspacesActive
-    ? 'workspaces'
-    : activityActive
-      ? 'activity'
+  const activeItem: AppRailItemId | null = homeActive
+    ? 'home'
+    : workspacesActive
+      ? 'workspaces'
       : shownCurrentDestination
         ? railDestinations.includes(shownCurrentDestination)
           ? shownCurrentDestination
           : 'more'
         : settingsActive
-          ? 'account'
+          ? 'settings'
           : null
   const [lastFocusedItem, setLastFocusedItem] = useState<AppRailItemId | null>(null)
   const tabStopItem =
@@ -228,16 +202,12 @@ export function AppRail({
     switch (id) {
       case 'tasks':
         return t('auto.components.sidebar.SidebarNav.fee535205b', 'Tasks')
-      case 'automations':
-        return t('auto.components.sidebar.SidebarNav.f323383e9a', 'Automations')
-      case 'artifacts':
-        return t('auto.components.sidebar.SidebarNav.artifacts', 'Artifacts')
       case 'skills':
         return t('auto.components.sidebar.SidebarNav.skills', 'Skills')
-      case 'plugins':
-        return t('auto.components.settings.PluginsSettingsSection.title', 'Plugins')
       case 'mobile':
         return t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Orca Mobile')
+      default:
+        return ''
     }
   }
   const destinationIcon = (
@@ -250,21 +220,21 @@ export function AppRail({
     switch (id) {
       case 'tasks':
         return <List {...props} />
-      case 'automations':
-        return <CalendarClock {...props} />
-      case 'artifacts':
-        return <Files {...props} />
       case 'skills':
         return <BookOpen {...props} />
-      case 'plugins':
-        return <Blocks {...props} />
       case 'mobile':
         return <Smartphone {...props} />
+      default:
+        return null
     }
   }
   const shownDestinationSet = new Set<AppRailDestinationId>(shownDestinations)
   const customizeRows: AppRailCustomizeRow[] = APP_RAIL_DESTINATION_IDS.filter(
-    (id) => id !== 'plugins' && (id !== 'skills' || skillsPageAvailable)
+    (id) =>
+      id !== 'automations' &&
+      id !== 'artifacts' &&
+      id !== 'plugins' &&
+      (id !== 'skills' || skillsPageAvailable)
   ).map((id) => ({
     id,
     label: destinationLabel(id),
@@ -284,7 +254,7 @@ export function AppRail({
       appStoreActions.updateAppRailPreferences({ appRailAutoHide: !autoHide })
     }
   })
-  const openSettings = (): void => useAppStore.getState().openSettingsPage()
+  const openSettings = appStoreActions.openSettingsPage
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>): void => {
     const items = Array.from(
@@ -294,13 +264,6 @@ export function AppRail({
     const target = event.target
     const index = target instanceof HTMLElement ? items.indexOf(target) : -1
     if (index === -1) {
-      return
-    }
-    // The account button is last, so ArrowDown opens its menu (Radix's trigger key) instead of wrapping to the top.
-    if (
-      event.key === 'ArrowDown' &&
-      items[index].getAttribute(APP_RAIL_ITEM_ATTRIBUTE) === 'account'
-    ) {
       return
     }
     const next = nextAppRailFocusIndex(event.key, index, items.length)
@@ -329,7 +292,6 @@ export function AppRail({
       label={navigationLabel}
       style={style}
     >
-      {/* Why pb-1: the account button lines up with the list footer icons and its focus ring stays unclipped. */}
       <div
         ref={attachToolbar}
         role="toolbar"
@@ -340,6 +302,22 @@ export function AppRail({
         onFocus={handleFocus}
       >
         <div className="flex flex-col items-center gap-3.5">
+          <RailItem tooltip={homeLabel}>
+            <AppRailButton
+              itemId="home"
+              label={homeLabel}
+              active={homeActive}
+              tabStop={tabStopItem === 'home'}
+              icon={
+                <House
+                  size={APP_RAIL_ICON_SIZE}
+                  strokeWidth={APP_RAIL_ICON_STROKE_WIDTH}
+                  aria-hidden
+                />
+              }
+              onClick={() => navigateFromRail(() => appStoreActions.openActivityPage())}
+            />
+          </RailItem>
           <RailItem tooltip={workspacesLabel}>
             <AppRailButton
               itemId="workspaces"
@@ -363,17 +341,6 @@ export function AppRail({
               }
             />
           </RailItem>
-          {activityInbox ? (
-            <ActivityRailButton
-              active={activityActive}
-              expanded={listShowsWorkspaces ? undefined : listVisible}
-              controls={
-                !listShowsWorkspaces && listRegionPresent ? WORKSPACE_LIST_REGION_ID : undefined
-              }
-              tabStop={tabStopItem === 'activity'}
-              onClick={() => navigateFromRail(() => activateListRailItem(useAppStore, 'activity'))}
-            />
-          ) : null}
           {railDestinations.map((id) => (
             <RailItem key={id} tooltip={destinationLabel(id)}>
               <AppRailButton
@@ -405,22 +372,26 @@ export function AppRail({
           )}
         </div>
         <div className="flex flex-col items-center gap-3.5">
-          {revealCurrentShown ? (
-            <RevealCurrentRailButton tabStop={tabStopItem === 'revealCurrent'} />
-          ) : null}
           {workspaceBoardShown ? (
             <WorkspaceBoardRailButton tabStop={tabStopItem === 'workspaceBoard'} />
           ) : null}
-          <AppRailAccountMenu
-            help={help}
-            milestones={null}
-            settingsActive={settingsActive}
-            onOpenSettings={openSettings}
-            tabStop={tabStopItem === 'account'}
-          />
+          <RailItem tooltip={settingsLabel}>
+            <AppRailButton
+              itemId="settings"
+              label={settingsLabel}
+              active={settingsActive}
+              tabStop={tabStopItem === 'settings'}
+              icon={
+                <Settings
+                  size={APP_RAIL_ICON_SIZE}
+                  strokeWidth={APP_RAIL_ICON_STROKE_WIDTH}
+                  aria-hidden
+                />
+              }
+              onClick={openSettings}
+            />
+          </RailItem>
         </div>
-        {/* Rendered outside the account menu so Send Feedback's dialog survives the menu closing. */}
-        {help.dialog}
       </div>
     </AppRailFrame>
   )

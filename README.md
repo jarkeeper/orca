@@ -2,7 +2,7 @@
 
 Orca Lite is an Apple Silicon Mac app for running coding agents in parallel. Open a folder or Git repository, split terminals, and review changes in the file explorer. Use Chat and Tasks alongside your terminals, or connect to an existing machine over SSH.
 
-[Download v0.2.0 for Apple Silicon](https://github.com/jarkeeper/orca/releases/download/lite-v0.2.0/Orca-Lite-0.2.0-arm64.dmg) · [SHA-256 checksums](https://github.com/jarkeeper/orca/releases/download/lite-v0.2.0/SHA256SUMS.txt) · [Release notes](https://github.com/jarkeeper/orca/releases/tag/lite-v0.2.0)
+[Download v0.2.1 for Apple Silicon](https://github.com/jarkeeper/orca/releases/download/lite-v0.2.1/Orca-Lite-0.2.1-arm64.dmg) · [SHA-256 checksums](https://github.com/jarkeeper/orca/releases/download/lite-v0.2.1/SHA256SUMS.txt) · [Release notes](https://github.com/jarkeeper/orca/releases/tag/lite-v0.2.1)
 
 ## Install on macOS
 
@@ -11,6 +11,12 @@ Orca Lite is an Apple Silicon Mac app for running coding agents in parallel. Ope
 3. Open Orca Lite from Applications. This build is ad hoc signed and has no Apple notarization. If macOS blocks it, review [Apple’s guidance on opening downloaded apps](https://support.apple.com/en-us/102445) before deciding whether to proceed.
 
 Install Lite updates manually. Lite uses a separate profile from upstream Orca. Back up important work before upgrading.
+
+## Monitor agents
+
+Choose **Home** on the left rail for live agent status and local CPU and memory usage. **Usage** shows activity and provider statistics. Choose **Workspaces** to return to your terminals.
+
+On macOS, Lite checks for CLI updates at startup and hourly. It updates supported, user-owned standalone installations of Claude Code, Codex and OpenCode between sessions. Custom commands, managed packages and installations requiring administrator access stay manual. Use **Settings → Agents** to turn off CLI updates.
 
 ## Start a workspace
 

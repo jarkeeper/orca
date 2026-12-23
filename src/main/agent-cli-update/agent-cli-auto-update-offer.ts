@@ -36,7 +36,10 @@ export async function agentCliAutoUpdateOffer(
     release: { fresh: true, value: targetVersion },
     userEnv: await hostShellEnvironment()
   }
-  const installedVersion = basename(cli.realPath)
+  const installedVersion =
+    basename(cli.realPath) === 'claude' && process.platform === 'darwin'
+      ? (/[/]versions[/]bundles[/]([0-9.]+)@/.exec(cli.realPath)?.[1] ?? '')
+      : basename(cli.realPath)
   return (await isAgentCliAutoUpdateEligible({ ...candidate, cli, installedVersion }))
     ? { candidate, cli, targetVersion, settings, installedVersion }
     : undefined

@@ -1,4 +1,4 @@
-import { liteSettings } from './lite-settings'
+import { liteSettings, shouldAutoUpdateLiteClis } from './lite-settings'
 import type { GlobalSettings } from './global-settings-types'
 import { DEFAULT_EXPERIMENTAL_SETTINGS } from './default-experimental-settings'
 import { DEFAULT_LINK_OPENING_SETTINGS } from './default-link-opening-settings'
@@ -302,6 +302,7 @@ export function buildDefaultSettings(args: {
     sourceControlAi: sourceControlAiSettings.getDefaultSourceControlAiSettings(),
     voice: { ...args.voice, enabled: false },
     voiceDictationModeDefaultedToAuto: true,
+    ...(shouldAutoUpdateLiteClis() ? { agentCliAutoUpdateDefault: 'on' as const } : {}),
     ...liteSettings
   }
 }

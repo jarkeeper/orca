@@ -34,6 +34,7 @@ const WorktreeCreationPanel = lazy(
 const PendingNativeChatCreation = lazy(
   () => import('../components/worktree-creation/PendingNativeChatCreation')
 )
+const LiteHome = lazy(() => import('../components/dashboard/LiteHome'))
 const TaskPage = lazy(() => import('../components/task-page/TaskPage'))
 const Settings = lazy(() => import('../components/settings/Settings'))
 const SkillsPage = lazy(() => import('../components/skills/SkillsPage'))
@@ -110,6 +111,7 @@ function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element 
   const { activeView, activePendingCreationId, creationLayoutActive } = layout
   return (
     <>
+      {activeView === 'activity' ? <LiteHome /> : null}
       {activeView === 'settings' ? <Settings /> : null}
       {activeView === 'skills' ? <SkillsPageRoute /> : null}
       {activeView === 'artifacts' ? <ArtifactsPage /> : null}

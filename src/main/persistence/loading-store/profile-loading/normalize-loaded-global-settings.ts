@@ -1,4 +1,4 @@
-import { liteSettings } from '../../../../shared/settings/lite-settings'
+import { liteSettings, shouldAutoUpdateLiteClis } from '../../../../shared/settings/lite-settings'
 import { normalizeAgentDefaultSurface } from '../../../../shared/native-chat/settings/native-chat-providers'
 import { normalizeUsageLimitAutoContinueDefaultOn } from '../../../../shared/native-chat/settings/native-chat-usage-limit-auto-continue'
 import { normalizeNativeChatAppearanceSettings } from '../../../../shared/native-chat/settings/native-chat-appearance-settings'
@@ -251,6 +251,7 @@ export function normalizeLoadedGlobalSettings(
     ),
     voice: { ...voice, enabled: false, sttModel: replaceRetiredSpeechModelId(voice.sttModel) },
     voiceDictationModeDefaultedToAuto: true,
+    ...(shouldAutoUpdateLiteClis() ? { agentCliAutoUpdateDefault: 'on' as const } : {}),
     ...liteSettings
   }
 }

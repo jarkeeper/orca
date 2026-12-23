@@ -1,5 +1,14 @@
 import type { GlobalSettings } from './global-settings-types'
 
+export function shouldAutoUpdateLiteClis(): boolean {
+  return (
+    typeof process !== 'undefined' &&
+    process.type === 'browser' &&
+    process.platform === 'darwin' &&
+    process.env.ORCA_BACKGROUND_LAUNCH !== '1'
+  )
+}
+
 // Enforce on new profiles, restored settings and writes from older paired clients.
 export const liteSettings: Partial<GlobalSettings> = {
   experimentalActivity: false,
@@ -8,7 +17,7 @@ export const liteSettings: Partial<GlobalSettings> = {
   experimentalNewWorktreeCardStyle: false,
   experimentalWorktreeCardV2: false,
   experimentalCompactWorktreeCards: false,
-  experimentalAppRail: false,
+  experimentalAppRail: true,
   experimentalActivityCenter: false,
   experimentalEphemeralVms: false,
   experimentalBunAotRuntime: false,

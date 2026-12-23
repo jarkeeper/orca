@@ -109,6 +109,26 @@ describe.skipIf(process.platform === 'win32')('native CLI admission', () => {
       })
     ).toBe(false)
   })
+  it.skipIf(process.platform !== 'darwin')(
+    'accepts the versioned Claude app bundle only through the matching version link',
+    async () => {
+      const input = candidate()
+      const version = input.cli.realPath
+      const bundled = join(
+        dirname(version),
+        'bundles/2.1.7@abcdef.012345/claude.app/Contents/MacOS/claude'
+      )
+      await mkdir(dirname(bundled), { recursive: true })
+      await writeFile(bundled, Buffer.from([0xcf, 0xfa, 0xed, 0xfe]), { mode: 0o755 })
+      await rm(version)
+      await symlink(bundled, version)
+      const offer = { ...input, cli: { ...input.cli, realPath: bundled } }
+      expect(await isAgentCliAutoUpdateEligible(offer)).toBe(true)
+      await rm(input.cli.program)
+      await symlink(bundled, input.cli.program)
+      expect(await isAgentCliAutoUpdateEligible(offer)).toBe(false)
+    }
+  )
   it('requires a native file under the versioned target of the standard launcher', async () => {
     const input = candidate()
     for (const realPath of [
