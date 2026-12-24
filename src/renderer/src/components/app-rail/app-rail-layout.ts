@@ -43,15 +43,21 @@ export function selectAppRailWidth(state: AppRailSettingsState): number {
 }
 
 /** Pages that live on the rail below Workspaces, in this order. With the rail on, each fills the page and hides the list. */
-export const APP_RAIL_DESTINATION_IDS = [
+// Automations has no page opener in Lite. Keep its ID for saved preferences.
+export const APP_RAIL_DESTINATION_IDS: readonly AppRailDestinationId[] = [
   'tasks',
-  'automations',
   'artifacts',
   'skills',
   'plugins',
   'mobile'
-] as const
-export type AppRailDestinationId = (typeof APP_RAIL_DESTINATION_IDS)[number]
+]
+export type AppRailDestinationId =
+  | 'tasks'
+  | 'automations'
+  | 'artifacts'
+  | 'skills'
+  | 'plugins'
+  | 'mobile'
 
 type AppRailPageState = AppRailSettingsState & Pick<UISlice, 'activeView'>
 

@@ -27,7 +27,11 @@ export function hydratePersistedUIAfterStartupRead({
   replayPendingRuntimeRepoRemovalsForReadyServers()
   // Secondary windows always show their workspace workbench, never main-only top-level pages.
   hydratePersistedUI(
-    !isMainWindow() ? { ...persistedUI, activeView: 'terminal' } : persistedUI,
+    !isMainWindow()
+      ? { ...persistedUI, activeView: 'terminal' }
+      : typeof window !== 'undefined' && window.jar
+        ? { ...persistedUI, activeView: 'activity' }
+        : persistedUI,
     'startup'
   )
   return true

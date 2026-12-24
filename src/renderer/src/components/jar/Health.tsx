@@ -62,9 +62,10 @@ export function Health({
         align="end"
         sideOffset={6}
         aria-label={label}
-        className="w-80 p-0 overflow-hidden"
+        tone="panel"
+        className="w-96 max-w-[calc(100vw-1rem)]"
       >
-        <h2 className="px-3 pt-3 pb-1 text-2xs uppercase font-medium tracking-wider text-muted-foreground">
+        <h2 className="px-4 pt-3 pb-2 text-2xs uppercase font-semibold tracking-wider text-muted-foreground">
           {label}
         </h2>
         {hosts.length ? (
@@ -128,7 +129,7 @@ function ComputerRows({
     return sub
   }, [active])
   return (
-    <div className="px-1 pb-1 text-sm">
+    <div className="px-2 pb-2 text-sm">
       <ComputerList hosts={hosts}>
         {(h) => {
           const m = h.metrics
@@ -147,7 +148,7 @@ function ComputerRows({
             ]
           ] as const
           return (
-            <section key={h.id}>
+            <section key={h.id} className={active === h.id ? 'rounded-lg bg-muted/50' : undefined}>
               <button
                 type="button"
                 aria-expanded={active === h.id}
@@ -167,68 +168,93 @@ function ComputerRows({
                     </span>
                     <ChevronDown className={active === h.id ? 'size-3 rotate-180' : 'size-3'} />
                   </span>
-                  <span className="block text-xs tabular-nums text-muted-foreground">
-                    {m.ram === undefined ? (
-                      t('jar.waitingForFirstReading', 'Waiting for first reading')
-                    ) : (
-                      <>
-                        {metrics[0][0]} {metrics[0][1]} · {metrics[1][0]} {metrics[1][1]}
-                      </>
-                    )}
-                  </span>
+                  {active !== h.id && (
+                    <span className="block text-xs tabular-nums text-muted-foreground">
+                      {m.ram === undefined ? (
+                        t('jar.waitingForFirstReading', 'Waiting for first reading')
+                      ) : (
+                        <>
+                          {metrics[0][0]} {metrics[0][1]} · {metrics[1][0]} {metrics[1][1]}
+                        </>
+                      )}
+                    </span>
+                  )}
                 </span>
               </button>
               {active === h.id && (
-                <div className="px-2 pb-1 space-y-2">
-                  <div className="flex gap-2 items-center text-xs text-muted-foreground">
-                    <span className="flex-1">{t('jar.last7Days', 'Last 7 days')}</span>
-                    {new Date(h.last * 1000).toLocaleString(locale)}
-                  </div>
-                  <div className="grid grid-cols-3 gap-2 text-xs">
-                    {metrics.map(([label, value, percent], i) => (
-                      <div key={label} className="space-y-2">
-                        <div className="text-xs text-muted-foreground">{label}</div>
-                        <div className="font-medium tabular-nums break-words">{value}</div>
-                        <div className="h-1 rounded bg-muted">
-                          <div
-                            className="h-1 rounded bg-foreground"
-                            style={{ width: `${percent || 0}%` }}
-                          />
-                        </div>
-                        {points.length > 1 && (
-                          <svg
-                            className="h-8 w-full text-foreground"
-                            viewBox="0 0 200 60"
-                            preserveAspectRatio="none"
-                            aria-label={t('jar.labelHistory', '{{label}} history', { label })}
-                          >
-                            <polyline
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1.5"
-                              points={points
-                                .map(([, cpu, ram, disk], k) =>
-                                  [
-                                    (k * 200) / Math.max(1, points.length - 1),
-                                    58 -
-                                      Math.min(
-                                        56,
-                                        (i === 0
-                                          ? cpu / 100
-                                          : i === 1
-                                            ? ram / (m.ramTotal || 1)
-                                            : disk / (m.diskTotal || 1)) * 56
-                                      )
-                                  ].join(',')
-                                )
-                                .join(' ')}
-                            />
-                          </svg>
-                        )}
+                <div className="px-3 pb-2 space-y-3">
+                  {m.ram === undefined ? (
+                    <p className="text-xs text-muted-foreground">
+                      {t('jar.waitingForFirstReading', 'Waiting for first reading')}
+                    </p>
+                  ) : (
+                    <>
+                      <div className="flex justify-between gap-2 text-2xs text-muted-foreground">
+                        <span>
+                          {t('jar.lastReading', 'Updated {{time}}', {
+                            time: new Date(h.last * 1000).toLocaleString(locale, {
+                              month: 'short',
+                              day: 'numeric',
+                              hour: 'numeric',
+                              minute: '2-digit'
+                            })
+                          })}
+                        </span>
+                        {points.length > 1 && <span>{t('jar.last7Days', 'Last 7 days')}</span>}
                       </div>
-                    ))}
-                  </div>
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                      <div className="space-y-3">
+                        {metrics.map(([label, value, percent], i) => (
+                          <div key={label} className="flex items-center gap-4">
+                            <div className="min-w-0 flex-1 space-y-1.5">
+                              <div className="flex flex-wrap justify-between gap-x-2 text-xs">
+                                <span className="text-muted-foreground">{label}</span>
+                                <span className="whitespace-nowrap font-medium tabular-nums">
+                                  {value}
+                                </span>
+                              </div>
+                              <div className="h-1 rounded-full bg-foreground/10">
+                                <div
+                                  className="h-full rounded-full bg-foreground/70"
+                                  style={{ width: `${Math.min(100, Math.max(0, percent || 0))}%` }}
+                                />
+                              </div>
+                            </div>
+                            {points.length > 1 && (
+                              <svg
+                                className="h-5 w-16 shrink-0 text-muted-foreground"
+                                viewBox="0 0 200 60"
+                                preserveAspectRatio="none"
+                                aria-label={t('jar.labelHistory', '{{label}} history', { label })}
+                              >
+                                <polyline
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="3"
+                                  points={points
+                                    .map(([, cpu, ram, disk], k) =>
+                                      [
+                                        (k * 200) / Math.max(1, points.length - 1),
+                                        58 -
+                                          Math.min(
+                                            56,
+                                            (i === 0
+                                              ? cpu / 100
+                                              : i === 1
+                                                ? ram / (m.ramTotal || 1)
+                                                : disk / (m.diskTotal || 1)) * 56
+                                          )
+                                      ].join(',')
+                                    )
+                                    .join(' ')}
+                                />
+                              </svg>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                  <div className="flex items-center gap-2 border-t pt-2 text-xs text-muted-foreground">
                     <span className="flex-1">
                       {m.workers ?? '—'}{' '}
                       {m.workers === 1 ? t('jar.worker', 'worker') : t('jar.workers', 'workers')} ·{' '}
@@ -242,7 +268,7 @@ function ComputerRows({
                         : `${Math.floor(m.uptime / 3600)}h ${Math.floor((m.uptime % 3600) / 60)}m`}{' '}
                       {t('jar.uptime', 'uptime')}
                     </span>
-                    <Button variant="ghost" size="sm" onClick={() => remove(h)}>
+                    <Button variant="ghost-muted-destructive" size="xs" onClick={() => remove(h)}>
                       {t('jar.remove', 'Remove')}
                     </Button>
                   </div>

@@ -61,7 +61,7 @@ export function AppRailFrame({
         {...navHandlers}
       >
         {children}
-        <AppRailHideHandle autoHide={autoHide} />
+        {!window.jar && <AppRailHideHandle autoHide={autoHide} />}
       </nav>
     </div>
   )

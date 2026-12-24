@@ -1,10 +1,13 @@
 import { nativeImage, type NativeImage } from 'electron'
 import menuBarIconPath from '../../../resources/tray/orca-menu-barTemplate.png?asset&asarUnpack'
 import menuBarIconRetinaPath from '../../../resources/tray/orca-menu-barTemplate@2x.png?asset&asarUnpack'
+import { isPackagedJar } from '../jar/packaged'
 import { stampTrayDevBadge } from './tray-dev-badge'
 
 export function createMacMenuBarImage(): NativeImage | null {
-  const image = nativeImage.createFromPath(menuBarIconPath)
+  const compact = isPackagedJar()
+  const base = nativeImage.createFromPath(menuBarIconPath)
+  const image = compact && !base.isEmpty() ? base.resize({ height: 15, quality: 'best' }) : base
   const { width, height } = image.getSize()
   if (width <= 0 || height <= 0) {
     console.warn('[system-tray] macOS menu bar icon could not be loaded')
@@ -18,7 +21,10 @@ export function createMacMenuBarImage(): NativeImage | null {
       // Import/package the 2x asset explicitly instead of relying on bundler-renamed siblings.
       image.addRepresentation({
         scaleFactor: 2,
-        dataURL: retinaImage.toDataURL()
+        dataURL: (compact
+          ? retinaImage.resize({ height: 30, quality: 'best' })
+          : retinaImage
+        ).toDataURL()
       })
     } catch (error) {
       // Bad 2x data may blur Retina but must not abort tray creation.

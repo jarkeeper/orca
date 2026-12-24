@@ -29,7 +29,7 @@ export function AccountDialog({
   const t = useTranslate()
   return (
     <Dialog open={account} onOpenChange={setAccount}>
-      <DialogContent surface="security" className="sm:max-w-sm">
+      <DialogContent surface="security" size="compact" scrollable>
         <DialogTitle className={username ? '' : 'sr-only'}>
           {username ? username : t('jar.signInToJar', 'Sign in to Jar')}
         </DialogTitle>

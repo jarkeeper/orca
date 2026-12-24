@@ -5,6 +5,7 @@ export const JarContext = createContext<{
   username: string
   openAccount: () => void
   workersActive: boolean
+  recentWorker?: string
   empty: boolean
 } | null>(null)
 export const WorkerListContext = createContext<ReactNode>(null)

@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronRight, Ellipsis, Plus } from 'lucide-react'
+import { ChevronDown, ChevronRight, Ellipsis, Plus, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { HostDot } from './Health'
@@ -103,9 +103,7 @@ export function WorkerTree({
                     key={w.id}
                     data-current={current === w.id || undefined}
                     className={`flex items-center rounded-md ${
-                      current === w.id
-                        ? 'bg-sidebar-accent relative before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-foreground'
-                        : ''
+                      current === w.id ? 'bg-sidebar-foreground/10' : ''
                     }`}
                     draggable
                     onDragStart={(e) => e.dataTransfer.setData('jar-worker', w.id)}
@@ -156,6 +154,32 @@ export function WorkerTree({
               })}
         </section>
       ))}
+    </div>
+  )
+}
+
+export function WorkerNotice({
+  alarm,
+  dismiss
+}: {
+  alarm: string
+  dismiss: () => void
+}): React.JSX.Element {
+  const t = useTranslate()
+  return (
+    <div
+      role="alert"
+      className="mx-2 flex items-center gap-2 p-2 border rounded-md bg-card text-xs"
+    >
+      <span className="flex-1 min-w-0 break-words">{alarm}</span>
+      <Button
+        aria-label={t('jar.dismissError', 'Dismiss error')}
+        variant="ghost"
+        size="icon-xs"
+        onClick={() => dismiss()}
+      >
+        <X />
+      </Button>
     </div>
   )
 }

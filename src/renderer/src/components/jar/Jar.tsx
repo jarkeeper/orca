@@ -1,3 +1,4 @@
+import { useLatestHandler } from '@/lib/use-latest-handler'
 import { useLocalAutosave } from './worker-documents'
 import { useTranslate } from '@/i18n/use-translate'
 import { useWorkerProjects } from './projects'
@@ -7,11 +8,11 @@ import { useAppStore } from '@/store'
 import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { returnToTerminalView } from '@/components/app-rail/app-rail-navigation'
 import { savedLocalWorkers, openLocalWorker, type LocalWorker } from './local-workers'
-import { WorkerTree } from './WorkerTree'
+import { WorkerNotice, WorkerTree } from './WorkerTree'
 import { workerActions, type Modal } from './actions'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { WorkerWelcome } from './WorkerWelcome'
-import { FolderOpen, Plus, X } from 'lucide-react'
+import { FolderOpen, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { AccountDialog } from './AccountDialog'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog'
@@ -36,7 +37,7 @@ export function Jar({ children }: { children: React.ReactNode }): React.JSX.Elem
   const visible = workersOpen && terminalView
   const projects = remote?.projects ?? []
   const { state, changeProject, localId } = useWorkerProjects(remote, locals, t('jar.home', 'Home'))
-  const [current, pick] = useState('')
+  const [current, pick] = useState(() => recalled('worker'))
   const [waiting, setWaiting] = useState<string[]>([])
   const setConnection = useCallback((tab: string, pending: boolean) => {
     setWaiting((previous) =>
@@ -93,18 +94,6 @@ export function Jar({ children }: { children: React.ReactNode }): React.JSX.Elem
       send({ op: 'create', worker: w.id, name: w.name, project: p.id, host: w.host })
     }
   }, [linking, remote])
-  const showWorkers = useCallback((value: boolean): void => {
-    if (value) {
-      returnToTerminalView(useAppStore)
-      appStoreActions.setSidebarBody('workspaces')
-      appStoreActions.setSidebarOpen(true)
-    }
-    remember('pane', value ? 'workers' : 'workspaces')
-    open(value)
-    if (!value) {
-      pick('')
-    }
-  }, [])
   function updateLocal(next: LocalWorker[]): void {
     remember('local', JSON.stringify(next))
     save(next)
@@ -144,11 +133,6 @@ export function Jar({ children }: { children: React.ReactNode }): React.JSX.Elem
         : locals.filter((v) => v.id !== w.id)
     )
   }
-  useEffect(() => {
-    if (!terminalView) {
-      pick('')
-    }
-  }, [terminalView])
   function fold(id: string): void {
     const ids = collapsed.includes(id) ? collapsed.filter((v) => v !== id) : [...collapsed, id]
     collapse(ids)
@@ -234,33 +218,44 @@ export function Jar({ children }: { children: React.ReactNode }): React.JSX.Elem
     changeProject
   )
   const activeTabId = useAppStoreKey('activeTabId')
-  const activeLocal = locals.some((w) => w.id === current)
-    ? locals.find((w) => w.tab === activeTabId)
-    : undefined
+  const activeLocal =
+    visible && locals.some((w) => w.id === current)
+      ? locals.find((w) => w.tab === activeTabId)
+      : undefined
+  const selectedId = activeLocal?.id ?? current
+  const recent = state.workers.find((w) => w.id === selectedId)
+  useEffect(() => {
+    if (activeLocal && activeLocal.id !== current) {
+      pick(activeLocal.id)
+    }
+    if (selectedId) {
+      remember('worker', selectedId)
+    }
+  }, [activeLocal, current, selectedId])
+  const showWorkers = useLatestHandler((value: boolean) => {
+    if (value) {
+      returnToTerminalView({ getState: useAppStore.getState, setState: useAppStore.setState })
+      appStoreActions.setSidebarBody('workspaces')
+      appStoreActions.setSidebarOpen(true)
+      if (recent) {
+        if (collapsed.includes(recent.project)) {
+          fold(recent.project)
+        }
+        select(recent)
+      }
+    }
+    remember('pane', value ? 'workers' : 'workspaces')
+    open(value)
+  })
   const worker = remote?.workers.find((w) => w.id === current)
   const computer = state?.hosts.find((h) => h.id === worker?.host)
-  const notice = alarm && (
-    <div
-      role="alert"
-      className="mx-2 flex items-center gap-2 p-2 border rounded-md bg-card text-xs"
-    >
-      <span className="flex-1 min-w-0 break-words">{alarm}</span>
-      <Button
-        aria-label={t('jar.dismissError', 'Dismiss error')}
-        variant="ghost"
-        size="icon-xs"
-        onClick={() => warn('')}
-      >
-        <X />
-      </Button>
-    </div>
-  )
+  const notice = alarm && <WorkerNotice alarm={alarm} dismiss={() => warn('')} />
   const sidebar = visible && (
     <>
       {!account && notice}
       <WorkerTree
         state={state}
-        current={activeLocal?.id ?? current}
+        current={selectedId}
         reconnecting={waiting.length > 0}
         online={online}
         collapsed={collapsed}
@@ -302,16 +297,17 @@ export function Jar({ children }: { children: React.ReactNode }): React.JSX.Elem
       onConnection={setConnection}
     />
   )
-  const empty = visible && !state.workers.some((w) => w.id === current)
+  const empty = visible && !recent
   const shell = useMemo(
     () => ({
       showWorkers,
       empty,
       workersActive: visible,
+      recentWorker: recent?.name,
       username: remote ? username : '',
       openAccount: () => setAccount(true)
     }),
-    [showWorkers, visible, username, remote, empty]
+    [showWorkers, empty, visible, recent?.name, remote, username]
   )
   return (
     <JarContext.Provider value={shell}>
@@ -354,7 +350,9 @@ export function Jar({ children }: { children: React.ReactNode }): React.JSX.Elem
           setPending('')
           set(undefined)
           connect(false)
-          pick('')
+          if (worker) {
+            pick('')
+          }
           warn('')
           setAccount(false)
         }}
@@ -373,11 +371,8 @@ export function Jar({ children }: { children: React.ReactNode }): React.JSX.Elem
         <DialogContent
           surface="security"
           showCloseButton={!installBusy}
-          className={
-            installing
-              ? 'max-h-[90vh] overflow-y-auto scrollbar-sleek sm:max-w-md'
-              : 'max-h-[90vh] overflow-y-auto scrollbar-sleek sm:max-w-sm'
-          }
+          scrollable
+          className={installing ? 'sm:max-w-md' : 'sm:max-w-sm'}
         >
           <DialogTitle>
             {installing ? t('jar.addComputer', 'Add computer') : modal?.title}

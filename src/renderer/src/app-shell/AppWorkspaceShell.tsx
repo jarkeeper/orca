@@ -247,7 +247,7 @@ export function AppWorkspaceShell(props: {
                 style={cardLeftTint}
               >
                 {/* Every page sits under the top bar; window controls and board sheets rely on it. */}
-                {layout.stackedSidebarOpen ? (
+                {layout.stackedSidebarOpen && !workerTerminal ? (
                   <div className="titlebar">{titlebarMainStrip}</div>
                 ) : null}
                 {/* Why: overflow-clip (not hidden) so focus or scrollIntoView can't scroll the frame and expose a strip below the page. */}

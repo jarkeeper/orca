@@ -69,17 +69,16 @@ export function Enrollment({
       const result = await bridge.call({ op: 'install', computer })
       if (result === 'connected') {
         done()
-        return
+      } else {
+        verify(result || '')
       }
-      verify(result || '')
     } catch (e) {
       verify('')
       fail(String(e).replace(/^Error: Error invoking remote method .*?Error: /, ''))
-    } finally {
-      off()
-      wait(false)
-      onBusy(false)
     }
+    off()
+    wait(false)
+    onBusy(false)
   }
   return (
     <form className="space-y-4 text-sm" onSubmit={(e) => void install(e)}>
@@ -107,7 +106,7 @@ export function Enrollment({
               <Input
                 id="jar-host"
                 name="host"
-                placeholder="root@203.0.113.10"
+                placeholder={t('jar.hostExample', 'root@203.0.113.10')}
                 value={host}
                 required
                 autoCapitalize="none"
@@ -140,7 +139,7 @@ export function Enrollment({
             <span>{t('jar.sshUsername', 'SSH username')}</span>
             <Input
               name="user"
-              placeholder="ubuntu"
+              placeholder={t('jar.usernameExample', 'ubuntu')}
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               required={!/^(?:ssh(?:\s+|:\/\/))?[\w.-]+@/.test(host)}
@@ -197,7 +196,7 @@ export function Enrollment({
             }}
           >
             <FolderOpen />
-            <span className="truncate">{key || 'id_ed25519'}</span>
+            <span className="truncate">{key || t('jar.defaultKeyName', 'id_ed25519')}</span>
             <span className="ml-auto text-xs text-muted-foreground">
               {t('jar.chooseKeyFile', 'Choose key…')}
             </span>

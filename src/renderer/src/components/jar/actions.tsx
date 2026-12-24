@@ -108,9 +108,8 @@ export function workerActions(
               </span>
               <Button
                 type="button"
-                variant="ghost"
+                variant="ghost-muted"
                 size="xs"
-                className="text-muted-foreground"
                 onClick={(event) => {
                   const name = String(
                     new FormData(event.currentTarget.form ?? undefined).get('name') ?? ''
