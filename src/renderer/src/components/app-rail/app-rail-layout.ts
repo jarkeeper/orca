@@ -42,30 +42,19 @@ export function selectAppRailWidth(state: AppRailSettingsState): number {
   return selectAppRailVisible(state) && !selectAppRailAutoHide(state) ? APP_RAIL_WIDTH : 0
 }
 
-/** Pages that live on the rail below Workspaces, in this order. With the rail on, each fills the page and hides the list. */
-// Automations has no page opener in Lite. Keep its ID for saved preferences.
-export const APP_RAIL_DESTINATION_IDS: readonly AppRailDestinationId[] = [
-  'tasks',
-  'artifacts',
-  'skills',
-  'plugins',
-  'mobile'
-]
-export type AppRailDestinationId =
-  | 'tasks'
-  | 'automations'
-  | 'artifacts'
-  | 'skills'
-  | 'plugins'
-  | 'mobile'
+const RAIL_PAGES = ['tasks', 'automations', 'artifacts', 'skills', 'plugins', 'mobile'] as const
+export type AppRailDestinationId = (typeof RAIL_PAGES)[number]
+
+// Older profiles can restore Automations, but Lite has no opener for it.
+export const APP_RAIL_DESTINATION_IDS: readonly AppRailDestinationId[] = RAIL_PAGES.filter(
+  (id) => id !== 'automations'
+)
 
 type AppRailPageState = AppRailSettingsState & Pick<UISlice, 'activeView'>
 
 /** A rail destination is open with the rail on: the page fills the width and the workspace list body collapses. */
 export function selectRailPageHidesWorkspaceList(state: AppRailPageState): boolean {
-  return (
-    selectAppRailVisible(state) && APP_RAIL_DESTINATION_IDS.some((id) => id === state.activeView)
-  )
+  return selectAppRailVisible(state) && RAIL_PAGES.some((id) => id === state.activeView)
 }
 
 export const showsWorkspaceSidebarForView = (v: TopLevelView): boolean =>

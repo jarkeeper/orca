@@ -14,7 +14,7 @@ export function ComputerList({
   return (
     <>
       {rows.searchable && <HostListSearchField value={rows.query} onChange={rows.setQuery} />}
-      <div className="max-h-64 overflow-y-auto scrollbar-sleek space-y-1">
+      <div className="max-h-[min(24rem,55vh)] overflow-y-auto scrollbar-sleek space-y-1">
         {rows.shown.map(children)}
       </div>
       <HostListOverflowNote hiddenCount={rows.hiddenCount} />
